@@ -1,5 +1,13 @@
 # RISC-V 服务器新闻（中文母版，按日期倒序）
 items:
+  - date: "2026-11-28"
+    title: "NextSilicon 在 SC26 展示 Arbel RISC-V 服务器 CPU 测试芯片：台积电 5nm、2.5GHz、每核 2MB L3"
+    summary: "ServeTheHome 在 SC26 现场看到 NextSilicon 的 Arbel RISC-V 测试芯片：芯片装在一块小载板上、陈列于展台玻璃柜中。NextSilicon 以 Maverick-2 数据流加速器为人所知，Arbel 最初是那块加速卡上的串行控制处理器，后来独立演进为服务器处理器，台积电 5nm 工艺、2.5GHz，10 发射宽度、480 项重排序缓冲区，每核 64KB 一级指令缓存、1MB 二级缓存与 2MB 三级缓存，支持 RVV 向量扩展，并计划在 DDR5 之外支持 CXL。对 RISC-V 服务器而言，这是又一家加速器厂商把 RISC-V 主机 CPU 单独立成产品线，但展出的只是一颗用于上电验证的测试芯片：核数、量产时间、性能数据与客户均未公布，ServeTheHome 判断量产版本至少需要 3GHz 以上和 64—128 核，并预计 2028 年起 RISC-V 才会在数据中心更多落地。"
+    source: "ServeTheHome"
+    url: "https://www.servethehome.com/nextsilicon-arbel-risc-v-cpu-shown-at-sc26/"
+    vendors: ["NextSilicon"]
+    tags: ["芯片发布", "HPC"]
+    importance: "medium"
   - date: "2026-11-27"
     title: "RDI 聚力联盟换届：开芯院接棒当值理事长，成员给出 RISC-V 在 DPU、AI SSD 与 GPGPU 侧的路线"
     summary: "11 月 26 日在武汉光谷举行的 RDI 生态·RISC-V+AI 新兴算力峰会 2026 上，RDI 聚力联盟完成第一届轮值理事长单位颁证：奕斯伟计算、北京开源芯片研究院、天数智芯、忆芯科技四家共同担任，北京开源芯片研究院接棒奕斯伟计算成为当值理事长，联盟称会员已过百家；当值理事长唐丹把当前瓶颈归为芯片与软件、产品与场景、企业与生态之间的衔接，并称行业评价正从“能不能用”转向“好不好用、敢不敢用”。同场，中科驭数高级副总裁侯东辉称 RISC-V 为国产 DPU 的专用化设计留出空间，公司围绕可编程数据面、硬件卸载与开放互联标准推进，并规划面向 800G 互联的下一代芯片；忆芯科技 AI 首席科学家薛立成提出把 KV Cache 量化与向量检索下沉到存储侧、以 GPU 直连减少数据搬运，并强调发挥 RISC-V 在向量计算上的优势；天数智芯称正在探索 RISC-V 与国产 GPGPU 的融合路径。对 RISC-V 服务器而言，这是围着整机转的配套环节（DPU、存储、加速卡）开始按 RISC-V 规划产品，而不是又一台新服务器；但这些全部是峰会演讲口径，没有型号、流片时间、性能数据与客户名单，也未见到样机或第三方测试。"

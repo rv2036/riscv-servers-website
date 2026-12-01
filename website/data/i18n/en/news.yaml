@@ -1,5 +1,13 @@
 # RISC-V server news (English edition, newest first)
 items:
+  - date: "2026-11-30"
+    title: "Tenstorrent's Atlantis RVA23 platform queued for Linux 7.5: the first device tree covers only an internal bring-up board with eight Ascalon-XG cores"
+    summary: "Phoronix reported on November 30 that Tenstorrent has queued Device Tree patches for its Atlantis platform in the company's tenstorrent/linux.git 'tenstorrent-dt-for-next' branch, tagged for v7.5, so the platform should land in mainline with the Linux 7.5 merge window. Atlantis is an RVA23 platform built with CoreLab Technology around a SoC carrying eight Ascalon-XG cores - the export-compliant 'global' version of Ascalon X, which drops the Zvkg, Zvkned and Zvknhb vector-crypto extensions - sharing a 24-way 12 MB last-level cache; the first device tree describes only an internal bring-up vehicle with interrupt controllers and a UART, with full machines to follow once details are public. For RISC-V servers this is the first platform-level mainline Linux footing for Tenstorrent's high-performance core family, which until now had IP and system announcements but no upstream platform support; Atlantis itself, however, is a development platform Tenstorrent pitches for ISV porting, robotics, edge AI and automotive (eight cores, 12nm, 50W class) rather than a data-center system, and the patches still sit in a vendor -next branch."
+    source: "Phoronix"
+    url: "https://www.phoronix.com/news/Tenstorrent-Atlantis-Linux-DT"
+    vendors: ["Tenstorrent", "CoreLab Technology"]
+    tags: ["Software stack"]
+    importance: "low"
   - date: "2026-11-28"
     title: "NextSilicon shows Arbel RISC-V server CPU test chip at SC26: TSMC 5nm, 2.5GHz, 2MB L3 per core"
     summary: "ServeTheHome saw NextSilicon's Arbel RISC-V test chip at its SC26 booth, mounted on a small carrier board inside a glass case. NextSilicon is best known for its Maverick-2 dataflow accelerator; Arbel began as that card's serial control processor and later spun out into a standalone server processor: TSMC 5nm, 2.5GHz, 10-wide issue, a 480-entry reorder buffer, 64KB L1 instruction cache, 1MB L2 and 2MB L3 per core, RVV vector support, and planned CXL in addition to DDR5. For RISC-V servers this is another accelerator vendor giving a RISC-V host CPU its own product line, but what was shown is a bring-up test chip: core count, production timing, performance data and customers were not disclosed, and ServeTheHome expects a shipping version to need at least 3GHz and 64-128 cores, with more RISC-V data-center deployments only from 2028."

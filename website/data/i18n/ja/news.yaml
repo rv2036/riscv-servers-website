@@ -1,5 +1,13 @@
 # RISC-V サーバーニュース（日本語版、日付の新しい順）
 items:
+  - date: "2026-11-30"
+    title: "TenstorrentのRVA23プラットフォーム「Atlantis」がLinux 7.5へ—初回のDevice Treeは8基のAscalon-XGを載せた社内ブリングアップ基板のみ"
+    summary: "Phoronixが11月30日に報じたところによると、TenstorrentはAtlantisプラットフォーム向けのDevice Treeパッチを自社のlinux.git「tenstorrent-dt-for-next」ブランチに投入し、v7.5向けのタグを付けた。Linux 7.5のマージウィンドウでメインラインに入る見込みだ。AtlantisはCoreLab Technologyとの協業で生まれたRVA23準拠プラットフォームで、SoCはAscalon-XGコア8基（Ascalon Xの輸出管理対応の「グローバル版」で、Zvkg・Zvkned・Zvknhbのベクトル暗号拡張を省略）を搭載し、24ウェイ・12MBの最終レベルキャッシュを共有する。最初のDevice Treeが記述するのは割り込みコントローラーとUARTだけを備えた社内ブリングアップ用の基板で、詳細が公表され次第、完全なマシンへ拡張される。RISC-Vサーバーにとっては、これまでIPとシステムの発表しかなかったTenstorrentの高性能コア群が、初めてメインラインでプラットフォームレベルのソフトウェア基盤を得る一歩である。ただしAtlantis自体はISVの移植、ロボティクス、エッジAI、車載向けの開発プラットフォーム（8コア、12nm、50W級）であり、データセンター向け完成機ではない。パッチも現時点ではベンダーの-nextブランチにある。"
+    source: "Phoronix"
+    url: "https://www.phoronix.com/news/Tenstorrent-Atlantis-Linux-DT"
+    vendors: ["Tenstorrent", "CoreLab Technology"]
+    tags: ["ソフトウェアスタック"]
+    importance: "low"
   - date: "2026-11-28"
     title: "NextSilicon、SC26でArbel RISC-VサーバーCPUのテストチップを展示—TSMC 5nm、2.5GHz、コアあたりL3 2MB"
     summary: "ServeTheHomeがSC26の会場でNextSiliconのArbel RISC-Vテストチップを確認した。小さなキャリアボードに載せられ、ブースのガラスケース内に展示されていた。NextSiliconはMaverick-2データフローアクセラレータで知られるが、Arbelはもともと同カードのシリアル制御プロセッサで、後に独立したサーバープロセッサとして発展したもの。TSMC 5nm、2.5GHz、10発行幅、480エントリのリオーダーバッファ、コアあたり64KBのL1命令キャッシュ、1MBのL2、2MBのL3を備え、RVVベクトル拡張をサポート、DDR5に加えてCXLも計画する。RISC-Vサーバーにとっては、アクセラレータ企業がRISC-VホストCPUを独自の製品ラインとして立ち上げた事例だが、展示されたのは起動検証用のテストチップであり、コア数、量産時期、性能データ、顧客は非公開。ServeTheHomeは量産版には少なくとも3GHz超と64〜128コアが必要だと見ており、データセンターでのRISC-Vの本格普及は2028年以降と予想している。"

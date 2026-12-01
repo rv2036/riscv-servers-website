@@ -1,5 +1,13 @@
 # RISC-V 서버 뉴스(한국어판, 중국어 원본 대응, 날짜 내림차순)
 items:
+  - date: "2026-11-30"
+    title: "Tenstorrent의 RVA23 플랫폼 'Atlantis', Linux 7.5에 진입…첫 디바이스 트리는 8개 Ascalon-XG 코어의 내부 브링업 보드만 지원"
+    summary: "Phoronix가 11월 30일 보도한 바에 따르면 Tenstorrent는 Atlantis 플랫폼용 디바이스 트리 패치를 자사 linux.git 'tenstorrent-dt-for-next' 브랜치에 올리고 v7.5 태그를 붙였다. Linux 7.5 병합 창에서 메인라인에 들어갈 예정이다. Atlantis는 CoreLab Technology와 협력해 만든 RVA23 준수 플랫폼으로, SoC에는 Ascalon-XG 코어 8개(Ascalon X의 수출 관리 대응 '글로벌' 버전으로 Zvkg·Zvkned·Zvknhb 벡터 암호 확장을 제외)가 들어가고 24-way 12MB 최종 레벨 캐시를 공유한다. 첫 디바이스 트리는 인터럽트 컨트롤러와 UART만 갖춘 내부 브링업 보드를 기술하며, 세부 사항이 공개되면 완전한 머신으로 확장될 예정이다. RISC-V 서버 관점에서는 그동안 IP와 시스템 발표만 있던 Tenstorrent 고성능 코어 제품군이 처음으로 메인라인에서 플랫폼 수준의 소프트웨어 기반을 확보하는 단계다. 다만 Atlantis 자체는 ISV 포팅, 로보틱스, 엣지 AI, 자동차를 겨냥한 개발 플랫폼(8코어, 12nm, 50W급)이며 데이터센터 완제품은 아니고, 패치도 아직 벤더 -next 브랜치에 머물러 있다."
+    source: "Phoronix"
+    url: "https://www.phoronix.com/news/Tenstorrent-Atlantis-Linux-DT"
+    vendors: ["Tenstorrent", "CoreLab Technology"]
+    tags: ["소프트웨어 스택"]
+    importance: "low"
   - date: "2026-11-28"
     title: "NextSilicon, SC26에서 Arbel RISC-V 서버 CPU 테스트 칩 공개…TSMC 5nm·2.5GHz·코어당 L3 2MB"
     summary: "ServeTheHome가 SC26 현장에서 NextSilicon의 Arbel RISC-V 테스트 칩을 확인했다. 칩은 작은 캐리어 보드에 실려 전시 부스의 유리 케이스 안에 놓여 있었다. NextSilicon은 데이터플로 가속기 Maverick-2로 알려져 있으며, Arbel은 원래 해당 카드의 직렬 제어 프로세서였으나 이후 독립적인 서버 프로세서로 발전했다. TSMC 5nm 공정, 2.5GHz, 10와이드 이슈, 480엔트리 리오더 버퍼, 코어당 64KB L1 명령 캐시, 1MB L2, 2MB L3를 갖추고 RVV 벡터 확장을 지원하며 DDR5에 더해 CXL도 계획하고 있다. RISC-V 서버 입장에서는 가속기 업체가 RISC-V 호스트 CPU를 별도 제품군으로 내놓은 사례이지만, 전시된 것은 부팅 검증용 테스트 칩으로 코어 수, 양산 시점, 성능 데이터, 고객은 공개되지 않았다. ServeTheHome은 양산 버전이 최소 3GHz 이상과 64~128코어를 갖춰야 할 것으로 보고, 데이터센터에서 RISC-V가 본격 확산되는 시점은 2028년 이후로 전망했다."

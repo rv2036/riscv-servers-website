@@ -1,5 +1,13 @@
 # RISC-V 服务器新闻（中文母版，按日期倒序）
 items:
+  - date: "2026-11-30"
+    title: "Tenstorrent 的 RVA23 平台 Atlantis 排队进入 Linux 7.5：首批设备树只覆盖 8 核 Ascalon-XG 的内部 bring-up 板"
+    summary: "Phoronix 11 月 30 日报道，Tenstorrent 已把 Atlantis 平台的设备树补丁排进自己的 linux.git「tenstorrent-dt-for-next」分支并打上 for-v7.5 标签，预计随 Linux 7.5 合并窗口进入主线。Atlantis 是 Tenstorrent 与 CoreLab Technology 合作的 RVA23 平台，SoC 集成 8 颗 Ascalon-XG 核（Ascalon X 为符合美国出口管制而做的 Global 版本，去掉了 Zvkg、Zvkned、Zvknhb 三项向量密码扩展），共享 24 路 12MB 末级缓存；首批设备树描述的只是一块仅含中断控制器与 UART 的内部 bring-up 板，完整机器要等细节公布后再补。对 RISC-V 服务器而言，这是 Tenstorrent 高性能核系列第一次在主线上游拿到平台级支撑——此前 Ascalon 只有 IP 与整机消息，内核侧的主线支持一直缺位；但 Atlantis 本身是面向 ISV 移植、机器人、边缘 AI 与汽车的开发平台（8 核、12nm、50W 量级），不是数据中心整机，补丁目前也只在厂商 -next 分支、尚未合并。"
+    source: "Phoronix"
+    url: "https://www.phoronix.com/news/Tenstorrent-Atlantis-Linux-DT"
+    vendors: ["Tenstorrent", "CoreLab Technology"]
+    tags: ["软件栈"]
+    importance: "low"
   - date: "2026-11-28"
     title: "NextSilicon 在 SC26 展示 Arbel RISC-V 服务器 CPU 测试芯片：台积电 5nm、2.5GHz、每核 2MB L3"
     summary: "ServeTheHome 在 SC26 现场看到 NextSilicon 的 Arbel RISC-V 测试芯片：芯片装在一块小载板上、陈列于展台玻璃柜中。NextSilicon 以 Maverick-2 数据流加速器为人所知，Arbel 最初是那块加速卡上的串行控制处理器，后来独立演进为服务器处理器，台积电 5nm 工艺、2.5GHz，10 发射宽度、480 项重排序缓冲区，每核 64KB 一级指令缓存、1MB 二级缓存与 2MB 三级缓存，支持 RVV 向量扩展，并计划在 DDR5 之外支持 CXL。对 RISC-V 服务器而言，这是又一家加速器厂商把 RISC-V 主机 CPU 单独立成产品线，但展出的只是一颗用于上电验证的测试芯片：核数、量产时间、性能数据与客户均未公布，ServeTheHome 判断量产版本至少需要 3GHz 以上和 64—128 核，并预计 2028 年起 RISC-V 才会在数据中心更多落地。"

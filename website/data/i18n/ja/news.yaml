@@ -1,5 +1,13 @@
 # RISC-V サーバーニュース（日本語版、日付の新しい順）
 items:
+  - date: "2026-11-30"
+    title: "TenstorrentのRVA23プラットフォーム「Atlantis」がLinux 7.5へ—初回のDevice Treeは8基のAscalon-XGを載せた社内ブリングアップ基板のみ"
+    summary: "Phoronixが11月30日に報じたところによると、TenstorrentはAtlantisプラットフォーム向けのDevice Treeパッチを自社のlinux.git「tenstorrent-dt-for-next」ブランチに投入し、v7.5向けのタグを付けた。Linux 7.5のマージウィンドウでメインラインに入る見込みだ。AtlantisはCoreLab Technologyとの協業で生まれたRVA23準拠プラットフォームで、SoCはAscalon-XGコア8基（Ascalon Xの輸出管理対応の「グローバル版」で、Zvkg・Zvkned・Zvknhbのベクトル暗号拡張を省略）を搭載し、24ウェイ・12MBの最終レベルキャッシュを共有する。最初のDevice Treeが記述するのは割り込みコントローラーとUARTだけを備えた社内ブリングアップ用の基板で、詳細が公表され次第、完全なマシンへ拡張される。RISC-Vサーバーにとっては、これまでIPとシステムの発表しかなかったTenstorrentの高性能コア群が、初めてメインラインでプラットフォームレベルのソフトウェア基盤を得る一歩である。ただしAtlantis自体はISVの移植、ロボティクス、エッジAI、車載向けの開発プラットフォーム（8コア、12nm、50W級）であり、データセンター向け完成機ではない。パッチも現時点ではベンダーの-nextブランチにある。"
+    source: "Phoronix"
+    url: "https://www.phoronix.com/news/Tenstorrent-Atlantis-Linux-DT"
+    vendors: ["Tenstorrent", "CoreLab Technology"]
+    tags: ["ソフトウェアスタック"]
+    importance: "low"
   - date: "2026-11-27"
     title: "元石智算、6U・デュアルソケットのRISC-V AIサーバーを発表—6層のソフトウェアスタックを貫通、LLM推論スループットはx86の95.8%と主張"
     summary: "11月26日に武漢・光谷で開かれた「RDI生態・RISC-V+AI新興算力サミット2026」で、武漢元石智算（MetaStone）のCTO席宏海氏は、同社が「業界で初めて大規模モデルサービスの提供を実際に通した異種RISC-V AIサーバー」と称する製品を発表した。6Uラックマウントで、RVA23準拠のRISC-V CPUを2基搭載し、倍幅GPUまたはAIアクセラレーターカードを最大8枚まで載せられる。自社のRVOCs（RISC-V Open Computing System）開放型異種計算システムを基盤に、RISC-VサーバーとAMD Radeon AI PRO R9700のエンドツーエンド適合を完了し、カーネルドライバー、ランタイム、コンパイラーと演算子ライブラリ、深層学習フレームワーク、推論エンジン、アプリケーションサービスの6層を貫通したとしている。特定の試験構成で推論スループットがx86プラットフォームの95.8%に達し、12時間の連続ストレステストを通過したという。RISC-Vサーバーにとっての意味は、より速いCPUではなく「RISC-Vホスト＋市販GPU＋提供可能な推論スタック」という組み合わせであり、GPUサーバーのホストCPUをRISC-Vに置き換える形態は、これまでSiFiveとAMDのROCmによるデモ段階の検証しか公開されていなかった。ただし95.8%と12時間試験という数値は、同じチームが10月のRISC-V中国サミットでRVOCsプロジェクトの成果として既に公表したもので、今回は完成機に伴って再掲された。搭載RISC-V CPUの型番、比較対象のx86構成、試験モデルと並列数、価格、出荷時期は公表されておらず、第三者の再現もない。"

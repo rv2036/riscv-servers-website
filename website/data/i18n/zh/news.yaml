@@ -1,5 +1,13 @@
 # RISC-V 服务器新闻（中文母版，按日期倒序）
 items:
+  - date: "2026-11-30"
+    title: "Tenstorrent 的 RVA23 平台 Atlantis 排队进入 Linux 7.5：首批设备树只覆盖 8 核 Ascalon-XG 的内部 bring-up 板"
+    summary: "Phoronix 11 月 30 日报道，Tenstorrent 已把 Atlantis 平台的设备树补丁排进自己的 linux.git「tenstorrent-dt-for-next」分支并打上 for-v7.5 标签，预计随 Linux 7.5 合并窗口进入主线。Atlantis 是 Tenstorrent 与 CoreLab Technology 合作的 RVA23 平台，SoC 集成 8 颗 Ascalon-XG 核（Ascalon X 为符合美国出口管制而做的 Global 版本，去掉了 Zvkg、Zvkned、Zvknhb 三项向量密码扩展），共享 24 路 12MB 末级缓存；首批设备树描述的只是一块仅含中断控制器与 UART 的内部 bring-up 板，完整机器要等细节公布后再补。对 RISC-V 服务器而言，这是 Tenstorrent 高性能核系列第一次在主线上游拿到平台级支撑——此前 Ascalon 只有 IP 与整机消息，内核侧的主线支持一直缺位；但 Atlantis 本身是面向 ISV 移植、机器人、边缘 AI 与汽车的开发平台（8 核、12nm、50W 量级），不是数据中心整机，补丁目前也只在厂商 -next 分支、尚未合并。"
+    source: "Phoronix"
+    url: "https://www.phoronix.com/news/Tenstorrent-Atlantis-Linux-DT"
+    vendors: ["Tenstorrent", "CoreLab Technology"]
+    tags: ["软件栈"]
+    importance: "low"
   - date: "2026-11-27"
     title: "元石智算发布 6U 双路 RISC-V AI 服务器：打通六层软件栈，称大模型推理吞吐达 x86 的 95.8%"
     summary: "在 11 月 26 日于武汉光谷举行的「RDI 生态·RISC-V+AI 新兴算力峰会 2026」上，武汉元石智算（MetaStone）CTO 席宏海发布其称为「业内首款真正跑通大模型服务的异构 RISC-V AI 服务器」：6U 机架式，搭载两颗符合 RVA23 规范的 RISC-V CPU，最多可装 8 张双宽 GPU 或 AI 加速卡。产品基于自研 RVOCs（RISC-V Open Computing System）开放异构计算系统，完成 RISC-V 服务器与 AMD Radeon AI PRO R9700 的端到端适配，贯通内核驱动、运行时、编译器与算子库、深度学习框架、推理引擎、应用服务六层软件栈；官方称在特定测试配置下推理吞吐达到 x86 平台的 95.8%，并通过 12 小时连续压力测试。对 RISC-V 服务器而言，这一步补的是「RISC-V 主机 + 主流 GPU + 可交付推理栈」的组合，而不是又一颗更快的 CPU——把 GPU 服务器的 host CPU 换成 RISC-V 这种形态，此前公开记录只有 SiFive 与 AMD 的 ROCm 演示级验证。但 95.8% 与 12 小时压测这两项数字，此前已由同一团队在 10 月 RISC-V 中国峰会期间以 RVOCs 项目口径公布，本次是随整机再次引用；官方未公布所用 RISC-V CPU 型号、对照 x86 平台的配置、测试模型与并发数、价格与供货时间，也没有第三方复现。"

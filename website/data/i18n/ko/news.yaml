@@ -1,5 +1,13 @@
 # RISC-V 서버 뉴스(한국어판, 중국어 원본 대응, 날짜 내림차순)
 items:
+  - date: "2026-11-30"
+    title: "Tenstorrent의 RVA23 플랫폼 'Atlantis', Linux 7.5에 진입…첫 디바이스 트리는 8개 Ascalon-XG 코어의 내부 브링업 보드만 지원"
+    summary: "Phoronix가 11월 30일 보도한 바에 따르면 Tenstorrent는 Atlantis 플랫폼용 디바이스 트리 패치를 자사 linux.git 'tenstorrent-dt-for-next' 브랜치에 올리고 v7.5 태그를 붙였다. Linux 7.5 병합 창에서 메인라인에 들어갈 예정이다. Atlantis는 CoreLab Technology와 협력해 만든 RVA23 준수 플랫폼으로, SoC에는 Ascalon-XG 코어 8개(Ascalon X의 수출 관리 대응 '글로벌' 버전으로 Zvkg·Zvkned·Zvknhb 벡터 암호 확장을 제외)가 들어가고 24-way 12MB 최종 레벨 캐시를 공유한다. 첫 디바이스 트리는 인터럽트 컨트롤러와 UART만 갖춘 내부 브링업 보드를 기술하며, 세부 사항이 공개되면 완전한 머신으로 확장될 예정이다. RISC-V 서버 관점에서는 그동안 IP와 시스템 발표만 있던 Tenstorrent 고성능 코어 제품군이 처음으로 메인라인에서 플랫폼 수준의 소프트웨어 기반을 확보하는 단계다. 다만 Atlantis 자체는 ISV 포팅, 로보틱스, 엣지 AI, 자동차를 겨냥한 개발 플랫폼(8코어, 12nm, 50W급)이며 데이터센터 완제품은 아니고, 패치도 아직 벤더 -next 브랜치에 머물러 있다."
+    source: "Phoronix"
+    url: "https://www.phoronix.com/news/Tenstorrent-Atlantis-Linux-DT"
+    vendors: ["Tenstorrent", "CoreLab Technology"]
+    tags: ["소프트웨어 스택"]
+    importance: "low"
   - date: "2026-11-27"
     title: "메타스톤, 6U 듀얼 소켓 RISC-V AI 서버 공개…6계층 소프트웨어 스택 관통, LLM 추론 처리량 x86의 95.8% 주장"
     summary: "11월 26일 우한 광구에서 열린 'RDI 생태·RISC-V+AI 신흥 컴퓨팅 서밋 2026'에서 우한 메타스톤(元石智算) CTO 시훙하이는 회사가 '업계 최초로 대규모 모델 서비스를 실제로 돌린 이기종 RISC-V AI 서버'라고 부르는 제품을 공개했다. 6U 랙마운트에 RVA23 규격을 충족하는 RISC-V CPU 두 개를 탑재하고, 두 폭 GPU 또는 AI 가속 카드를 최대 8장까지 장착할 수 있다. 자체 RVOCs(RISC-V Open Computing System) 개방형 이기종 컴퓨팅 시스템을 기반으로 RISC-V 서버와 AMD 라데온 AI PRO R9700의 엔드투엔드 적응을 완료해 커널 드라이버, 런타임, 컴파일러·연산자 라이브러리, 딥러닝 프레임워크, 추론 엔진, 애플리케이션 서비스의 6계층을 관통했다고 밝혔다. 특정 시험 구성에서 추론 처리량이 x86 플랫폼의 95.8%에 달했고 12시간 연속 스트레스 테스트를 통과했다고 주장한다. RISC-V 서버에 있어 의미는 더 빠른 CPU가 아니라 'RISC-V 호스트 + 상용 GPU + 납품 가능한 추론 스택'이라는 조합이며, GPU 서버의 호스트 CPU를 RISC-V로 바꾸는 형태는 그동안 SiFive와 AMD ROCm의 데모 수준 검증만 공개돼 있었다. 다만 95.8%와 12시간 테스트 수치는 같은 팀이 10월 RISC-V 중국 서밋에서 RVOCs 프로젝트 결과로 이미 발표한 것으로, 이번에는 완제품과 함께 다시 인용된 것이다. 탑재 RISC-V CPU 모델, 비교 대상 x86 구성, 시험 모델과 동시 요청 수, 가격, 공급 시점은 공개되지 않았고 제3자 재현도 없다."

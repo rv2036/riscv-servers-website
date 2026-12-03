@@ -1,5 +1,29 @@
 # RISC-V 服务器新闻（中文母版，按日期倒序）
 items:
+  - date: "2026-12-02"
+    title: "翼华科技称截至上半年累计融资超 10 亿元：图南 7 系列智能网卡采用 RISC-V 可编程自研芯片，已规模商用"
+    summary: "投资界 12 月 2 日报道，翼华科技（北京）股份有限公司宣布截至 2026 年上半年累计完成超 10 亿元融资，投资方包括小米产投、北京京能、万界数据、建投投资、招银国际、临港数科、中金汇融、鲁信创投、川商基金、京国瑞与金浦投资，泰合资本担任长期财务顾问，资金将用于新一代产品研发、算力网络生态拓展与运营体系建设。公司 2022 年成立，做的是智算集群用的 AI 网卡与 DPU：拥有国内首款 P4 可编程开源网卡并称已大规模商用出货，客户覆盖头部服务器厂商、大模型企业、云服务商与算力运营机构，新一代网卡即将量产。与 RISC-V 的关联来自公司自己的产品口径——官网称图南 7 系列智能网卡采用 RISC-V 可编程架构的自研芯片并已实现规模商用，图南 8 系列超级网卡与培风 DPU 将搭载新一代自研高性能 RISC-V 计算芯片，具备 KV Cache 与 Vector DB 卸载能力。对 RISC-V 服务器而言，这是服务器 I/O 侧少数已量产的 RISC-V 自研芯片路线拿到产业资本继续加注；但本轮公告本身没有提 RISC-V，也没有披露芯片型号、规格、出货量与各轮金额，所谓「大规模商用」为公司口径，暂无第三方核验。"
+    source: "投资界"
+    url: "https://m.pedaily.cn/news/572675"
+    vendors: ["EHTERFLOW 翼华科技"]
+    tags: ["并购与投资"]
+    importance: "medium"
+  - date: "2026-12-02"
+    title: "Linux 多内核项目 mklinux 7.0-mk6 加入 RISC-V 支持：为 SpacemiT K3 异构核引入 foreign CPU，并接入 AMD IOMMU"
+    summary: "Phoronix 12 月 2 日报道，树外（out-of-tree）的 Linux Multikernel 项目发布 mklinux 7.0-mk6，在原有 x86_64 与 ARM64 之外新增 RISC-V 支持：该方案让多个独立内核在同一台机器上共存、不需要 hypervisor，目标是缩短内核更新的停机时间并实现内核崩溃后的免重启恢复。这次更新还引入「foreign CPU」概念，让宿主内核可以持有自己没有逻辑 CPU 编号的核，最初的动因是处理进迭时空 SpacemiT K3 SoC 的异构核；在 Intel VT-d 之后，补丁补上 AMD IOMMU 集成，由宿主把一个内核的 IOMMU 拓扑描述给另一个内核，并写入被借出功能的重映射项。对 RISC-V 服务器而言，这属于服务器软件栈的前沿探索——把「在线打补丁/崩溃恢复」这类高可用能力往 RISC-V 上搬，并第一次针对国产 RVA23 SoC 的异构核做适配；但项目全部在主线之外，没有合并时间表，也没有性能与稳定性数据，不能用于生产环境。"
+    source: "Phoronix"
+    url: "https://www.phoronix.com/news/Linux-Multikernel-RISC-V"
+    vendors: ["SpacemiT 进迭时空"]
+    tags: ["软件栈"]
+    importance: "low"
+  - date: "2026-12-01"
+    title: "SiFive 谈 RISC-V 数据中心安全：以 RVA23 为基线，用 WorldGuard 把硬件隔离从核内扩到 SoC 与平台"
+    summary: "SiFive 12 月 1 日在官方博客发表《Protect the Platform: Security for RISC-V at Hyperscale》，署名者是该公司数据中心产品营销高级总监 Ivan Goldwasser，核心主张是 RISC-V 进入多租户数据中心后，安全不能只做在 CPU 核里：文章把 RVA23（服务器侧为 RVA23S64）当作软件可依赖的处理器与虚拟化基线，指出规范已包含 Hypervisor、向量、恒定时间执行（Zkt/Zvkt）、指针掩码、CFI 与 Zkr 熵源，再由《RISC-V Server SoC 规范 1.0》与《服务器平台规范 1.0》把边界延伸到 I/O、固件、启动流程、管理面与硬件信任根。文章重点介绍 SiFive 已捐给 RISC-V 国际基金会的 WorldGuard：把 SoC 划分为带 World ID 的隔离域，用 wgMarker 给每笔事务打标、wgChecker 在目的端校验权限，覆盖缓存、内存控制器、互连与平台可信资源，与 hypervisor、IOMMU 一起做动态租户隔离。对 RISC-V 服务器而言，这是厂商的技术主张而非产品发布：没有新 IP、新芯片、客户案例或第三方测评，价值在于把「RVA23 + 服务器 SoC/平台规范 + WorldGuard」这条安全链路讲清楚，可作为评估多租户 RISC-V 平台安全设计的参考框架。"
+    source: "SiFive Blog"
+    url: "https://www.sifive.com/blog/protect-the-platform-security-for-risc-v-at-hyperscale"
+    vendors: ["SiFive"]
+    tags: ["标准与规范", "软件栈"]
+    importance: "low"
   - date: "2026-11-30"
     title: "Tenstorrent 的 RVA23 平台 Atlantis 排队进入 Linux 7.5：首批设备树只覆盖 8 核 Ascalon-XG 的内部 bring-up 板"
     summary: "Phoronix 11 月 30 日报道，Tenstorrent 已把 Atlantis 平台的设备树补丁排进自己的 linux.git「tenstorrent-dt-for-next」分支并打上 for-v7.5 标签，预计随 Linux 7.5 合并窗口进入主线。Atlantis 是 Tenstorrent 与 CoreLab Technology 合作的 RVA23 平台，SoC 集成 8 颗 Ascalon-XG 核（Ascalon X 为符合美国出口管制而做的 Global 版本，去掉了 Zvkg、Zvkned、Zvknhb 三项向量密码扩展），共享 24 路 12MB 末级缓存；首批设备树描述的只是一块仅含中断控制器与 UART 的内部 bring-up 板，完整机器要等细节公布后再补。对 RISC-V 服务器而言，这是 Tenstorrent 高性能核系列第一次在主线上游拿到平台级支撑——此前 Ascalon 只有 IP 与整机消息，内核侧的主线支持一直缺位；但 Atlantis 本身是面向 ISV 移植、机器人、边缘 AI 与汽车的开发平台（8 核、12nm、50W 量级），不是数据中心整机，补丁目前也只在厂商 -next 分支、尚未合并。"

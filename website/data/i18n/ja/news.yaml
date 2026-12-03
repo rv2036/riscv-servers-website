@@ -1,5 +1,29 @@
 # RISC-V サーバーニュース（日本語版、日付の新しい順）
 items:
+  - date: "2026-12-02"
+    title: "翼華科技（Yihua Technology）、上半期までに累計10億元超を調達—図南7シリーズSmartNICはRISC-Vプログラマブル自研チップを採用し量産商用中"
+    summary: "投資情報サイトの投資界（Pedaily）が12月2日に報じたところによると、翼華科技（北京）は2026年上半期までに累計10億元超の資金調達を完了したと発表した。出資者は小米産投、北京京能、万界データ、建投投資、招銀国際、臨港数科、中金匯融、魯信創投、川商基金、京国瑞、金浦投資などで、泰合資本が長期財務顧問を務める。調達資金は次世代製品の研究開発、算力ネットワーク生態系の拡大、運営体制の整備に充てる。同社は2022年設立で、AI計算クラスタ向けのAI NICとDPUを手がける。国内初のP4プログラマブルなオープンソースSmartNICを持ち、すでに大規模商用出荷を実現したと主張、顧客は主要サーバーメーカー、大規模モデル企業、クラウド事業者、算力運営事業者に及ぶ。次世代NICもまもなく量産入りする予定だ。RISC-Vとの関係は同社自身の製品説明に基づく。公式サイトによれば、図南7シリーズSmartNICはRISC-Vプログラマブルアーキテクチャの自研チップを採用し、すでに規模商用化しており、図南8シリーズのスーパーNICと培風DPUは次世代の自研高性能RISC-V計算チップを搭載してKV CacheとVector DBのオフロードに対応する。RISC-Vサーバーにとっては、サーバーI/O側で量産実績を持つ数少ないRISC-V自研チップ路線に産業資本がさらに資金を投じた形だ。ただし今回の発表自体にRISC-Vの記載はなく、チップの型番、仕様、出荷台数、ラウンド別の調達額も非開示で、「大規模商用」は同社の説明であり第三者の検証はない。"
+    source: "投資界（Pedaily）"
+    url: "https://m.pedaily.cn/news/572675"
+    vendors: ["EHTERFLOW 翼华科技"]
+    tags: ["M&A・投資"]
+    importance: "medium"
+  - date: "2026-12-02"
+    title: "Linuxマルチカーネルプロジェクト mklinux 7.0-mk6 がRISC-V対応—SpacemiT K3の異種コア向け「foreign CPU」を導入し、AMD IOMMUにも対応"
+    summary: "Phoronixが12月2日に報じたところによると、ツリー外（out-of-tree）のLinux Multikernelプロジェクトがmklinux 7.0-mk6を公開し、既存のx86_64とARM64に加えてRISC-V対応を追加した。複数の独立したカーネルをハイパーバイザーなしで同一システム上に共存させる方式で、カーネル更新時のダウンタイム短縮と、カーネルクラッシュ後の再起動不要な復旧を狙う。今回の更新では「foreign CPU」という概念も導入し、ホストカーネルが論理CPU番号を持たないコアを保持できるようにした。当初の動機は進迭時空（SpacemiT）K3 SoCの異種コアへの対応である。Intel VT-dへの対応に続き、AMD IOMMU統合も追加され、ホストが別カーネルにIOMMUトポロジーを記述し、貸し出した機能のリマッピングエントリを書き込む。RISC-Vサーバーにとってはサーバーソフトウェアスタックの最先端の試みであり、ライブパッチやクラッシュ復旧といった高可用性機能をRISC-Vへ持ち込み、中国製RVA23 SoCの異種コアに初めて適合させるものだ。ただしコードはすべてツリー外にあり、マージの予定も性能・安定性のデータもなく、本番環境では使えない。"
+    source: "Phoronix"
+    url: "https://www.phoronix.com/news/Linux-Multikernel-RISC-V"
+    vendors: ["SpacemiT 进迭时空"]
+    tags: ["ソフトウェアスタック"]
+    importance: "low"
+  - date: "2026-12-01"
+    title: "SiFive、RISC-Vデータセンターのセキュリティを解説—RVA23を基線にWorldGuardでハードウェア分離をコアからSoC・プラットフォームへ拡張"
+    summary: "SiFiveは12月1日、公式ブログに「Protect the Platform: Security for RISC-V at Hyperscale」を公開した。データセンター製品マーケティング上級ディレクターのIvan Goldwasser氏が署名し、RISC-Vがマルチテナント型データセンターに入るにあたり、セキュリティをCPUコア内だけで完結させてはならないと主張する。記事はRVA23（サーバー向けはRVA23S64）をソフトウェアが依存できるプロセッサ／仮想化の基線と位置づけ、Hypervisor、ベクトル、定数時間実行（Zkt/Zvkt）、ポインタマスキング、CFI、Zkrエントロピー源が仕様に含まれることを挙げ、「RISC-V Server SoC仕様1.0」と「サーバープラットフォーム仕様1.0」がI/O、ファームウェア、起動フロー、管理プレーン、ハードウェアルートオブトラストへ境界を広げると説明する。さらに、RISC-V Internationalへ寄贈したWorldGuardを紹介する。SoCをWorld ID付きの分離ドメインに分割し、wgMarkerで各トランザクションに印を付け、wgCheckerが宛先で権限を検査することで、キャッシュ、メモリコントローラー、インターコネクト、プラットフォームの信頼リソースを保護し、ハイパーバイザーとIOMMUによる動的なテナント分離を補完する。RISC-Vサーバーにとっては製品発表ではなくベンダーの技術主張であり、新しいIP、チップ、顧客事例、第三者評価はない。価値は「RVA23＋サーバーSoC／プラットフォーム仕様＋WorldGuard」というセキュリティ経路を整理した点にあり、マルチテナントRISC-V基盤の安全設計を評価する枠組みとして使える。"
+    source: "SiFive Blog"
+    url: "https://www.sifive.com/blog/protect-the-platform-security-for-risc-v-at-hyperscale"
+    vendors: ["SiFive"]
+    tags: ["標準・仕様", "ソフトウェアスタック"]
+    importance: "low"
   - date: "2026-11-30"
     title: "TenstorrentのRVA23プラットフォーム「Atlantis」がLinux 7.5へ—初回のDevice Treeは8基のAscalon-XGを載せた社内ブリングアップ基板のみ"
     summary: "Phoronixが11月30日に報じたところによると、TenstorrentはAtlantisプラットフォーム向けのDevice Treeパッチを自社のlinux.git「tenstorrent-dt-for-next」ブランチに投入し、v7.5向けのタグを付けた。Linux 7.5のマージウィンドウでメインラインに入る見込みだ。AtlantisはCoreLab Technologyとの協業で生まれたRVA23準拠プラットフォームで、SoCはAscalon-XGコア8基（Ascalon Xの輸出管理対応の「グローバル版」で、Zvkg・Zvkned・Zvknhbのベクトル暗号拡張を省略）を搭載し、24ウェイ・12MBの最終レベルキャッシュを共有する。最初のDevice Treeが記述するのは割り込みコントローラーとUARTだけを備えた社内ブリングアップ用の基板で、詳細が公表され次第、完全なマシンへ拡張される。RISC-Vサーバーにとっては、これまでIPとシステムの発表しかなかったTenstorrentの高性能コア群が、初めてメインラインでプラットフォームレベルのソフトウェア基盤を得る一歩である。ただしAtlantis自体はISVの移植、ロボティクス、エッジAI、車載向けの開発プラットフォーム（8コア、12nm、50W級）であり、データセンター向け完成機ではない。パッチも現時点ではベンダーの-nextブランチにある。"

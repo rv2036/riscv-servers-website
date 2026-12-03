@@ -1,5 +1,29 @@
 # RISC-V 서버 뉴스(한국어판, 중국어 원본 대응, 날짜 내림차순)
 items:
+  - date: "2026-12-02"
+    title: "Yihua Technology(翼华科技), 상반기까지 누적 10억 위안 이상 유치…Tunan 7 시리즈 SmartNIC은 자체 개발 RISC-V 프로그래머블 칩 사용, 이미 대규모 상용화"
+    summary: "투자 매체 투자계(投资界, Pedaily)가 12월 2일 보도한 바에 따르면, 베이징 이화과기(Yihua Technology)는 2026년 상반기까지 누적 10억 위안 이상의 투자를 유치했다고 발표했다. 투자자로는 샤오미 산업투자, 베이징 징넝, 완지에 데이터, 젠터우투자, 초상은행 인터내셔널, 링강수커, 중진후이룽, 루신창투, 촨상펀드, 징궈루이, 진푸투자가 참여했고, 타이허캐피털이 장기 재무자문을 맡았다. 자금은 차세대 제품 연구개발, 컴퓨팅 네트워크 생태계 확장, 운영 체계 구축에 쓰인다. 2022년 설립된 이 회사는 AI 컴퓨팅 클러스터용 AI NIC와 DPU를 만든다. 중국 최초의 P4 프로그래머블 오픈소스 SmartNIC을 보유하고 이미 대규모 상용 출하를 달성했다고 주장하며, 고객은 주요 서버 제조사, 대형 모델 기업, 클라우드 사업자, 컴퓨팅 운영 기관에 이른다. 차세대 NIC도 곧 양산에 들어간다. RISC-V와의 연결은 회사 자체 제품 설명에서 나온다. 공식 사이트에 따르면 Tunan 7 시리즈 SmartNIC은 RISC-V 프로그래머블 아키텍처의 자체 개발 칩을 사용해 이미 규모 상용화되었고, Tunan 8 시리즈 슈퍼 NIC과 Peifeng DPU는 차세대 자체 개발 고성능 RISC-V 컴퓨팅 칩을 탑재해 KV Cache와 Vector DB 오프로드를 지원할 예정이다. RISC-V 서버 관점에서는 서버 I/O 쪽에서 양산 실적을 가진 드문 RISC-V 자체 칩 노선에 산업 자본이 추가로 투입된 사례다. 다만 이번 발표 자체에는 RISC-V 언급이 없고 칩 모델, 사양, 출하량, 라운드별 금액도 공개되지 않았으며, '대규모 상용화'는 회사 측 설명으로 제3자 검증은 없다."
+    source: "투자계(Pedaily)"
+    url: "https://m.pedaily.cn/news/572675"
+    vendors: ["EHTERFLOW 翼华科技"]
+    tags: ["인수합병·투자"]
+    importance: "medium"
+  - date: "2026-12-02"
+    title: "Linux 멀티커널 프로젝트 mklinux 7.0-mk6, RISC-V 지원 추가…SpacemiT K3 이종 코어 위한 'foreign CPU' 도입, AMD IOMMU 통합"
+    summary: "Phoronix가 12월 2일 보도한 바에 따르면 트리 밖(out-of-tree) Linux Multikernel 프로젝트가 mklinux 7.0-mk6를 공개하며 기존 x86_64, ARM64에 더해 RISC-V 지원을 추가했다. 여러 독립 커널을 하이퍼바이저 없이 한 시스템에서 공존시키는 방식으로, 커널 업데이트 시 다운타임을 줄이고 커널 크래시 후 재부팅 없이 복구하는 것을 목표로 한다. 이번 업데이트는 'foreign CPU' 개념도 도입해 호스트 커널이 자신에게 논리 CPU 번호가 없는 코어를 보유할 수 있게 했으며, 최초 동기는 SpacemiT K3 SoC의 이종 코어 처리였다. Intel VT-d 작업에 이어 AMD IOMMU 통합도 추가돼 호스트가 다른 커널에 IOMMU 토폴로지를 설명하고 대여한 기능의 리매핑 항목을 기록한다. RISC-V 서버 관점에서는 서버 소프트웨어 스택의 최전선 실험으로, 라이브 패치와 크래시 복구 같은 고가용성 기능을 RISC-V로 가져오고 중국산 RVA23 SoC의 이종 코어에 처음 맞춘 사례다. 다만 코드는 전부 트리 밖에 있고 병합 일정과 성능·안정성 데이터가 없어 운영 환경에는 쓸 수 없다."
+    source: "Phoronix"
+    url: "https://www.phoronix.com/news/Linux-Multikernel-RISC-V"
+    vendors: ["SpacemiT 进迭时空"]
+    tags: ["소프트웨어 스택"]
+    importance: "low"
+  - date: "2026-12-01"
+    title: "SiFive, RISC-V 데이터센터 보안 제시…RVA23 기반에 WorldGuard로 하드웨어 격리를 코어에서 SoC·플랫폼으로 확장"
+    summary: "SiFive는 12월 1일 공식 블로그에 'Protect the Platform: Security for RISC-V at Hyperscale'를 게재했다. 데이터센터 제품 마케팅 선임 디렉터 Ivan Goldwasser가 서명했으며, RISC-V가 멀티테넌트 데이터센터로 진입하려면 보안을 CPU 코어 안에만 두어서는 안 된다고 주장한다. 글은 RVA23(서버용은 RVA23S64)을 소프트웨어가 의존할 수 있는 프로세서·가상화 기준선으로 제시하며, Hypervisor, 벡터, 상수 시간 실행(Zkt/Zvkt), 포인터 마스킹, CFI, Zkr 엔트로피원이 규격에 포함된다고 설명한다. 이어 RISC-V Server SoC 1.0과 서버 플랫폼 1.0 규격이 I/O, 펌웨어, 부팅 흐름, 관리 평면, 하드웨어 신뢰 루트까지 경계를 넓힌다고 짚는다. 또한 RISC-V International에 기증한 WorldGuard를 소개한다. SoC를 World ID가 붙은 격리 도메인으로 나누고 wgMarker로 모든 트랜잭션에 표식을 붙이며 wgChecker가 목적지에서 권한을 검사해 캐시, 메모리 컨트롤러, 인터커넥트, 플랫폼 신뢰 자원을 보호하고 하이퍼바이저·IOMMU의 동적 테넌트 격리를 보완한다. RISC-V 서버 관점에서 이는 제품 발표가 아니라 업체의 기술 주장으로, 새 IP나 칩, 고객 사례, 제3자 평가는 없다. 가치는 'RVA23 + 서버 SoC/플랫폼 규격 + WorldGuard'라는 보안 경로를 정리해 멀티테넌트 RISC-V 플랫폼의 보안 설계를 평가할 틀을 제시한 데 있다."
+    source: "SiFive Blog"
+    url: "https://www.sifive.com/blog/protect-the-platform-security-for-risc-v-at-hyperscale"
+    vendors: ["SiFive"]
+    tags: ["표준·규격", "소프트웨어 스택"]
+    importance: "low"
   - date: "2026-11-30"
     title: "Tenstorrent의 RVA23 플랫폼 'Atlantis', Linux 7.5에 진입…첫 디바이스 트리는 8개 Ascalon-XG 코어의 내부 브링업 보드만 지원"
     summary: "Phoronix가 11월 30일 보도한 바에 따르면 Tenstorrent는 Atlantis 플랫폼용 디바이스 트리 패치를 자사 linux.git 'tenstorrent-dt-for-next' 브랜치에 올리고 v7.5 태그를 붙였다. Linux 7.5 병합 창에서 메인라인에 들어갈 예정이다. Atlantis는 CoreLab Technology와 협력해 만든 RVA23 준수 플랫폼으로, SoC에는 Ascalon-XG 코어 8개(Ascalon X의 수출 관리 대응 '글로벌' 버전으로 Zvkg·Zvkned·Zvknhb 벡터 암호 확장을 제외)가 들어가고 24-way 12MB 최종 레벨 캐시를 공유한다. 첫 디바이스 트리는 인터럽트 컨트롤러와 UART만 갖춘 내부 브링업 보드를 기술하며, 세부 사항이 공개되면 완전한 머신으로 확장될 예정이다. RISC-V 서버 관점에서는 그동안 IP와 시스템 발표만 있던 Tenstorrent 고성능 코어 제품군이 처음으로 메인라인에서 플랫폼 수준의 소프트웨어 기반을 확보하는 단계다. 다만 Atlantis 자체는 ISV 포팅, 로보틱스, 엣지 AI, 자동차를 겨냥한 개발 플랫폼(8코어, 12nm, 50W급)이며 데이터센터 완제품은 아니고, 패치도 아직 벤더 -next 브랜치에 머물러 있다."

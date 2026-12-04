@@ -1,5 +1,13 @@
 # RISC-V server news (English edition, newest first)
 items:
+  - date: "2026-12-03"
+    title: "Majestic Labs says its memory-first Prometheus AI server has booked over $600 million in orders: the Ignite compute chips use RISC-V vector and tensor engines"
+    summary: "Unite.AI reported on December 3 that Majestic Labs has secured more than $600 million in customer orders for Prometheus, its memory-first AI server, with the customers unnamed and first deliveries to lead customers scheduled for 2027. Using its own performance model, the company also projects up to 256TB of high-speed memory per server (128TB at its April unveiling) and up to 23 times as many effective agents per dollar as Nvidia's GB300 NVL72. The RISC-V link is in the compute silicon: Ignite AI Processing Units place Arm application cores and RISC-V vector and tensor cores on the same die and in the same memory space, and Majestic says PyTorch, vLLM and OpenAI Triton run on it without code changes. For RISC-V servers this is another case of RISC-V entering commercial AI systems as the vector/tensor engine inside a server SoC, and the order value is substantial; but the $600 million is a commitment for undelivered systems rather than revenue, the 23x figure comes from the vendor's own model rather than measurement, and Ignite's core count, process, power and the RISC-V extensions used are all undisclosed with no third-party verification."
+    source: "Unite.AI"
+    url: "https://www.unite.ai/majestic-labs-books-orders-for-memory-first-prometheus-ai-server/"
+    vendors: ["Majestic Labs"]
+    tags: ["Systems & boards"]
+    importance: "medium"
   - date: "2026-12-02"
     title: "Yihua Technology says it has raised over RMB 1 billion to date: its Tunan 7 smart NICs use self-developed RISC-V programmable chips and are already shipping at scale"
     summary: "Pedaily reported on December 2 that Beijing-based Yihua Technology said it had raised more than RMB 1 billion in cumulative funding through the first half of 2026, with investors including Xiaomi Industrial Investment, Beijing Jingneng, Wanjie Data, Jiantou Investment, China Merchants Bank International, Lingang Digital Technology, CICC Huirong, Luxin Venture Capital, Chuanshang Fund, Jingguorui and Jinyu Investment; Taihe Capital acted as long-term financial adviser, and the proceeds will go to next-generation product development, expansion of the computing-network ecosystem and operations. Founded in 2022, the company builds AI NICs and DPUs for AI computing clusters: it claims China's first P4-programmable open-source smart NIC, already shipping in volume to leading server vendors, LLM companies, cloud providers and computing operators, with a next-generation NIC about to enter mass production. The RISC-V connection comes from the company's own product materials - its website says the Tunan 7 series smart NICs use a self-developed chip with a RISC-V programmable architecture and are already in volume commercial use, while the Tunan 8 series super NIC and Peifeng DPU will carry a new self-developed high-performance RISC-V compute chip with KV-cache and vector-DB offload. For RISC-V servers this is one of the few shipping RISC-V silicon efforts on the server I/O side attracting further industrial capital; the funding announcement itself, however, does not mention RISC-V and discloses no chip model, specifications, shipment volumes or per-round amounts, and the 'volume commercial use' claim is the company's own with no third-party verification."
@@ -15,6 +23,14 @@ items:
     url: "https://www.phoronix.com/news/Linux-Multikernel-RISC-V"
     vendors: ["SpacemiT 进迭时空"]
     tags: ["Software stack"]
+    importance: "low"
+  - date: "2026-12-01"
+    title: "BSC releases Sargantana 4.0: one feature short of full RVA23 compliance, and now accepted into the Eclipse Foundation's OpenHW"
+    summary: "The Barcelona Supercomputing Center (BSC-CNS) released Sargantana 4.0 on December 1, the latest generation of the Lagarto family, Spain's first open-source processors. BSC says the release is one feature away from full RVA23 compatibility - the already partially implemented ability to process large volumes of data simultaneously - and that it widens operating-system compatibility, uses a more compact design and fixes numerous bugs, 25 of which were found or fixed by the international community on GitHub. Sargantana has also been accepted into the OpenHW Foundation, the Eclipse Foundation's open-hardware working group, giving it quality assurance, stability and legal backing so European semiconductor companies can adopt it in commercial products. For RISC-V servers this is not server-class silicon: Sargantana is a BSC research prototype core, and core count, clock speed and production plans were not disclosed; its relevance is the progress of RVA23 - the software baseline that servers target - on a European open-source core, and the path from foundation-hosted open cores to commercial adoption."
+    source: "BSC-CNS"
+    url: "https://www.bsc.es/news/bsc-news/bsc-launches-sargantana-40-the-latest-evolution-spain%E2%80%99s-first-open-source-chips"
+    vendors: ["BSC-CNS", "OpenHW Foundation"]
+    tags: ["Chip launch", "Standards & specs"]
     importance: "low"
   - date: "2026-12-01"
     title: "SiFive lays out RISC-V datacenter security: RVA23 as the baseline, WorldGuard extending hardware isolation from the core to the SoC and platform"

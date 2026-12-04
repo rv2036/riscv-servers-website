@@ -1,5 +1,13 @@
 # RISC-V 서버 뉴스(한국어판, 중국어 원본 대응, 날짜 내림차순)
 items:
+  - date: "2026-12-03"
+    title: "Majestic Labs, 메모리 우선 AI 서버 Prometheus로 6억 달러 이상 수주…Ignite 연산 칩의 벡터·텐서 엔진은 RISC-V"
+    summary: "Unite.AI가 12월 3일 보도한 바에 따르면, Majestic Labs는 메모리 우선(memory-first) AI 서버 Prometheus에 대해 6억 달러 이상의 고객 주문을 확보했다고 발표했다. 고객은 공개되지 않았고 첫 납품은 2027년 예정이다. 회사는 자체 성능 모델을 근거로 서버 한 대당 최대 256TB의 고속 메모리(4월 발표 당시 128TB)와 달러당 유효 에이전트 수가 NVIDIA GB300 NVL72의 최대 23배라는 추정도 제시했다. RISC-V와의 접점은 연산 칩이다. Ignite AI Processing Unit은 Arm 애플리케이션 코어와 RISC-V 벡터·텐서 코어를 같은 실리콘, 같은 메모리 공간에 배치했으며 PyTorch, vLLM, OpenAI Triton을 코드 수정 없이 실행할 수 있다고 한다. RISC-V 서버 관점에서는 RISC-V가 서버 SoC 내부의 벡터·텐서 엔진 형태로 상용 AI 시스템에 들어가는 사례가 하나 더 늘었고 수주 규모도 크다. 다만 6억 달러는 아직 납품되지 않은 시스템의 주문 약정으로 매출이 아니며, 23배는 벤더 자체 모델에 의한 추정으로 실측이 아니고, Ignite의 코어 수, 공정, 전력, 사용된 RISC-V 확장도 공개되지 않아 제3자 검증은 없다."
+    source: "Unite.AI"
+    url: "https://www.unite.ai/majestic-labs-books-orders-for-memory-first-prometheus-ai-server/"
+    vendors: ["Majestic Labs"]
+    tags: ["완제품·메인보드"]
+    importance: "medium"
   - date: "2026-12-02"
     title: "Yihua Technology(翼华科技), 상반기까지 누적 10억 위안 이상 유치…Tunan 7 시리즈 SmartNIC은 자체 개발 RISC-V 프로그래머블 칩 사용, 이미 대규모 상용화"
     summary: "투자 매체 투자계(投资界, Pedaily)가 12월 2일 보도한 바에 따르면, 베이징 이화과기(Yihua Technology)는 2026년 상반기까지 누적 10억 위안 이상의 투자를 유치했다고 발표했다. 투자자로는 샤오미 산업투자, 베이징 징넝, 완지에 데이터, 젠터우투자, 초상은행 인터내셔널, 링강수커, 중진후이룽, 루신창투, 촨상펀드, 징궈루이, 진푸투자가 참여했고, 타이허캐피털이 장기 재무자문을 맡았다. 자금은 차세대 제품 연구개발, 컴퓨팅 네트워크 생태계 확장, 운영 체계 구축에 쓰인다. 2022년 설립된 이 회사는 AI 컴퓨팅 클러스터용 AI NIC와 DPU를 만든다. 중국 최초의 P4 프로그래머블 오픈소스 SmartNIC을 보유하고 이미 대규모 상용 출하를 달성했다고 주장하며, 고객은 주요 서버 제조사, 대형 모델 기업, 클라우드 사업자, 컴퓨팅 운영 기관에 이른다. 차세대 NIC도 곧 양산에 들어간다. RISC-V와의 연결은 회사 자체 제품 설명에서 나온다. 공식 사이트에 따르면 Tunan 7 시리즈 SmartNIC은 RISC-V 프로그래머블 아키텍처의 자체 개발 칩을 사용해 이미 규모 상용화되었고, Tunan 8 시리즈 슈퍼 NIC과 Peifeng DPU는 차세대 자체 개발 고성능 RISC-V 컴퓨팅 칩을 탑재해 KV Cache와 Vector DB 오프로드를 지원할 예정이다. RISC-V 서버 관점에서는 서버 I/O 쪽에서 양산 실적을 가진 드문 RISC-V 자체 칩 노선에 산업 자본이 추가로 투입된 사례다. 다만 이번 발표 자체에는 RISC-V 언급이 없고 칩 모델, 사양, 출하량, 라운드별 금액도 공개되지 않았으며, '대규모 상용화'는 회사 측 설명으로 제3자 검증은 없다."
@@ -15,6 +23,14 @@ items:
     url: "https://www.phoronix.com/news/Linux-Multikernel-RISC-V"
     vendors: ["SpacemiT 进迭时空"]
     tags: ["소프트웨어 스택"]
+    importance: "low"
+  - date: "2026-12-01"
+    title: "BSC, Sargantana 4.0 공개…RVA23 완전 준수까지 한 가지 기능 남아, Eclipse 재단 OpenHW에도 채택"
+    summary: "바르셀로나 슈퍼컴퓨팅센터(BSC-CNS)가 12월 1일 스페인 최초의 오픈소스 프로세서인 Lagarto 계열의 최신판 Sargantana 4.0을 공개했다. BSC는 RVA23 완전 준수까지 한 가지 기능, 즉 이미 부분적으로 구현된 대용량 데이터 동시 처리 능력만 남았다고 밝혔으며, 운영체제 호환 범위 확대, 보다 콤팩트한 설계, 다수의 버그 수정(이 가운데 25건은 GitHub에서 국제 커뮤니티가 발견하거나 수정)도 포함됐다. Sargantana는 Eclipse 재단의 오픈 하드웨어 워킹그룹인 OpenHW Foundation에도 채택돼 품질 보증, 안정성, 법적 뒷받침을 확보했고 유럽 반도체 기업이 상용 제품에 채택하기 쉬워졌다. RISC-V 서버 관점에서 이것은 서버급 실리콘이 아니다. Sargantana는 BSC의 연구용 프로토타입 코어이며 코어 수, 동작 주파수, 양산 계획은 공개되지 않았다. 의의는 서버 소프트웨어의 기준선인 RVA23 준수가 유럽 오픈소스 코어에서 진전된 점과, 재단이 관리하는 오픈 코어가 상용 채택으로 가는 경로에 있다."
+    source: "BSC-CNS"
+    url: "https://www.bsc.es/news/bsc-news/bsc-launches-sargantana-40-the-latest-evolution-spain%E2%80%99s-first-open-source-chips"
+    vendors: ["BSC-CNS", "OpenHW Foundation"]
+    tags: ["칩 발표", "표준·규격"]
     importance: "low"
   - date: "2026-12-01"
     title: "SiFive, RISC-V 데이터센터 보안 제시…RVA23 기반에 WorldGuard로 하드웨어 격리를 코어에서 SoC·플랫폼으로 확장"

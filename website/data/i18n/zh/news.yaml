@@ -1,5 +1,13 @@
 # RISC-V 服务器新闻（中文母版，按日期倒序）
 items:
+  - date: "2026-12-03"
+    title: "Majestic Labs 称 Prometheus 内存优先 AI 服务器获超 6 亿美元订单：Ignite 计算芯片的向量与张量引擎采用 RISC-V"
+    summary: "Unite.AI 12 月 3 日报道，Majestic Labs 宣布其内存优先（memory-first）AI 服务器 Prometheus 已获得超过 6 亿美元客户订单，客户未具名，首批交付安排在 2027 年；公司同时给出自有模型推算，称单台最多 256TB 高速内存（4 月发布时为 128TB）、每美元可承载的活跃 Agent 数最高为 NVIDIA GB300 NVL72 的 23 倍。与 RISC-V 的关联在计算芯片：Ignite AI Processing Unit 把 Arm 应用核与 RISC-V 向量／张量核放在同一块硅片、同一内存空间里，官方称可直接运行 PyTorch、vLLM 与 OpenAI Triton，无需改写代码。对 RISC-V 服务器而言，这是 RISC-V 以「服务器 SoC 内的向量／张量引擎」形态进入商用 AI 整机的又一样本，且订单规模可观；但 6 亿美元是尚未交付系统的订单承诺、不是营收，23 倍来自厂商自建性能模型而非实测，Ignite 的核数、工艺、功耗与所用 RISC-V 扩展均未公布，也没有第三方复现。"
+    source: "Unite.AI"
+    url: "https://www.unite.ai/majestic-labs-books-orders-for-memory-first-prometheus-ai-server/"
+    vendors: ["Majestic Labs"]
+    tags: ["整机与主板"]
+    importance: "medium"
   - date: "2026-12-02"
     title: "翼华科技称截至上半年累计融资超 10 亿元：图南 7 系列智能网卡采用 RISC-V 可编程自研芯片，已规模商用"
     summary: "投资界 12 月 2 日报道，翼华科技（北京）股份有限公司宣布截至 2026 年上半年累计完成超 10 亿元融资，投资方包括小米产投、北京京能、万界数据、建投投资、招银国际、临港数科、中金汇融、鲁信创投、川商基金、京国瑞与金浦投资，泰合资本担任长期财务顾问，资金将用于新一代产品研发、算力网络生态拓展与运营体系建设。公司 2022 年成立，做的是智算集群用的 AI 网卡与 DPU：拥有国内首款 P4 可编程开源网卡并称已大规模商用出货，客户覆盖头部服务器厂商、大模型企业、云服务商与算力运营机构，新一代网卡即将量产。与 RISC-V 的关联来自公司自己的产品口径——官网称图南 7 系列智能网卡采用 RISC-V 可编程架构的自研芯片并已实现规模商用，图南 8 系列超级网卡与培风 DPU 将搭载新一代自研高性能 RISC-V 计算芯片，具备 KV Cache 与 Vector DB 卸载能力。对 RISC-V 服务器而言，这是服务器 I/O 侧少数已量产的 RISC-V 自研芯片路线拿到产业资本继续加注；但本轮公告本身没有提 RISC-V，也没有披露芯片型号、规格、出货量与各轮金额，所谓「大规模商用」为公司口径，暂无第三方核验。"
@@ -15,6 +23,14 @@ items:
     url: "https://www.phoronix.com/news/Linux-Multikernel-RISC-V"
     vendors: ["SpacemiT 进迭时空"]
     tags: ["软件栈"]
+    importance: "low"
+  - date: "2026-12-01"
+    title: "BSC 发布 Sargantana 4.0：距 RVA23 完整兼容只差一项特性，并进入 Eclipse 基金会 OpenHW"
+    summary: "巴塞罗那超算中心（BSC-CNS）12 月 1 日发布 Sargantana 4.0，这是西班牙首批开源处理器 Lagarto 家族的最新一代。官方称该版本距 RVA23 完整兼容只差一项特性——已部分实现的、可同时处理大批量数据的能力；同时扩大操作系统兼容范围、设计更紧凑，并修复大量缺陷，其中 25 个由国际社区在 GitHub 上发现或修复。Sargantana 还被 Eclipse 基金会下属开放硬件工作组 OpenHW Foundation 接纳，以获得质量保证、稳定性与法律背书，便于欧洲半导体产业将其用于商业产品。对 RISC-V 服务器而言，这不是服务器级芯片：Sargantana 是 BSC 的研究原型核，官方未公布核数、主频与量产计划；其意义在于 RVA23 这一服务器软件基线在欧洲开源核上的推进，以及开源核经基金会托管走向可商用采用的路径。"
+    source: "BSC-CNS"
+    url: "https://www.bsc.es/news/bsc-news/bsc-launches-sargantana-40-the-latest-evolution-spain%E2%80%99s-first-open-source-chips"
+    vendors: ["BSC-CNS", "OpenHW Foundation"]
+    tags: ["芯片发布", "标准与规范"]
     importance: "low"
   - date: "2026-12-01"
     title: "SiFive 谈 RISC-V 数据中心安全：以 RVA23 为基线，用 WorldGuard 把硬件隔离从核内扩到 SoC 与平台"

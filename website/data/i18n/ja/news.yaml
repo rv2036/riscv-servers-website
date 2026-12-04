@@ -1,5 +1,13 @@
 # RISC-V サーバーニュース（日本語版、日付の新しい順）
 items:
+  - date: "2026-12-03"
+    title: "Majestic Labs、メモリー優先AIサーバー「Prometheus」で6億ドル超の受注と発表—演算チップIgniteのベクトル／テンソルエンジンはRISC-V"
+    summary: "Unite.AIが12月3日に報じたところによると、Majestic Labsはメモリー優先（memory-first）設計のAIサーバー「Prometheus」について6億ドル超の顧客注文を確保したと発表した。顧客は非公開で、初回納品は2027年の予定。同社は自社性能モデルに基づき、1台あたり最大256TBの高速メモリー（4月発表時は128TB）を搭載し、1ドルあたりの有効エージェント数がNVIDIA GB300 NVL72の最大23倍になるとの推計も示した。RISC-Vとの接点は演算チップにある。Ignite AI Processing UnitはArmアプリケーションコアとRISC-Vのベクトル／テンソルコアを同一シリコン上、同一メモリー空間に配置し、PyTorch、vLLM、OpenAI Tritonをコード改変なしで実行できるとしている。RISC-Vサーバーにとっては、サーバーSoC内部のベクトル／テンソルエンジンという形でRISC-Vが商用AIシステムに入る事例がまた一つ増え、受注規模も大きい。ただし6億ドルは未納入システムの受注約束であり売上ではなく、23倍はベンダー独自モデルによる推計で実測ではなく、Igniteのコア数、プロセス、消費電力、使用するRISC-V拡張も非公開で第三者の検証はない。"
+    source: "Unite.AI"
+    url: "https://www.unite.ai/majestic-labs-books-orders-for-memory-first-prometheus-ai-server/"
+    vendors: ["Majestic Labs"]
+    tags: ["システム・マザーボード"]
+    importance: "medium"
   - date: "2026-12-02"
     title: "翼華科技（Yihua Technology）、上半期までに累計10億元超を調達—図南7シリーズSmartNICはRISC-Vプログラマブル自研チップを採用し量産商用中"
     summary: "投資情報サイトの投資界（Pedaily）が12月2日に報じたところによると、翼華科技（北京）は2026年上半期までに累計10億元超の資金調達を完了したと発表した。出資者は小米産投、北京京能、万界データ、建投投資、招銀国際、臨港数科、中金匯融、魯信創投、川商基金、京国瑞、金浦投資などで、泰合資本が長期財務顧問を務める。調達資金は次世代製品の研究開発、算力ネットワーク生態系の拡大、運営体制の整備に充てる。同社は2022年設立で、AI計算クラスタ向けのAI NICとDPUを手がける。国内初のP4プログラマブルなオープンソースSmartNICを持ち、すでに大規模商用出荷を実現したと主張、顧客は主要サーバーメーカー、大規模モデル企業、クラウド事業者、算力運営事業者に及ぶ。次世代NICもまもなく量産入りする予定だ。RISC-Vとの関係は同社自身の製品説明に基づく。公式サイトによれば、図南7シリーズSmartNICはRISC-Vプログラマブルアーキテクチャの自研チップを採用し、すでに規模商用化しており、図南8シリーズのスーパーNICと培風DPUは次世代の自研高性能RISC-V計算チップを搭載してKV CacheとVector DBのオフロードに対応する。RISC-Vサーバーにとっては、サーバーI/O側で量産実績を持つ数少ないRISC-V自研チップ路線に産業資本がさらに資金を投じた形だ。ただし今回の発表自体にRISC-Vの記載はなく、チップの型番、仕様、出荷台数、ラウンド別の調達額も非開示で、「大規模商用」は同社の説明であり第三者の検証はない。"
@@ -15,6 +23,14 @@ items:
     url: "https://www.phoronix.com/news/Linux-Multikernel-RISC-V"
     vendors: ["SpacemiT 进迭时空"]
     tags: ["ソフトウェアスタック"]
+    importance: "low"
+  - date: "2026-12-01"
+    title: "BSCがSargantana 4.0を公開—RVA23完全準拠まであと1機能、Eclipse財団のOpenHWにも採択"
+    summary: "バルセロナ・スーパーコンピューティング・センター（BSC-CNS）は12月1日、スペイン初のオープンソースプロセッサ群Lagartoファミリーの最新版「Sargantana 4.0」を公開した。RVA23への完全準拠まであと1機能——すでに一部実装済みの、大量データを同時に処理する能力——に迫ったとし、オペレーティングシステムの対応拡大、よりコンパクトな設計、多数の不具合修正（うち25件はGitHub上の国際コミュニティが発見・修正）も盛り込んだ。SargantanaはEclipse財団のオープンハードウェア作業部会であるOpenHW Foundationにも採択され、品質保証・安定性・法的裏付けを得ることで、欧州の半導体企業が商用製品に採用しやすくなる。RISC-Vサーバーにとってこれはサーバー級シリコンではない。SargantanaはBSCの研究用プロトタイプコアであり、コア数、動作周波数、量産計画は非公開だ。意義は、サーバー向けソフトウェアの基線であるRVA23への準拠が欧州のオープンソースコアで進むことと、財団の管理下にあるオープンコアが商用採用へ向かう道筋にある。"
+    source: "BSC-CNS"
+    url: "https://www.bsc.es/news/bsc-news/bsc-launches-sargantana-40-the-latest-evolution-spain%E2%80%99s-first-open-source-chips"
+    vendors: ["BSC-CNS", "OpenHW Foundation"]
+    tags: ["チップ発表", "標準・仕様"]
     importance: "low"
   - date: "2026-12-01"
     title: "SiFive、RISC-Vデータセンターのセキュリティを解説—RVA23を基線にWorldGuardでハードウェア分離をコアからSoC・プラットフォームへ拡張"

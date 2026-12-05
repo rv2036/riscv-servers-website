@@ -1,5 +1,13 @@
 # RISC-V 服务器新闻（中文母版，按日期倒序）
 items:
+  - date: "2026-12-04"
+    title: "SiPearl 与 Axelera AI 发布欧洲首台 AI 专用主权服务器：主机 CPU Rhea1 为 Arm，四颗 Europa 加速器各含 16 个 RISC-V 向量核"
+    summary: "SiPearl 与 Axelera AI 12 月 3 日在巴黎 Tech Creators Summit 上发布双方称为欧洲首台 AI 专用主权服务器：主机为 SiPearl 第一代 CPU Rhea1（80 个 Arm Neoverse V1 核、610 亿晶体管、台积电 N6、封装内 64GB HBM2E、104 条 PCIe Gen5 通道），配四颗 Axelera Europa AI 加速器（PCIe 卡形态，Server 250p 单卡集成四颗；每颗 8 个第二代 AI 核、629 TOPS INT8、16 个 RISC-V 向量核负责前后处理、128MB 片上 SRAM、45W）。两家公司称首批系统将在数日内随主权平台方案交付，2027 年起在欧洲与国际市场销售，面向公共机构、研究机构、云服务商与受监管行业。Jon Peddie Research 12 月 4 日的分析指出，RISC-V 在这台机器里只承担加速卡的前后处理，主机 CPU 仍是 Arm，且两家公司均未公布售价、出货量与第三方性能数据。对 RISC-V 服务器而言，这是 RISC-V 向量核作为 AI 服务器加速卡数据处理引擎、随整机实际交付的又一例，但不应读作 RISC-V 服务器 CPU 的进展。"
+    source: "Jon Peddie Research"
+    url: "https://www.jonpeddie.com/news/europe-builds-its-own-ai-server/"
+    vendors: ["SiPearl", "Axelera AI"]
+    tags: ["整机与主板", "生态合作"]
+    importance: "low"
   - date: "2026-12-03"
     title: "Majestic Labs 称 Prometheus 内存优先 AI 服务器获超 6 亿美元订单：Ignite 计算芯片的向量与张量引擎采用 RISC-V"
     summary: "Unite.AI 12 月 3 日报道，Majestic Labs 宣布其内存优先（memory-first）AI 服务器 Prometheus 已获得超过 6 亿美元客户订单，客户未具名，首批交付安排在 2027 年；公司同时给出自有模型推算，称单台最多 256TB 高速内存（4 月发布时为 128TB）、每美元可承载的活跃 Agent 数最高为 NVIDIA GB300 NVL72 的 23 倍。与 RISC-V 的关联在计算芯片：Ignite AI Processing Unit 把 Arm 应用核与 RISC-V 向量／张量核放在同一块硅片、同一内存空间里，官方称可直接运行 PyTorch、vLLM 与 OpenAI Triton，无需改写代码。对 RISC-V 服务器而言，这是 RISC-V 以「服务器 SoC 内的向量／张量引擎」形态进入商用 AI 整机的又一样本，且订单规模可观；但 6 亿美元是尚未交付系统的订单承诺、不是营收，23 倍来自厂商自建性能模型而非实测，Ignite 的核数、工艺、功耗与所用 RISC-V 扩展均未公布，也没有第三方复现。"
@@ -48,6 +56,14 @@ items:
     vendors: ["Tenstorrent", "CoreLab Technology"]
     tags: ["软件栈"]
     importance: "low"
+  - date: "2026-11-30"
+    title: "达摩院玄铁 Hypervisor 测试集进入 RVA23 认证在案测试集（PoR）：覆盖 45 个虚拟化扩展、2000 多个用例，将并入基金会 ACT 仓库"
+    summary: "玄铁 11 月 30 日在官方渠道宣布，经 RISC-V 国际基金会认证与软件委员会（CSC）评审，阿里巴巴达摩院玄铁团队自研的 Hypervisor 测试集已被正式纳入 RVA23 官方认证在案测试集（Plan of Record，PoR），并将集成进基金会的 ACT 仓库，成为 RVA23 认证流程的官方组成部分；同批捐赠的还有覆盖 750 多条向量指令的 Vector 测试套件，代码与文档合计逾 20 万行，测试框架 DAMO RV ATS 已适配 QEMU、Sail、Spike、Whisper 四个参考模拟器。RVA23 是面向应用处理器的首个 Profile 认证计划，PoR 是其认证依据；对 RISC-V 服务器而言，Hypervisor 是 RVA23 的强制扩展、也是虚拟化与多租户的底座，测试进入官方计划意味着服务器软件栈（KVM、hypervisor、云原生）可以按同一套可执行用例判定合规。需要注意：消息来自厂商官方渠道，riscv.org 的博客与新闻 RSS 未见对应公告，ACT 仓库中的合并进度也未公开。"
+    source: "阿里达摩院玄铁（RuyiSDK 社区转载）"
+    url: "https://ruyisdk.cn/t/topic/2951"
+    vendors: ["DAMO Academy", "Alibaba", "RISC-V International"]
+    tags: ["标准与规范"]
+    importance: "medium"
   - date: "2026-11-28"
     title: "NextSilicon 在 SC26 展示 Arbel RISC-V 服务器 CPU 测试芯片：台积电 5nm、2.5GHz、每核 2MB L3"
     summary: "ServeTheHome 在 SC26 现场看到 NextSilicon 的 Arbel RISC-V 测试芯片：芯片装在一块小载板上、陈列于展台玻璃柜中。NextSilicon 以 Maverick-2 数据流加速器为人所知，Arbel 最初是那块加速卡上的串行控制处理器，后来独立演进为服务器处理器，台积电 5nm 工艺、2.5GHz，10 发射宽度、480 项重排序缓冲区，每核 64KB 一级指令缓存、1MB 二级缓存与 2MB 三级缓存，支持 RVV 向量扩展，并计划在 DDR5 之外支持 CXL。对 RISC-V 服务器而言，这是又一家加速器厂商把 RISC-V 主机 CPU 单独立成产品线，但展出的只是一颗用于上电验证的测试芯片：核数、量产时间、性能数据与客户均未公布，ServeTheHome 判断量产版本至少需要 3GHz 以上和 64—128 核，并预计 2028 年起 RISC-V 才会在数据中心更多落地。"

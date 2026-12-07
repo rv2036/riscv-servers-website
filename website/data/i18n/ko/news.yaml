@@ -8,6 +8,22 @@ items:
     vendors: ["博伦智汇", "希姆计算", "算苗科技"]
     tags: ["소프트웨어 스택"]
     importance: "low"
+  - date: "2026-12-04"
+    title: "SiPearl·Axelera AI, 유럽 최초 AI 전용 소버린 서버 공개…호스트 CPU Rhea1은 Arm, Europa 가속기 4개에 각 16개 RISC-V 벡터 코어"
+    summary: "SiPearl과 Axelera AI는 12월 3일 파리 Tech Creators Summit에서 두 회사가 '유럽 최초의 AI 전용 소버린 서버'라고 부르는 시스템을 발표했다. 호스트 프로세서는 SiPearl의 1세대 CPU Rhea1(80개 Arm Neoverse V1 코어, 610억 트랜지스터, TSMC N6, 패키지 내 HBM2E 64GB, PCIe Gen5 104레인)이며, Axelera의 AI 가속기 Europa 4개(PCIe 카드 형태로 Server 250p 한 장에 4개 탑재, 각 칩은 2세대 AI 코어 8개, 629 TOPS INT8, 전후처리용 RISC-V 벡터 코어 16개, 온칩 SRAM 128MB, 45W)를 결합한다. 두 회사는 첫 시스템이 소버린 플랫폼 제공의 일환으로 며칠 안에 인도되며 2027년부터 유럽과 국제 시장에서 판매될 예정이라고 밝혔다. 대상 고객은 공공기관, 연구기관, 클라우드 사업자, 규제 산업이다. Jon Peddie Research의 12월 4일 분석은 RISC-V가 가속 카드 내부의 전후처리만 담당하고 호스트 CPU는 여전히 Arm이며, 두 회사 모두 가격과 출하량, 제3자 성능 데이터를 공개하지 않는다고 지적했다. RISC-V 서버 관점에서는 RISC-V 벡터 코어가 실제 출하되는 AI 서버의 가속 카드 데이터 처리 엔진으로 들어간 또 하나의 사례지만, RISC-V 서버 CPU의 진전으로 읽어서는 안 된다."
+    source: "Jon Peddie Research"
+    url: "https://www.jonpeddie.com/news/europe-builds-its-own-ai-server/"
+    vendors: ["SiPearl", "Axelera AI"]
+    tags: ["완제품·메인보드", "생태계 협력"]
+    importance: "low"
+  - date: "2026-12-03"
+    title: "Majestic Labs, 메모리 우선 AI 서버 Prometheus로 6억 달러 이상 수주…Ignite 연산 칩의 벡터·텐서 엔진은 RISC-V"
+    summary: "Unite.AI가 12월 3일 보도한 바에 따르면, Majestic Labs는 메모리 우선(memory-first) AI 서버 Prometheus에 대해 6억 달러 이상의 고객 주문을 확보했다고 발표했다. 고객은 공개되지 않았고 첫 납품은 2027년 예정이다. 회사는 자체 성능 모델을 근거로 서버 한 대당 최대 256TB의 고속 메모리(4월 발표 당시 128TB)와 달러당 유효 에이전트 수가 NVIDIA GB300 NVL72의 최대 23배라는 추정도 제시했다. RISC-V와의 접점은 연산 칩이다. Ignite AI Processing Unit은 Arm 애플리케이션 코어와 RISC-V 벡터·텐서 코어를 같은 실리콘, 같은 메모리 공간에 배치했으며 PyTorch, vLLM, OpenAI Triton을 코드 수정 없이 실행할 수 있다고 한다. RISC-V 서버 관점에서는 RISC-V가 서버 SoC 내부의 벡터·텐서 엔진 형태로 상용 AI 시스템에 들어가는 사례가 하나 더 늘었고 수주 규모도 크다. 다만 6억 달러는 아직 납품되지 않은 시스템의 주문 약정으로 매출이 아니며, 23배는 벤더 자체 모델에 의한 추정으로 실측이 아니고, Ignite의 코어 수, 공정, 전력, 사용된 RISC-V 확장도 공개되지 않아 제3자 검증은 없다."
+    source: "Unite.AI"
+    url: "https://www.unite.ai/majestic-labs-books-orders-for-memory-first-prometheus-ai-server/"
+    vendors: ["Majestic Labs"]
+    tags: ["완제품·메인보드"]
+    importance: "medium"
   - date: "2026-12-02"
     title: "Yihua Technology(翼华科技), 상반기까지 누적 10억 위안 이상 유치…Tunan 7 시리즈 SmartNIC은 자체 개발 RISC-V 프로그래머블 칩 사용, 이미 대규모 상용화"
     summary: "투자 매체 투자계(投资界, Pedaily)가 12월 2일 보도한 바에 따르면, 베이징 이화과기(Yihua Technology)는 2026년 상반기까지 누적 10억 위안 이상의 투자를 유치했다고 발표했다. 투자자로는 샤오미 산업투자, 베이징 징넝, 완지에 데이터, 젠터우투자, 초상은행 인터내셔널, 링강수커, 중진후이룽, 루신창투, 촨상펀드, 징궈루이, 진푸투자가 참여했고, 타이허캐피털이 장기 재무자문을 맡았다. 자금은 차세대 제품 연구개발, 컴퓨팅 네트워크 생태계 확장, 운영 체계 구축에 쓰인다. 2022년 설립된 이 회사는 AI 컴퓨팅 클러스터용 AI NIC와 DPU를 만든다. 중국 최초의 P4 프로그래머블 오픈소스 SmartNIC을 보유하고 이미 대규모 상용 출하를 달성했다고 주장하며, 고객은 주요 서버 제조사, 대형 모델 기업, 클라우드 사업자, 컴퓨팅 운영 기관에 이른다. 차세대 NIC도 곧 양산에 들어간다. RISC-V와의 연결은 회사 자체 제품 설명에서 나온다. 공식 사이트에 따르면 Tunan 7 시리즈 SmartNIC은 RISC-V 프로그래머블 아키텍처의 자체 개발 칩을 사용해 이미 규모 상용화되었고, Tunan 8 시리즈 슈퍼 NIC과 Peifeng DPU는 차세대 자체 개발 고성능 RISC-V 컴퓨팅 칩을 탑재해 KV Cache와 Vector DB 오프로드를 지원할 예정이다. RISC-V 서버 관점에서는 서버 I/O 쪽에서 양산 실적을 가진 드문 RISC-V 자체 칩 노선에 산업 자본이 추가로 투입된 사례다. 다만 이번 발표 자체에는 RISC-V 언급이 없고 칩 모델, 사양, 출하량, 라운드별 금액도 공개되지 않았으며, '대규모 상용화'는 회사 측 설명으로 제3자 검증은 없다."
@@ -25,6 +41,14 @@ items:
     tags: ["소프트웨어 스택"]
     importance: "low"
   - date: "2026-12-01"
+    title: "BSC, Sargantana 4.0 공개…RVA23 완전 준수까지 한 가지 기능 남아, Eclipse 재단 OpenHW에도 채택"
+    summary: "바르셀로나 슈퍼컴퓨팅센터(BSC-CNS)가 12월 1일 스페인 최초의 오픈소스 프로세서인 Lagarto 계열의 최신판 Sargantana 4.0을 공개했다. BSC는 RVA23 완전 준수까지 한 가지 기능, 즉 이미 부분적으로 구현된 대용량 데이터 동시 처리 능력만 남았다고 밝혔으며, 운영체제 호환 범위 확대, 보다 콤팩트한 설계, 다수의 버그 수정(이 가운데 25건은 GitHub에서 국제 커뮤니티가 발견하거나 수정)도 포함됐다. Sargantana는 Eclipse 재단의 오픈 하드웨어 워킹그룹인 OpenHW Foundation에도 채택돼 품질 보증, 안정성, 법적 뒷받침을 확보했고 유럽 반도체 기업이 상용 제품에 채택하기 쉬워졌다. RISC-V 서버 관점에서 이것은 서버급 실리콘이 아니다. Sargantana는 BSC의 연구용 프로토타입 코어이며 코어 수, 동작 주파수, 양산 계획은 공개되지 않았다. 의의는 서버 소프트웨어의 기준선인 RVA23 준수가 유럽 오픈소스 코어에서 진전된 점과, 재단이 관리하는 오픈 코어가 상용 채택으로 가는 경로에 있다."
+    source: "BSC-CNS"
+    url: "https://www.bsc.es/news/bsc-news/bsc-launches-sargantana-40-the-latest-evolution-spain%E2%80%99s-first-open-source-chips"
+    vendors: ["BSC-CNS", "OpenHW Foundation"]
+    tags: ["칩 발표", "표준·규격"]
+    importance: "low"
+  - date: "2026-12-01"
     title: "SiFive, RISC-V 데이터센터 보안 제시…RVA23 기반에 WorldGuard로 하드웨어 격리를 코어에서 SoC·플랫폼으로 확장"
     summary: "SiFive는 12월 1일 공식 블로그에 'Protect the Platform: Security for RISC-V at Hyperscale'를 게재했다. 데이터센터 제품 마케팅 선임 디렉터 Ivan Goldwasser가 서명했으며, RISC-V가 멀티테넌트 데이터센터로 진입하려면 보안을 CPU 코어 안에만 두어서는 안 된다고 주장한다. 글은 RVA23(서버용은 RVA23S64)을 소프트웨어가 의존할 수 있는 프로세서·가상화 기준선으로 제시하며, Hypervisor, 벡터, 상수 시간 실행(Zkt/Zvkt), 포인터 마스킹, CFI, Zkr 엔트로피원이 규격에 포함된다고 설명한다. 이어 RISC-V Server SoC 1.0과 서버 플랫폼 1.0 규격이 I/O, 펌웨어, 부팅 흐름, 관리 평면, 하드웨어 신뢰 루트까지 경계를 넓힌다고 짚는다. 또한 RISC-V International에 기증한 WorldGuard를 소개한다. SoC를 World ID가 붙은 격리 도메인으로 나누고 wgMarker로 모든 트랜잭션에 표식을 붙이며 wgChecker가 목적지에서 권한을 검사해 캐시, 메모리 컨트롤러, 인터커넥트, 플랫폼 신뢰 자원을 보호하고 하이퍼바이저·IOMMU의 동적 테넌트 격리를 보완한다. RISC-V 서버 관점에서 이는 제품 발표가 아니라 업체의 기술 주장으로, 새 IP나 칩, 고객 사례, 제3자 평가는 없다. 가치는 'RVA23 + 서버 SoC/플랫폼 규격 + WorldGuard'라는 보안 경로를 정리해 멀티테넌트 RISC-V 플랫폼의 보안 설계를 평가할 틀을 제시한 데 있다."
     source: "SiFive Blog"
@@ -40,6 +64,14 @@ items:
     vendors: ["Tenstorrent", "CoreLab Technology"]
     tags: ["소프트웨어 스택"]
     importance: "low"
+  - date: "2026-11-30"
+    title: "다모 아카데미 XuanTie의 Hypervisor 테스트 세트, RVA23 인증 PoR에 포함…가상화 확장 45종·2000여 케이스 재단 ACT 저장소로"
+    summary: "XuanTie는 11월 30일 공식 채널에서 RISC-V International 인증·소프트웨어 위원회(CSC)의 심의를 거쳐 알리바바 다모 아카데미 XuanTie 팀이 자체 개발한 Hypervisor 테스트 세트가 RVA23 인증 Plan of Record(PoR)에 공식 포함되었고 재단의 ACT 저장소에 통합되어 RVA23 인증 절차의 공식 구성 요소가 될 것이라고 밝혔다. 이번 기증에는 750개 이상의 벡터 명령을 포괄하는 Vector 테스트 스위트도 포함되며 코드와 문서 분량은 20만 줄을 넘고, 테스트 프레임워크 DAMO RV ATS는 QEMU, Sail, Spike, Whisper 등 4개 참조 시뮬레이터에 모두 적용되었다. RVA23은 애플리케이션 프로세서를 위한 최초의 프로파일 인증 프로그램이며 PoR는 그 인증 근거다. RISC-V 서버에서 Hypervisor 확장은 RVA23의 필수 요소이자 가상화와 멀티테넌시의 토대이므로, 테스트가 공식 프로그램에 들어간다는 것은 서버 소프트웨어 스택(KVM, 하이퍼바이저, 클라우드 네이티브)을 동일한 실행 가능한 케이스 집합으로 판정할 수 있게 된다는 뜻이다. 다만 이 소식은 벤더 자체 채널에서 나온 것이고 riscv.org 블로그와 뉴스 피드에는 대응하는 공지가 없으며 ACT 저장소 통합 진행 상황도 공개되지 않았다."
+    source: "阿里达摩院玄铁（RuyiSDK 社区转载）"
+    url: "https://ruyisdk.cn/t/topic/2951"
+    vendors: ["DAMO Academy", "Alibaba", "RISC-V International"]
+    tags: ["표준·규격"]
+    importance: "medium"
   - date: "2026-11-28"
     title: "NextSilicon, SC26에서 Arbel RISC-V 서버 CPU 테스트 칩 공개…TSMC 5nm·2.5GHz·코어당 L3 2MB"
     summary: "ServeTheHome가 SC26 현장에서 NextSilicon의 Arbel RISC-V 테스트 칩을 확인했다. 칩은 작은 캐리어 보드에 실려 전시 부스의 유리 케이스 안에 놓여 있었다. NextSilicon은 데이터플로 가속기 Maverick-2로 알려져 있으며, Arbel은 원래 해당 카드의 직렬 제어 프로세서였으나 이후 독립적인 서버 프로세서로 발전했다. TSMC 5nm 공정, 2.5GHz, 10와이드 이슈, 480엔트리 리오더 버퍼, 코어당 64KB L1 명령 캐시, 1MB L2, 2MB L3를 갖추고 RVV 벡터 확장을 지원하며 DDR5에 더해 CXL도 계획하고 있다. RISC-V 서버 입장에서는 가속기 업체가 RISC-V 호스트 CPU를 별도 제품군으로 내놓은 사례이지만, 전시된 것은 부팅 검증용 테스트 칩으로 코어 수, 양산 시점, 성능 데이터, 고객은 공개되지 않았다. ServeTheHome은 양산 버전이 최소 3GHz 이상과 64~128코어를 갖춰야 할 것으로 보고, 데이터센터에서 RISC-V가 본격 확산되는 시점은 2028년 이후로 전망했다."

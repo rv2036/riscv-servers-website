@@ -8,6 +8,22 @@ items:
     vendors: ["博伦智汇", "希姆计算", "算苗科技"]
     tags: ["ソフトウェアスタック"]
     importance: "low"
+  - date: "2026-12-04"
+    title: "SiPearlとAxelera AI、欧州初のAI専用ソブリンサーバーを発表—ホストCPU Rhea1はArm、Europaアクセラレータ4基に各16基のRISC-Vベクトルコア"
+    summary: "SiPearlとAxelera AIは12月3日、パリのTech Creators Summitで両社が「欧州初のAI専用ソブリンサーバー」と呼ぶシステムを発表した。ホストプロセッサはSiPearlの第1世代CPU Rhea1（Arm Neoverse V1コア80基、610億トランジスタ、TSMC N6、パッケージ内HBM2E 64GB、PCIe Gen5 104レーン）で、AxeleraのAIアクセラレータEuropa 4基（PCIeカード形態、Server 250pは1枚に4基を搭載。各基は第2世代AIコア8基、629 TOPS INT8、前後処理用のRISC-Vベクトルコア16基、オンチップSRAM 128MB、45W）を組み合わせる。両社によると、最初のシステムはソブリン基盤の提供の一環として数日中に納入され、2027年から欧州および国際市場で販売される。対象は公共機関、研究機関、クラウド事業者、規制産業。Jon Peddie Researchの12月4日の分析は、RISC-Vはアクセラレータ内の前後処理のみを担い、ホストCPUはArmのままだと指摘し、両社が価格、出荷台数、第三者による性能データを公表していない点も挙げている。RISC-Vサーバーにとっては、RISC-VベクトルコアがAIサーバーのアクセラレータカード上のデータ処理エンジンとして、実際に出荷されるシステムに入る一例だが、RISC-VサーバーCPUの進展と読むべきではない。"
+    source: "Jon Peddie Research"
+    url: "https://www.jonpeddie.com/news/europe-builds-its-own-ai-server/"
+    vendors: ["SiPearl", "Axelera AI"]
+    tags: ["システム・マザーボード", "エコシステム連携"]
+    importance: "low"
+  - date: "2026-12-03"
+    title: "Majestic Labs、メモリー優先AIサーバー「Prometheus」で6億ドル超の受注と発表—演算チップIgniteのベクトル／テンソルエンジンはRISC-V"
+    summary: "Unite.AIが12月3日に報じたところによると、Majestic Labsはメモリー優先（memory-first）設計のAIサーバー「Prometheus」について6億ドル超の顧客注文を確保したと発表した。顧客は非公開で、初回納品は2027年の予定。同社は自社性能モデルに基づき、1台あたり最大256TBの高速メモリー（4月発表時は128TB）を搭載し、1ドルあたりの有効エージェント数がNVIDIA GB300 NVL72の最大23倍になるとの推計も示した。RISC-Vとの接点は演算チップにある。Ignite AI Processing UnitはArmアプリケーションコアとRISC-Vのベクトル／テンソルコアを同一シリコン上、同一メモリー空間に配置し、PyTorch、vLLM、OpenAI Tritonをコード改変なしで実行できるとしている。RISC-Vサーバーにとっては、サーバーSoC内部のベクトル／テンソルエンジンという形でRISC-Vが商用AIシステムに入る事例がまた一つ増え、受注規模も大きい。ただし6億ドルは未納入システムの受注約束であり売上ではなく、23倍はベンダー独自モデルによる推計で実測ではなく、Igniteのコア数、プロセス、消費電力、使用するRISC-V拡張も非公開で第三者の検証はない。"
+    source: "Unite.AI"
+    url: "https://www.unite.ai/majestic-labs-books-orders-for-memory-first-prometheus-ai-server/"
+    vendors: ["Majestic Labs"]
+    tags: ["システム・マザーボード"]
+    importance: "medium"
   - date: "2026-12-02"
     title: "翼華科技（Yihua Technology）、上半期までに累計10億元超を調達—図南7シリーズSmartNICはRISC-Vプログラマブル自研チップを採用し量産商用中"
     summary: "投資情報サイトの投資界（Pedaily）が12月2日に報じたところによると、翼華科技（北京）は2026年上半期までに累計10億元超の資金調達を完了したと発表した。出資者は小米産投、北京京能、万界データ、建投投資、招銀国際、臨港数科、中金匯融、魯信創投、川商基金、京国瑞、金浦投資などで、泰合資本が長期財務顧問を務める。調達資金は次世代製品の研究開発、算力ネットワーク生態系の拡大、運営体制の整備に充てる。同社は2022年設立で、AI計算クラスタ向けのAI NICとDPUを手がける。国内初のP4プログラマブルなオープンソースSmartNICを持ち、すでに大規模商用出荷を実現したと主張、顧客は主要サーバーメーカー、大規模モデル企業、クラウド事業者、算力運営事業者に及ぶ。次世代NICもまもなく量産入りする予定だ。RISC-Vとの関係は同社自身の製品説明に基づく。公式サイトによれば、図南7シリーズSmartNICはRISC-Vプログラマブルアーキテクチャの自研チップを採用し、すでに規模商用化しており、図南8シリーズのスーパーNICと培風DPUは次世代の自研高性能RISC-V計算チップを搭載してKV CacheとVector DBのオフロードに対応する。RISC-Vサーバーにとっては、サーバーI/O側で量産実績を持つ数少ないRISC-V自研チップ路線に産業資本がさらに資金を投じた形だ。ただし今回の発表自体にRISC-Vの記載はなく、チップの型番、仕様、出荷台数、ラウンド別の調達額も非開示で、「大規模商用」は同社の説明であり第三者の検証はない。"
@@ -25,6 +41,14 @@ items:
     tags: ["ソフトウェアスタック"]
     importance: "low"
   - date: "2026-12-01"
+    title: "BSCがSargantana 4.0を公開—RVA23完全準拠まであと1機能、Eclipse財団のOpenHWにも採択"
+    summary: "バルセロナ・スーパーコンピューティング・センター（BSC-CNS）は12月1日、スペイン初のオープンソースプロセッサ群Lagartoファミリーの最新版「Sargantana 4.0」を公開した。RVA23への完全準拠まであと1機能——すでに一部実装済みの、大量データを同時に処理する能力——に迫ったとし、オペレーティングシステムの対応拡大、よりコンパクトな設計、多数の不具合修正（うち25件はGitHub上の国際コミュニティが発見・修正）も盛り込んだ。SargantanaはEclipse財団のオープンハードウェア作業部会であるOpenHW Foundationにも採択され、品質保証・安定性・法的裏付けを得ることで、欧州の半導体企業が商用製品に採用しやすくなる。RISC-Vサーバーにとってこれはサーバー級シリコンではない。SargantanaはBSCの研究用プロトタイプコアであり、コア数、動作周波数、量産計画は非公開だ。意義は、サーバー向けソフトウェアの基線であるRVA23への準拠が欧州のオープンソースコアで進むことと、財団の管理下にあるオープンコアが商用採用へ向かう道筋にある。"
+    source: "BSC-CNS"
+    url: "https://www.bsc.es/news/bsc-news/bsc-launches-sargantana-40-the-latest-evolution-spain%E2%80%99s-first-open-source-chips"
+    vendors: ["BSC-CNS", "OpenHW Foundation"]
+    tags: ["チップ発表", "標準・仕様"]
+    importance: "low"
+  - date: "2026-12-01"
     title: "SiFive、RISC-Vデータセンターのセキュリティを解説—RVA23を基線にWorldGuardでハードウェア分離をコアからSoC・プラットフォームへ拡張"
     summary: "SiFiveは12月1日、公式ブログに「Protect the Platform: Security for RISC-V at Hyperscale」を公開した。データセンター製品マーケティング上級ディレクターのIvan Goldwasser氏が署名し、RISC-Vがマルチテナント型データセンターに入るにあたり、セキュリティをCPUコア内だけで完結させてはならないと主張する。記事はRVA23（サーバー向けはRVA23S64）をソフトウェアが依存できるプロセッサ／仮想化の基線と位置づけ、Hypervisor、ベクトル、定数時間実行（Zkt/Zvkt）、ポインタマスキング、CFI、Zkrエントロピー源が仕様に含まれることを挙げ、「RISC-V Server SoC仕様1.0」と「サーバープラットフォーム仕様1.0」がI/O、ファームウェア、起動フロー、管理プレーン、ハードウェアルートオブトラストへ境界を広げると説明する。さらに、RISC-V Internationalへ寄贈したWorldGuardを紹介する。SoCをWorld ID付きの分離ドメインに分割し、wgMarkerで各トランザクションに印を付け、wgCheckerが宛先で権限を検査することで、キャッシュ、メモリコントローラー、インターコネクト、プラットフォームの信頼リソースを保護し、ハイパーバイザーとIOMMUによる動的なテナント分離を補完する。RISC-Vサーバーにとっては製品発表ではなくベンダーの技術主張であり、新しいIP、チップ、顧客事例、第三者評価はない。価値は「RVA23＋サーバーSoC／プラットフォーム仕様＋WorldGuard」というセキュリティ経路を整理した点にあり、マルチテナントRISC-V基盤の安全設計を評価する枠組みとして使える。"
     source: "SiFive Blog"
@@ -40,6 +64,14 @@ items:
     vendors: ["Tenstorrent", "CoreLab Technology"]
     tags: ["ソフトウェアスタック"]
     importance: "low"
+  - date: "2026-11-30"
+    title: "達摩院玄鉄のHypervisorテストセットがRVA23認証のPoRに採用—仮想化拡張45種・2000以上のケースを財団のACTリポジトリへ"
+    summary: "玄鉄（XuanTie）は11月30日、公式チャネルで、RISC-V Internationalの認証・ソフトウェア委員会（CSC）の審査を経て、アリババ達摩院玄鉄チームが自社開発したHypervisorテストセットがRVA23認証のPlan of Record（PoR）に正式に組み込まれ、財団のACTリポジトリに統合されてRVA23認証プロセスの公式な一部になると発表した。今回の寄贈には750以上のベクトル命令をカバーするVectorテストスイートも含まれ、コードとドキュメントは20万行を超える。テストフレームワークDAMO RV ATSはQEMU、Sail、Spike、Whisperの4つの参照シミュレーターに適合済み。RVA23はアプリケーションプロセッサ向けの最初のプロファイル認証プログラムで、PoRはその認証根拠となる。RISC-VサーバーにとってHypervisor拡張はRVA23の必須要素であり仮想化とマルチテナントの土台であるため、テストが公式プログラムに入ることは、サーバーソフトウェアスタック（KVM、ハイパーバイザー、クラウドネイティブ）を同一の実行可能なケース群で判定できることを意味する。ただし、この消息はベンダー自身のチャネルによるもので、riscv.orgのブログとニュースフィードに対応する告知はなく、ACTリポジトリへの統合状況も公開されていない。"
+    source: "阿里达摩院玄铁（RuyiSDK 社区转载）"
+    url: "https://ruyisdk.cn/t/topic/2951"
+    vendors: ["DAMO Academy", "Alibaba", "RISC-V International"]
+    tags: ["標準・仕様"]
+    importance: "medium"
   - date: "2026-11-28"
     title: "NextSilicon、SC26でArbel RISC-VサーバーCPUのテストチップを展示—TSMC 5nm、2.5GHz、コアあたりL3 2MB"
     summary: "ServeTheHomeがSC26の会場でNextSiliconのArbel RISC-Vテストチップを確認した。小さなキャリアボードに載せられ、ブースのガラスケース内に展示されていた。NextSiliconはMaverick-2データフローアクセラレータで知られるが、Arbelはもともと同カードのシリアル制御プロセッサで、後に独立したサーバープロセッサとして発展したもの。TSMC 5nm、2.5GHz、10発行幅、480エントリのリオーダーバッファ、コアあたり64KBのL1命令キャッシュ、1MBのL2、2MBのL3を備え、RVVベクトル拡張をサポート、DDR5に加えてCXLも計画する。RISC-Vサーバーにとっては、アクセラレータ企業がRISC-VホストCPUを独自の製品ラインとして立ち上げた事例だが、展示されたのは起動検証用のテストチップであり、コア数、量産時期、性能データ、顧客は非公開。ServeTheHomeは量産版には少なくとも3GHz超と64〜128コアが必要だと見ており、データセンターでのRISC-Vの本格普及は2028年以降と予想している。"

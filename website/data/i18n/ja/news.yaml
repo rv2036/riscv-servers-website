@@ -3,8 +3,8 @@ items:
   - date: "2026-12-08"
     title: "InspireSemi の Thunderbird アクセラレータが TSMC の製造工程へ―1 チップ 1536 個のネイティブ FP64 RISC-V コア、4 チップの PCIe カードで計 6144 コア、初回出荷は 2027 年初の見込み"
     summary: "InspireSemi は 2026 年 12 月 8 日に会社の進捗を発表した。Thunderbird「基板上のスーパーコンピュータ」加速計算プラットフォームを SC26 に初出展して正式に発表し、チップは先月テープアウトして現在 TSMC で製造工程のかなり深い段階にあるという。1 チップあたり 1536 個の RISC-V CPU コアを集積し、すべてネイティブで FP64 に対応、会社が示す単チップ性能は 6 TFLOPS。A0 プロトタイプは 80 GFLOPS/W、平均レイテンシ 23 クロックを記録した。最初の製品形態は PCIe サーバー用アドインカード 1 枚に 4 チップと最大 384 GB のメモリを載せ、1 枚で 6144 コアを低遅延メッシュで接続する。約 6000 コアの x86／Arm サーバーは通常 1 ラック以上を要するとし、同等のコア数を 1 枚のカードに収めて消費電力を少なくとも 1 桁下げられると会社は主張する。ソフトウェアスタックは Linux、Zephyr RTOS、OpenMP、MPI といったオープン標準をそのまま使い、特定ベンダーへの固定を避ける。CEO の James Hickman 氏は SC26 の 1 週間で販売パイプラインが倍増したと述べ、完成した PCIe カードは 2027 年初に顧客へ出荷する見込み。Olds Research の Dan Olds 氏は、GPU の代替ではなく HPC と AI の混在ワークロード向けの位置づけだと評した。RISC-V サーバーの観点では、多コア RISC-V がアクセラレータカードの形で「テープアウト」から「量産前の製造」へ進み、FP64 と決定論的実行という GPU が苦手な HPC 領域を明確に狙っている点が意味を持つ。ただし 6 TFLOPS と 80 GFLOPS/W はいずれも A0 プロトタイプに関するベンダー値で第三者ベンチマークはなく、パイプライン「倍増」も絶対値が示されておらず、価格と顧客名も非公開だ。同社は 2024 年 6 月にテープアウト、2025 年 9 月に初回シリコンの成功を発表しており、今回の「先月テープアウト」が改版なのか再テープアウトなのかは説明されていない。"
-    source: "GlobeNewswire"
-    url: "https://www.globenewswire.com/news-release/2026/12/08/3417172/0/en/inspiresemi-thunderbird-chip-in-production-at-tsmc-as-sc26-launch-doubles-customer-pipeline.html"
+    source: "InspireSemi ニュースルーム"
+    url: "https://inspiresemi.com/33598-2/"
     vendors: ["InspireSemi"]
     tags: ["チップ発表", "HPC"]
     importance: "medium"

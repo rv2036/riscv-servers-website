@@ -3,8 +3,8 @@ items:
   - date: "2026-12-08"
     title: "InspireSemi 的 Thunderbird 加速卡进入台积电制造阶段：单芯片 1536 个原生 FP64 RISC-V 核，四芯片 PCIe 卡合计 6144 核，首批交付预计 2027 年初"
     summary: "InspireSemi 12 月 8 日发布公司进展：其 Thunderbird「片上超算」加速平台在 SC26 上首次参展并正式发布，芯片于上个月流片，目前已在台积电进入较深的制造阶段。单颗 Thunderbird 集成 1536 个 RISC-V CPU 核，全部原生支持 FP64，公司给出的单芯片算力为 6 TFLOPS；A0 原型实测 80 GFLOPS/W、平均延迟 23 个时钟周期。首发形态是一张 PCIe 服务器加速卡放四颗芯片、最多 384 GB 内存，即单卡 6144 核，用低延迟 mesh 互联；公司称约 6000 核的 x86 或 Arm 服务器通常要占满一个机架以上，Thunderbird 把同等核数压到一张卡，能耗至少低一个数量级。软件栈沿用 Linux、Zephyr RTOS、OpenMP 与 MPI 等开放标准，避免绑定单一厂商。CEO James Hickman 称 SC26 一周内销售管道翻倍，成品 PCIe 卡预计 2027 年初交付客户；Olds Research 的 Dan Olds 评价其定位不是替代 GPU，而是面向 HPC 与 AI 混合负载。对 RISC-V 服务器而言，这是多核 RISC-V 以服务器加速卡形态从「流片」推进到「量产前制造」，且明确以 FP64 与确定性执行切入 GPU 不擅长的 HPC 场景；但 6 TFLOPS 与 80 GFLOPS/W 均为厂商口径的 A0 原型数据，没有第三方基准，销售管道「翻倍」未给绝对数字，价格与客户名单也未披露；公司 2024 年 6 月曾宣布流片、2025 年 9 月宣布首硅成功，本次只说「上个月流片」，未说明是改版还是重新流片。"
-    source: "GlobeNewswire"
-    url: "https://www.globenewswire.com/news-release/2026/12/08/3417172/0/en/inspiresemi-thunderbird-chip-in-production-at-tsmc-as-sc26-launch-doubles-customer-pipeline.html"
+    source: "InspireSemi 新闻稿"
+    url: "https://inspiresemi.com/33598-2/"
     vendors: ["InspireSemi"]
     tags: ["芯片发布", "HPC"]
     importance: "medium"

@@ -3,8 +3,8 @@ items:
   - date: "2026-12-08"
     title: "InspireSemi의 Thunderbird 가속기가 TSMC 생산 단계로…칩당 네이티브 FP64 RISC-V 코어 1536개, 4칩 PCIe 카드로 총 6144코어, 첫 출하는 2027년 초 예상"
     summary: "InspireSemi가 2026년 12월 8일 회사 진행 상황을 발표했다. '칩 위의 슈퍼컴퓨터'로 부르는 Thunderbird 가속 컴퓨팅 플랫폼을 SC26에 처음 출품해 정식 공개했고, 칩은 지난달 테이프아웃해 현재 TSMC에서 상당히 진행된 생산 단계에 있다고 밝혔다. 칩 한 개에 RISC-V CPU 코어 1536개를 집적했고 모두 네이티브 FP64를 지원하며, 회사가 제시한 칩당 성능은 6 TFLOPS다. A0 프로토타입은 80 GFLOPS/W, 평균 지연 23클록을 기록했다. 첫 제품 형태는 PCIe 서버 애드인 카드 한 장에 칩 4개와 최대 384GB 메모리를 올려 카드당 6144코어를 저지연 메시로 연결하는 구성이다. 약 6000코어 규모의 x86·Arm 서버는 보통 랙 한 개 이상이 필요하지만 Thunderbird는 같은 코어 수를 카드 한 장에 담아 에너지를 최소 한 자릿수 줄일 수 있다고 회사는 주장한다. 소프트웨어 스택은 Linux, Zephyr RTOS, OpenMP, MPI 등 개방 표준을 그대로 사용해 특정 벤더 종속을 피한다. CEO James Hickman은 SC26 한 주 동안 영업 파이프라인이 두 배로 늘었고 완성된 PCIe 카드는 2027년 초 고객에게 출하할 예정이라고 말했다. Olds Research의 Dan Olds는 GPU 대체가 아니라 HPC와 AI 혼합 워크로드를 겨냥한 위치 설정이라고 평가했다. RISC-V 서버 관점에서 이 소식은 멀티코어 RISC-V가 가속 카드 형태로 '테이프아웃'에서 '양산 전 생산'으로 넘어가고, FP64와 결정론적 실행이라는 GPU가 취약한 HPC 영역을 분명히 겨냥한다는 의미가 있다. 다만 6 TFLOPS와 80 GFLOPS/W는 모두 A0 프로토타입에 대한 벤더 수치로 제3자 벤치마크가 없고, 파이프라인 '두 배'도 절대 수치가 없으며 가격과 고객 명단도 공개되지 않았다. 회사는 2024년 6월 테이프아웃, 2025년 9월 첫 실리콘 성공을 발표한 바 있어 이번 '지난달 테이프아웃'이 개정판인지 재테이프아웃인지는 설명하지 않았다."
-    source: "GlobeNewswire"
-    url: "https://www.globenewswire.com/news-release/2026/12/08/3417172/0/en/inspiresemi-thunderbird-chip-in-production-at-tsmc-as-sc26-launch-doubles-customer-pipeline.html"
+    source: "InspireSemi 뉴스룸"
+    url: "https://inspiresemi.com/33598-2/"
     vendors: ["InspireSemi"]
     tags: ["칩 발표", "HPC"]
     importance: "medium"

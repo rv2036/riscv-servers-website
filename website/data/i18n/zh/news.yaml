@@ -1,5 +1,13 @@
 # RISC-V 服务器新闻（中文母版，按日期倒序）
 items:
+  - date: "2026-12-17"
+    title: "灵睿智芯 CEO 刘洋在 2026 RISC-V 产业发展大会详解 P100 服务器级内核：动态 SMT4、8 译码 10 发射、超 20 级流水线，称测试片 8 月已在国产先进工艺流片"
+    summary: "张通社科技 12 月 17 日在搜狐刊出灵睿智芯创始人兼 CEO 刘洋在 2026 RISC-V 产业发展大会（12 月 10—11 日，上海张江）的演讲整理《智能体时代高性能 RISC-V CPU 创新实践》，手机新浪网同日转载。刘洋认为智能体把 CPU 重新推回算力中心，CPU 与 GPU 的配比正从 1:4 走向 1:1，甚至需要更多 CPU；他介绍公司的服务器级内核 P100 v1：国内唯一支持动态同时多线程（SMT4）的国产 RISC-V 内核，单核最高 4 线程，可在 SMT1 至 SMT4 之间按负载实时切换，另有固定双线程的静态模式以保证时延，每个核可独立设置线程模式（例如一颗 96 核 CPU 可混配单线程、双线程与动态四线程核）；微架构为超过 20 级的乱序流水线、8 译码/分派宽度与 10 发射宽度，称不依赖最先进工艺也能把主频做到 3GHz 以上，并提供企业级 RAS 的快速诊断、隔离与恢复。产业化方面，刘洋重申 P100 于今年初发布、基于 P100 的测试片 8 月已在国产先进工艺线完成 Tape-out，产品路线从 IP 授权起步，再走 Chiplet 并研发大 CPU；他还提出以 RISC-V 指令集扩展做「融合计算」（Beyond CPU、控算一体）。对 RISC-V 服务器而言，这是 P100 内核少见的公开技术口径汇总；但全部参数与进展均为公司自述，演讲未给出 SPEC 成绩、第三方实测、整机方案或量产时间表，也未点名合作系统厂商。"
+    source: "搜狐（张通社科技）"
+    url: "https://www.sohu.com/a/1116003120_546816"
+    vendors: ["Lingrui Zhixin 灵睿智芯"]
+    tags: ["芯片发布"]
+    importance: "low"
   - date: "2026-12-16"
     title: "QEMU 11.2 发布：新增 RISC-V 服务器平台参考机 riscv-server-ref 与配套 CPU，可按 Server Platform 1.0 规范用 EDK2 固件与 TPM 启动"
     summary: "QEMU 项目于 12 月 16 日创建 v11.2.0 发布标签，Linuxiac 同日刊出发布说明。与服务器直接相关的改动是新增 RISC-V 服务器平台参考机 riscv-server-ref：按 RISC-V Server Platform 规范 1.0 模拟操作系统、hypervisor 等便携式系统软件可以依赖的硬件与平台能力，集成 AIA 与 IOMMU 平台设备（riscv-iommu-sys），默认不带 AHCI、网卡、virtio-mmio 总线、fw_cfg 与 ACPI 表、只保留最小设备树，规范用法是用 EDK2 固件加 tpm-tis（后端为 swtpm）的 TPM 设备启动，并新增配套的 riscv-server-ref CPU 类型；后续规范升级会以带版本号的机器名并存，riscv-server-ref 保留为最新版别名。同版本还加入 Milk-V Duo（Sophgo CV1800B）板级支持、Zvabd 与 SiFive 自定义 int8 矩阵乘等 RISC-V 扩展、Debug 1.0 支持（sdtrig/sdext），以及 KVM 侧跨迁移保留 VCSR、定时器频率不一致时拒绝迁移、把 socket 拓扑传给 KVM AIA 等修正，另修了 IOMMU 的 IOATC 串行化与条目回收问题。对 RISC-V 服务器而言，这是固件与 OS 开发者不必等真机就能在 QEMU 上跑 Server Platform 1.0 规范启动链（EDK2 固件、TPM、RVA23 级平台设备）的基础设施；但它是面向开发测试的参考机、不是性能模型，默认配置刻意贴近规范最小集（无 ACPI 表、无 virtio-mmio），且截至 12 月 17 日 qemu.org 下载页仍列 11.2.0-rc4，正式版时间以 GitLab 上 12 月 16 日创建的 v11.2.0 标签为准。"

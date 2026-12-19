@@ -1,6 +1,14 @@
 # RISC-V 서버 뉴스(한국어판, 중국어 원본 대응, 날짜 내림차순)
 items:
   - date: "2026-12-17"
+    title: "KVM/riscv, Linux 7.5용 pull request 공개―G-stage 페이지 테이블 락리스 에이징, XArray 기반 hart→vCPU 매핑으로 MSI 주입 가속, TLB·dirty log와 PREEMPT_RT 수정 등 10개 항목"
+    summary: "Linux RISC-V 메일링리스트는 2026년 12월 17일(미 태평양시간) Anup Patel이 KVM 메인테이너 Paolo Bonzini에게 보낸 [GIT PULL] KVM/riscv changes for 7.5를 게재했다. 태그는 github.com/kvm-riscv/linux의 kvm-riscv-7.5-1이며 Linux 7.4-rc6를 기반으로 커밋 113be58(12월 17일)까지, 6명의 작성자가 만든 17개 패치·18개 파일(+397/-207)이다. Patel은 “이번에는 G-stage와 TLB 관련 수정·개선이 꽤 많다”고 한다. 나열된 10개 변경은 G-stage PTE를 GFN 범위에서 한꺼번에 락리스로 에이징하고 페이지 테이블 순회 시 G-stage PTE를 한 번만 읽기, G-stage PTE를 원자적으로 쓰기 보호, RCU grace period 후 G-stage 페이지 테이블 해제, XArray 기반 hart→vCPU 매핑으로 MSI 주입 가속, 게스트의 비정렬 MMIO 폴트를 게스트로 리디렉트, IMSIC vsfile_lock을 raw spinlock으로 바꾸고 vCPU 타이머 콜백을 hardirq 컨텍스트에서 실행(둘 다 PREEMPT_RT용), steal time 갱신 오버헤드 절감(사용자 접근 배치화, run_delay가 그대로면 갱신 생략), 호스트가 쓸 수 있는 리프 PTE에서만 dirty-log 쓰기 폴트를 빠른 경로로 처리, G-stage 페이지 테이블 메모리 회계, 이전·다음 호스트 CPU 양쪽에서 TLB sanitize, gstage TLB flush와 yield 콜백 도입이다. RISC-V 서버 관점에서 KVM은 RISC-V 가상화 호스트와 클라우드 플랫폼의 토대이며, G-stage 페이지 테이블·TLB 유지보수·dirty logging·vCPU 타이머와 인터럽트 주입은 게스트 메모리 관리, 라이브 마이그레이션, I/O 동작을 직접 좌우하므로 이번 변경은 해당 경로의 락과 오버헤드에 집중한다. 다만 병합 창을 위한 pull request이고(12월 19일 기준 Linux 메인라인 반영은 확인되지 않음), 메일에는 제목만 있고 성능 수치·회귀 시험 결과·특정 하드웨어 실측이 없으며, 일상적 유지보수 수준의 업데이트로 새 하드웨어 활성화나 아키텍처 신기능은 포함하지 않는다."
+    source: "Linux RISC-V 메일링리스트"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107273.html"
+    vendors: ["KVM", "Linux"]
+    tags: ["소프트웨어 스택"]
+    importance: "low"
+  - date: "2026-12-17"
     title: "링루이즈신 CEO 류양, 2026 RISC-V 산업발전대회에서 서버급 코어 P100 상세 소개―동적 SMT4, 8 디코드/10 이슈, 20단계 이상 파이프라인, 테스트 칩은 8월 국산 첨단 공정에서 테이프아웃 주장"
     summary: "장퉁서기술은 2026년 12월 17일 소후에 링루이즈신 창업자 겸 CEO 류양이 2026 RISC-V 산업발전대회(12월 10~11일, 상하이 장장)에서 한 연설 \"인텔리전트 에이전트 시대의 고성능 RISC-V CPU 혁신 실천\"을 정리한 글을 실었으며, 신랑모바일이 같은 날 전재했다. 류양은 에이전트 AI가 CPU를 다시 연산의 중심으로 되돌리고 있으며 CPU 대 GPU 비율이 1:4에서 1:1로, 나아가 GPU당 더 많은 CPU로 이동하고 있다고 주장한다. 그는 사내 서버급 코어 P100 v1을 소개한다. 동적 SMT4를 지원하는 국내 유일의 국산 RISC-V 코어로, 코어당 최대 4스레드이며 워크로드에 따라 SMT1에서 SMT4까지 실시간으로 전환하고, 지연 시간을 보장하기 위해 2스레드로 고정하는 정적 모드도 있으며 코어별로 개별 설정이 가능하다(예를 들어 96코어 CPU에서 단일 스레드, 듀얼 스레드, 동적 4스레드 코어를 섞어 배치). 마이크로아키텍처는 20단계를 넘는 슈퍼스칼라 아웃오브오더 파이프라인에 8 디코드/디스패치 폭과 10 이슈 폭을 갖추고, 가장 첨단 공정에 의존하지 않고도 3GHz 이상 클럭을 달성한다고 주장하며, 기업용 RAS로 신속한 진단·격리·복구를 제공한다. 사업화 측면에서 류양은 P100이 올해 초 발표됐고 P100 기반 테스트 칩이 8월 국산 첨단 공정 라인에서 테이프아웃을 마쳤다고 다시 밝혔으며, 제품 노선은 IP 라이선스에서 시작해 Chiplet을 거쳐 대형 CPU 개발로 나아간다고 설명했다. 그는 또 RISC-V 명령어 집합 확장으로 \"융합 연산\"(Beyond CPU, 제어·연산 일체화)을 제안했다. RISC-V 서버 관점에서 이 글은 P100의 기술 사양을 정리한 드문 공개 자료다. 다만 모든 수치와 진행 상황은 회사 측 설명이며, 연설에는 SPEC 성적, 제3자 실측, 완제품 설계, 양산 일정은 제시되지 않았고 협력 시스템 벤더의 이름도 없다."
     source: "搜狐(장퉁서기술)"

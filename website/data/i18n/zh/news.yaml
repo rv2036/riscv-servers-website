@@ -1,6 +1,14 @@
 # RISC-V 服务器新闻（中文母版，按日期倒序）
 items:
   - date: "2026-12-17"
+    title: "KVM/riscv 发出 Linux 7.5 合并窗口 pull request：G-stage 页表改为无锁老化、XArray 映射加速 MSI 注入，并带来 TLB、脏页日志与 PREEMPT_RT 修复等 10 项改动"
+    summary: "Linux RISC-V 邮件列表 12 月 17 日（太平洋时间）刊出 Anup Patel 发给 KVM 维护者 Paolo Bonzini 的 [GIT PULL] KVM/riscv changes for 7.5：标签 kvm-riscv-7.5-1 位于 github.com/kvm-riscv/linux，基于 Linux 7.4-rc6，末提交 113be58（12 月 17 日），由 6 名作者提交 17 个补丁、涉及 18 个文件（+397/-207）；Anup Patel 称本次「有相当多 G-stage 与 TLB 相关的修复和改进」。列出的 10 项改动为：在 GFN 区间内老化全部 G-stage PTE、以无锁方式老化 G-stage PTE、页表遍历时只读一次 G-stage PTE、以原子方式写保护 G-stage PTE、G-stage 页表在 RCU grace period 后释放；新增基于 XArray 的 hart 到 vCPU 映射以加速 MSI 注入；把客户机未对齐的 MMIO 异常重定向回客户机；将 IMSIC 的 vsfile_lock 改为 raw spinlock，并把 vCPU 定时器回调放到 hardirq 上下文执行（两项针对 PREEMPT_RT）；减少 steal time 更新开销（批量访问用户内存，run_delay 未变时跳过更新）；只在宿主可写叶 PTE 上快速处理脏页日志写故障；统计 G-stage 页表占用的内存；在前后两个宿主 CPU 上都做 TLB sanitize；引入 gstage TLB flush 与 yield 回调。对 RISC-V 服务器而言，KVM 是 RISC-V 虚拟化宿主与云平台的底座，G-stage 页表、TLB 维护、脏页日志以及 vCPU 定时器与中断注入直接决定客户机内存管理、热迁移和 I/O 表现，本次改动集中在这些路径的锁与开销上；但这是一份合并窗口的 pull request（截至 12 月 19 日未见于 Linux 主线），邮件只列标题级条目，未给出性能数据、回归测试结果或具体硬件实测，属日常维护级更新，不涉及新硬件使能或架构级新特性。"
+    source: "Linux RISC-V 邮件列表"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107273.html"
+    vendors: ["KVM", "Linux"]
+    tags: ["软件栈"]
+    importance: "low"
+  - date: "2026-12-17"
     title: "灵睿智芯 CEO 刘洋在 2026 RISC-V 产业发展大会详解 P100 服务器级内核：动态 SMT4、8 译码 10 发射、超 20 级流水线，称测试片 8 月已在国产先进工艺流片"
     summary: "张通社科技 12 月 17 日在搜狐刊出灵睿智芯创始人兼 CEO 刘洋在 2026 RISC-V 产业发展大会（12 月 10—11 日，上海张江）的演讲整理《智能体时代高性能 RISC-V CPU 创新实践》，手机新浪网同日转载。刘洋认为智能体把 CPU 重新推回算力中心，CPU 与 GPU 的配比正从 1:4 走向 1:1，甚至需要更多 CPU；他介绍公司的服务器级内核 P100 v1：国内唯一支持动态同时多线程（SMT4）的国产 RISC-V 内核，单核最高 4 线程，可在 SMT1 至 SMT4 之间按负载实时切换，另有固定双线程的静态模式以保证时延，每个核可独立设置线程模式（例如一颗 96 核 CPU 可混配单线程、双线程与动态四线程核）；微架构为超过 20 级的乱序流水线、8 译码/分派宽度与 10 发射宽度，称不依赖最先进工艺也能把主频做到 3GHz 以上，并提供企业级 RAS 的快速诊断、隔离与恢复。产业化方面，刘洋重申 P100 于今年初发布、基于 P100 的测试片 8 月已在国产先进工艺线完成 Tape-out，产品路线从 IP 授权起步，再走 Chiplet 并研发大 CPU；他还提出以 RISC-V 指令集扩展做「融合计算」（Beyond CPU、控算一体）。对 RISC-V 服务器而言，这是 P100 内核少见的公开技术口径汇总；但全部参数与进展均为公司自述，演讲未给出 SPEC 成绩、第三方实测、整机方案或量产时间表，也未点名合作系统厂商。"
     source: "搜狐（张通社科技）"

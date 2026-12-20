@@ -1,5 +1,13 @@
 # RISC-V 服务器新闻（中文母版，按日期倒序）
 items:
+  - date: "2026-12-18"
+    title: "openKylin 宣布 Tenstorrent tt-metal 完成 RISC-V 64 主机适配：Wormhole n150 双平台验证通过，算子结果与 x86_64 逐位一致"
+    summary: "openKylin 社区 12 月 18 日发布消息，Tenstorrent 开源 AI 软件栈 tt-metal 已完成 RISC-V 64 主机适配，运行 openKylin 的 RISC-V 设备可驱动 Wormhole AI 加速卡，完成设备识别、推理计算与结果回传；RISC-V 由此与 x86_64、aarch64 一并成为 tt-metal 支持的主机架构。适配由 openKylin RISC-V SIG 与 RISC-V-AI SIG 的社区开发者协同贡献并推动合入，先后在超睿 UR-DP1000（openKylin 2.0）与进迭时空 K3（openKylin 3.0）两个平台验证：Wormhole n150 的构建、识别与推理通过，n300 双芯片可正常识别；UR-DP1000 上 tt-metalium-validation-smoke 1939 项、tt-nn-validation-basic 636 项测试全部通过，ttnn 的 add、matmul、exp、softmax 等算子结果与 x86_64 逐位一致。社区自 2025 年 7 月起推动该工作，覆盖 riscv64 GCC 工具链、构建流程与运行时支持，并同步推动 tt-umd、luwen 完成 RISC-V 适配，改动经上游评审后合入 tt-metal 主线。K3 平台上还发现并定位了快调度下的缓存一致性兼容问题，已向 tt-umd 与 tt-metal 上游提交修复，修复后可启用 trace 加速，Qwen2.5-1.5B-Instruct 在 K3 配 Wormhole n150 上完成端到端推理。对 RISC-V 服务器而言，此前这类 AI 加速卡的主机侧软件栈主要面向 x86_64 与 aarch64，这条把 RISC-V 主机接进了 Tenstorrent 的 AI 计算栈；但上游仍将 RISC-V 主机支持标注为实验性（experimental），K3 的缓存一致性修复仍在评审，社区公告未给出推理性能数字与所用 tt-metal 版本号。"
+    source: "openKylin 社区"
+    url: "https://www.openkylin.top/news/4276-cn.html"
+    vendors: ["openKylin", "Tenstorrent"]
+    tags: ["操作系统", "软件栈"]
+    importance: "medium"
   - date: "2026-12-17"
     title: "KVM/riscv 发出 Linux 7.5 合并窗口 pull request：G-stage 页表改为无锁老化、XArray 映射加速 MSI 注入，并带来 TLB、脏页日志与 PREEMPT_RT 修复等 10 项改动"
     summary: "Linux RISC-V 邮件列表 12 月 17 日（太平洋时间）刊出 Anup Patel 发给 KVM 维护者 Paolo Bonzini 的 [GIT PULL] KVM/riscv changes for 7.5：标签 kvm-riscv-7.5-1 位于 github.com/kvm-riscv/linux，基于 Linux 7.4-rc6，末提交 113be58（12 月 17 日），由 6 名作者提交 17 个补丁、涉及 18 个文件（+397/-207）；Anup Patel 称本次「有相当多 G-stage 与 TLB 相关的修复和改进」。列出的 10 项改动为：在 GFN 区间内老化全部 G-stage PTE、以无锁方式老化 G-stage PTE、页表遍历时只读一次 G-stage PTE、以原子方式写保护 G-stage PTE、G-stage 页表在 RCU grace period 后释放；新增基于 XArray 的 hart 到 vCPU 映射以加速 MSI 注入；把客户机未对齐的 MMIO 异常重定向回客户机；将 IMSIC 的 vsfile_lock 改为 raw spinlock，并把 vCPU 定时器回调放到 hardirq 上下文执行（两项针对 PREEMPT_RT）；减少 steal time 更新开销（批量访问用户内存，run_delay 未变时跳过更新）；只在宿主可写叶 PTE 上快速处理脏页日志写故障；统计 G-stage 页表占用的内存；在前后两个宿主 CPU 上都做 TLB sanitize；引入 gstage TLB flush 与 yield 回调。对 RISC-V 服务器而言，KVM 是 RISC-V 虚拟化宿主与云平台的底座，G-stage 页表、TLB 维护、脏页日志以及 vCPU 定时器与中断注入直接决定客户机内存管理、热迁移和 I/O 表现，本次改动集中在这些路径的锁与开销上；但这是一份合并窗口的 pull request（截至 12 月 19 日未见于 Linux 主线），邮件只列标题级条目，未给出性能数据、回归测试结果或具体硬件实测，属日常维护级更新，不涉及新硬件使能或架构级新特性。"
@@ -120,6 +128,14 @@ items:
     vendors: ["蓝芯算力", "中国移动"]
     tags: ["整机与主板", "软件栈"]
     importance: "low"
+  - date: "2026-12-10"
+    title: "RISE 发布 2027 软件路线图：把 RVA23 服务器与数据中心就绪列为独立产品线，覆盖固件/UEFI/ACPI、虚拟化、BMC 运维与数据库、AI 推理负载"
+    summary: "RISE（RISC-V 软件生态项目）12 月 10 日发布 2027 软件路线图，作者为 Qualcomm 的 Ludovic Henry（RISE 技术指导委员会联席主席）。路线图分两条产品线——服务器与数据中心、嵌入式与 IoT——外加一层共享生态基础设施。服务器线的目标是把代表性 RVA23 系统从首次启动带到可重复部署的工作负载，分四块：平台兼容（标准固件、ACPI、UEFI、设备发现、内核支持与硬件接口）、机群运维（BMC 集成、管理 API、遥测、可靠性特性、调试、安全更新与恢复）、云执行（虚拟化、机密计算、容器、编排、可观测性与发布工程）、负载就绪（数据库、数据分析、AI 推理、Agentic AI 与应用服务，经维护中的渠道交付）；RISE 称将与 RISC-V International、Open Compute Project、整机与发行版厂商及上游社区合作。共享基础设施包括 RISC-V Developer Cloud、原生 CI runner、RISE Python 包索引、conda-forge、npm 与 Maven 的评估，以及约 180 个 Docker 官方镜像的 riscv64 覆盖审计；六项战略投入重点为共享工程基础、开发者接入与 CI 基础设施、RVA23 服务器与数据中心就绪、嵌入式与 IoT 平台收敛、AI 与加速计算、应用与负载部署。对 RISC-V 服务器而言，这是 Server Platform 1.0 之后一份把「服务器就绪」拆成工程项的公开路线图，并把 BMC、遥测、机密计算、数据库等以往少被提及的环节列入；但路线图是计划而非交付，RISE 称 2027 年初才发布优先级投资清单，各项也尚无时间表与验收数据。"
+    source: "RISE（RISC-V 软件生态项目）"
+    url: "https://riseproject.dev/2026/12/10/rise-2027-software-roadmap/"
+    vendors: ["RISE"]
+    tags: ["软件栈", "标准与规范"]
+    importance: "medium"
   - date: "2026-12-10"
     title: "恒一纪元首发服务器级 RISC-V 内核「长风一号」：称单核性能超 25 分/GHz、3GHz 下 77 分，同步推出云帆软件迁移平台"
     summary: "12 月 10 日，在 2026 RISC-V 产业发展大会（上海张江科学会堂）上，深圳恒一纪元创始人兼 CEO 高剑林在《AI 时代的算力底座：RISC-V CPU 的高性能带动生态破局》的演讲中首次公开自研服务器级 RISC-V 内核「长风一号」，公司给出的数据是单核性能超过 25 分/GHz、3GHz 主频下单核 77 分，并称这是 RISC-V 高性能内核的全球最高分，对标英伟达 Vera CPU 与 AMD Zen 5。该内核定位下一代高性能数据中心与 AI Agent 场景，官方称针对智能体负载中的任务调度、频繁分支跳转、不规则访存以及 CPU 与加速器的协同计算，在指令前端、乱序执行、访存子系统与 Cache 体系等微架构环节做了针对性优化。同场还发布三套配套工具：多智能体软件迁移平台「云帆」，截至 12 月 1 日累计迁移 302 个软件案例，覆盖基础工具链、数据库、云原生与 AI 软件栈，官方称平均迁移耗时 13 分 27 秒、平均基础验证 56 秒；面向智能体应用的 CPU 性能评测台架「云海」；以及做芯片建模与架构预研的「云山」。公司 2026 年 4 月成立于深圳，高剑林此前任腾讯蓬莱实验室总监，主导紫霄、沧海、玄灵等自研芯片，恒一纪元于 9 月完成天使轮融资。对 RISC-V 服务器而言，单核性能是这一架构进入数据中心主赛道的第一道门槛，若 77 分@3GHz 的口径成立，RISC-V 服务器核将被拉进与主流 x86、Arm 服务器核同一个讨论区间；但该成绩为公司自述，报道未注明 SPEC 版本（2006 或 2017）、测试环境与核数配置，也没有第三方复现或官方 benchmark 提交结果，目前仍处在内核（IP）阶段，未披露流片时间、整机方案与客户，「全球最高分」属厂商口径。"

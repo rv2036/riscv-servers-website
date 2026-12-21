@@ -1,5 +1,29 @@
 # RISC-V 服务器新闻（中文母版，按日期倒序）
 items:
+  - date: "2026-12-20"
+    title: "KVM/riscv 提出 PVM 后端 RFC：没有 H 扩展的 RISC-V 主机也能用 KVM 跑 Linux 客户机，以 Sv39 影子 MMU 实现，QEMU 上多 vCPU 验证通过"
+    summary: "Linux RISC-V 邮件列表 12 月 20 日（太平洋时间）刊出 Ruoqing He 的 [RFC PATCH 0/10] KVM: riscv: Add PVM backend without H extension：为 KVM/riscv 增加基于页表的 PVM（Pagetable-based Virtual Machine）后端，让没有 Hypervisor（H）扩展的 RISC-V 主机也能通过 /dev/kvm 运行 Linux 客户机；事件模型沿用 x86 PVM 规范并使用 PVCS。H 扩展硬件上的 RISC-V KVM 用 G-stage 页表、没有软件影子 MMU，因此该系列为 PVM 增加 Sv39 影子 MMU：客户机 S 态与 U 态都运行在硬件 U 态、用两张影子页表，宿主内核 PGD 槽以 PTE_U=0 别名映射，影子 MMU 锁住宿主页并用 rmap 处理 mmu_notifier 失效与脏页日志写保护，支持 2MiB 影子页。补丁 1 把 H 扩展代码从 kvm.ko 拆成 kvm-riscv-h.ko 并加入 kvm_riscv_ops，kvm.ko 不再自己创建 /dev/kvm，需加载 kvm-riscv-h.ko 或 kvm-pvm.ko（两者只能加载其一）；补丁 4、5 加入影子 MMU 与 kvm-pvm.ko，补丁 6 启用共享内核内 AIA 的模拟模式并模拟 S 态 AIA CSR，后续补丁加入宿主与客户机 PVCS 路径、客户机内存布局和 KVM selftests。后端实现现有 RISC-V KVM UAPI，QEMU 等 VMM 无需 PVM 专用改动；客户机内核需以 CONFIG_PVM_GUEST=y 构建，以半虚拟化方式在 U 态运行 S 态。作者在关闭 H 的 QEMU virt 上测试（h=false、sv48/sv57 关闭）：pvm_test、pvm_huge_test、pvm_race_test 通过，未修改的上游 QEMU 8.2 能经内核内 AIA 启动带 virtio-blk/virtio-net 的多 vCPU Linux 客户机；h=true 的宿主上 kvm-riscv-h.ko 仍能正常运行 H 扩展客户机。当前限制：宿主内核必须用 Sv39 分页，客户机内存受 Sv39 布局限制为 4GiB，客户机内核的 CONFIG_PVM_GUEST 会关闭 KVM 与 KASAN；系列基于 Linux 7.4 加 kvm-riscv/next，属 RFC、仅 QEMU 测试，未见真机验证与合入时间表。对 RISC-V 服务器而言，它把 KVM 的门槛从「必须带 H 扩展」降到「有 Sv39 分页即可」，为没有 H 扩展的存量芯片与低成本主机提供一条虚拟化路径；但 4GiB 客户机内存上限与 Sv39 限制使其目前只适合轻量场景。"
+    source: "Linux RISC-V 邮件列表"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107426.html"
+    vendors: ["KVM", "Linux"]
+    tags: ["软件栈"]
+    importance: "medium"
+  - date: "2026-12-20"
+    title: "RISC-V KVM 提出 SBI PMU 硬件计数器状态迁移 RFC：以 ONE_REG 暴露每 vCPU 的 GLOBAL 与计数器状态，修复 perf stat 客户机热迁移后读计数器触发非法指令"
+    summary: "Linux RISC-V 邮件列表 12 月 20 日（太平洋时间）刊出阿里巴巴工程师 Fangyu Yu 的 [RFC PATCH 0/7] RISC-V: KVM: Migrate SBI PMU hardware counter state：让 KVM 在热迁移时把 SBI PMU 的硬件计数器状态从源主机传到目标主机。背景是客户机可以在 perf 事件打开的状态下迁移：arm64 与 x86 的 KVM 已允许用户态保存、恢复客户机 PMU 的计数器值与事件选择子，而 RISC-V 上 KVM 自己持有计数器绑定和 SBI PMU 快照页地址，VMM 无法把二者传给目的端——作者实测 Linux 客户机跑 perf stat 时迁移能完成，但下一次读计数器会在 riscv_pmu_ctr_read_csr() 触发非法指令；注册过快照页的客户机在目的端也会丢失注册。设计上通过 ONE_REG 为每个 vCPU 暴露一个 GLOBAL 寄存器、为每个硬件计数器暴露一个 COUNTER(i)：用 SBI_PMU_STOP_FLAG_RESET 停计数器会在保留计数值的同时释放绑定，零事件索引可让 KVM 在不分配 perf 事件的情况下恢复计数值，GLOBAL 还携带快照页 GPA、started 与 overflow 掩码，SIP 携带挂起的 PMU 中断；目的端 VMM 在尚未运行过的 vCPU 上暂存计数器记录，再从将运行该 vCPU 的线程写 GLOBAL，KVM 先完整校验并创建 perf 事件然后安装，失败则保留原有状态。两端需暴露相同的虚拟计数器布局，ABI 覆盖标准硬件事件与缓存事件；原始事件要求每个可用 hart 对选择子与过滤器的解释一致，绑定 SBI 固件事件时读取 GLOBAL 会返回 -EOPNOTSUPP。系列基于 Linux 7.4-rc7 加主线更改至 d74658b96e25，作者在 QEMU TCG 的 RV64 L1 宿主上让两层 QEMU 都走 KVM 并配合修改版 QEMU（x-kvm-pmu-state-migration=on）做往返迁移测试：单 vCPU（aia=none）与四 vCPU（aia=aplic-imsic）各收集 72 个连续样本，停止的计数器在迁移后保持数值，get-reg-list --config=sbi-pmu 与 sbi_pmu_test 在 18、31 个硬件计数器下均通过。对 RISC-V 服务器而言，这条补的是云平台热迁移的一块缺口——此前客户机带 perf 计数器迁移会出错，现在有了可保存/恢复的 ABI 草案；但它是 RFC，仅 QEMU 环境验证，尚无硬件实测与合入计划。"
+    source: "Linux RISC-V 邮件列表"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107401.html"
+    vendors: ["KVM", "Linux", "Alibaba"]
+    tags: ["软件栈"]
+    importance: "low"
+  - date: "2026-12-20"
+    title: "第一财经专访赛昉科技副总裁赵晶：RISC-V 进数据中心先从 BMC 管理芯片切入，JH-B100 已量产，产业化看系统竞争力与供应链"
+    summary: "第一财经 12 月 20 日刊出对赛昉科技副总裁赵晶的专访（作者一知），谈 RISC-V 进数据中心的产业化问题。赵晶认为，衡量 RISC-V 的成功不能只看 RISC-V 自身，而要看它所赋能的产品和产业；RISC-V 是技术底座，开放与灵活带来创新自由，但自由不等于商业竞争力，AI 公司的商业化案例更多是因为处在被智能化应用需求驱动、离终端更近的价值层级。赛昉选择从服务器 BMC（基板管理控制器）芯片切入数据中心：AI 数据中心里 BMC 负责温度、电压、功耗与设备状态监控，支持远程开机、故障诊断、固件更新，并在主机不能正常工作时提供独立带外运维管理；GPU 服务器、液冷、高功率供电与机柜级架构提高了管理对象数量与复杂度，给 BMC 及相关管理控制芯片带来机会。赵晶称公司借 RISC-V 的灵活与开放按管理场景做软硬件协同设计，并在现有管理体系内适配，而不是要求客户重建生态。文章提到赛昉此前宣布 JH-B100 已实现量产，并将其视为 RISC-V 在数据中心规模商用的案例；赵晶把产业化体会归纳为系统竞争力优先（客户关心服务器、机柜与数据中心能否更可靠高效运行，而不是单颗芯片性能）、尊重数据中心产业发展规律（验证、适配、维护成本与风险）和重视供应链，并称从能工作到成为客户信任的产品要经过软件适配、修 bug、回归测试、兼容性与现场支持等长期工程工作，操作系统能启动、能使用、能商用是三个不同阶段。对 RISC-V 服务器而言，这是服务器 BMC 这条落地方向少见的公开路径说明；但文中所述 JH-B100 量产为赛昉此前已公布的口径，专访未给出 JH-B100 的出货量、客户名单、核与软件细节。"
+    source: "第一财经"
+    url: "https://www.yicai.com/news/103498311.html"
+    vendors: ["StarFive 赛昉科技"]
+    tags: ["服务器出货"]
+    importance: "low"
   - date: "2026-12-18"
     title: "openKylin 宣布 Tenstorrent tt-metal 完成 RISC-V 64 主机适配：Wormhole n150 双平台验证通过，算子结果与 x86_64 逐位一致"
     summary: "openKylin 社区 12 月 18 日发布消息，Tenstorrent 开源 AI 软件栈 tt-metal 已完成 RISC-V 64 主机适配，运行 openKylin 的 RISC-V 设备可驱动 Wormhole AI 加速卡，完成设备识别、推理计算与结果回传；RISC-V 由此与 x86_64、aarch64 一并成为 tt-metal 支持的主机架构。适配由 openKylin RISC-V SIG 与 RISC-V-AI SIG 的社区开发者协同贡献并推动合入，先后在超睿 UR-DP1000（openKylin 2.0）与进迭时空 K3（openKylin 3.0）两个平台验证：Wormhole n150 的构建、识别与推理通过，n300 双芯片可正常识别；UR-DP1000 上 tt-metalium-validation-smoke 1939 项、tt-nn-validation-basic 636 项测试全部通过，ttnn 的 add、matmul、exp、softmax 等算子结果与 x86_64 逐位一致。社区自 2025 年 7 月起推动该工作，覆盖 riscv64 GCC 工具链、构建流程与运行时支持，并同步推动 tt-umd、luwen 完成 RISC-V 适配，改动经上游评审后合入 tt-metal 主线。K3 平台上还发现并定位了快调度下的缓存一致性兼容问题，已向 tt-umd 与 tt-metal 上游提交修复，修复后可启用 trace 加速，Qwen2.5-1.5B-Instruct 在 K3 配 Wormhole n150 上完成端到端推理。对 RISC-V 服务器而言，此前这类 AI 加速卡的主机侧软件栈主要面向 x86_64 与 aarch64，这条把 RISC-V 主机接进了 Tenstorrent 的 AI 计算栈；但上游仍将 RISC-V 主机支持标注为实验性（experimental），K3 的缓存一致性修复仍在评审，社区公告未给出推理性能数字与所用 tt-metal 版本号。"

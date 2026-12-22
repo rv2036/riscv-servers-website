@@ -1,5 +1,29 @@
 # RISC-V 服务器新闻（中文母版，按日期倒序）
 items:
+  - date: "2026-12-22"
+    title: "人民日报头版报道深圳 AI 产业：蓝芯算力 LX500 通智融合服务器芯片主机在国内外陆续测试，南山战略新兴产业投资公司分两轮累计投资 1.4 亿元"
+    summary: "人民日报 12 月 22 日头版《深圳持续推动人工智能产业全链条发展》提到，深圳南山智园的蓝芯算力实验室里，搭载 LX500 芯片的主机稳定运转，这款「RISC-V + 人工智能」通智融合服务器芯片正陆续在国内外测试；蓝芯算力创始人卢山称单轮芯片流片成本高昂，中小企业难以承担，深圳市南山战略新兴产业投资有限公司分两轮累计投资 1.4 亿元，补上发展资金缺口。文章其余部分为深圳算力基础设施（超算二期、深圳开放智算中心）、训力券与模型券、机器人与大模型企业等 AI 产业全链条内容。对 RISC-V 服务器而言，这是官方党媒对蓝芯 LX500 服务器芯片测试进展与地方国资投资金额的少见公开表述；但文中未给出 LX500 的测试项目、性能数据、客户或量产时间，也未披露该轮投资的估值与股权比例。"
+    source: "人民日报"
+    url: "http://finance.people.com.cn/n1/2026/1222/c1004-40855315.html"
+    vendors: ["蓝芯算力"]
+    tags: ["并购与投资"]
+    importance: "low"
+  - date: "2026-12-21"
+    title: "OpenAI 发布 Voyager 计划与 GPT-Ada：从零设计 64 位乱序 RISC-V CPU 核，满足全部三项标准的设计平均估算吞吐为参考核 5 倍"
+    summary: "OpenAI 12 月 21 日发布 Voyager 计划，并披露首个模型 GPT-Ada 在芯片设计方向的结果：给它一份书面规格，要求从零设计一个高性能 64 位 RISC-V CPU 核——在固定芯片面积上限内超过乱序执行的 RISC-V 参考核，正确执行 RV64GC 指令集并遵守系统内数据共享规则；微架构由模型自行决定，再由它写出实现该微架构的 RTL 代码。OpenAI 用 EDA 工具检查设计并估算性能，仿真行为与 RISC-V 参考模拟器 Spike 对比：在最高推理强度下，90% 的设计满足全部三项标准，并在每个留出工作负载上超过参考核；仿真中该核启动 Linux 并通过内存测试。吞吐按每秒指令数估算（仿真 IPC 乘以估算最高时钟频率），合格设计的平均估算吞吐为参考核的 5.0 倍，GPT-6.3 Astra 为 2.1 倍、GPT-6.2 Astra 为 1.6 倍；在 SemiAnalysis 的 GDPx 芯片设计基准中 GPT-Ada 持续模式得 37.1 分，Claude Fable 5.2 得 15.6 分。GPT-Ada 是 Voyager 计划首个提供给少数合作企业与研究机构的模型，评估基于 OpenAI 专有芯片设计与基准，模型尚未公开发布。对 RISC-V 服务器而言，这意味着 AI 开始能独立交付 64 位高性能乱序核的 RTL 设计；但结果只有仿真与估算吞吐，未见流片、面积与频率数值、RTL 公开或与商用 RISC-V IP 的横向对比。"
+    source: "OpenAI"
+    url: "https://openai.com/index/voyager/"
+    vendors: ["OpenAI"]
+    tags: ["芯片设计"]
+    importance: "medium"
+  - date: "2026-12-21"
+    title: "Intel oneDNN 3.15 将 RISC-V 64 位处理器支持从实验性提升为生产级，新增 Linux RV64 预编译包并列出多项 RVV 性能优化"
+    summary: "Intel 与 UXL Foundation 的 oneDNN 于 12 月 21 日发布 v3.15：功能部分的「RISC-V Processors」一节写明，将 RISC-V 64 位（RV64）处理器支持从实验（experimental）提升为生产级（production）；可用性部分新增的预编译二进制包中，包含 Linux RV64 仅 CPU 构建。性能部分还列出多项 RISC-V 优化：f32/f16/bf16 批归一化前向训练、f32 层归一化反向与 f16 层归一化前向、非连续归约轴的 f32 softmax/logsoftmax 与向量长度 256 位以上的 f16/bf16 softmax、channels-first 池化与 channels-last 的 f16 最大池化、f32 重采样、以 f16 为目的类型的 1x1 卷积与内积、带 f32 偏置的 f16/bf16 matmul，以及向量长度 1024 位以上的连续 reorder。oneDNN 是 Intel 与 UXL Foundation 维护的开源深度学习算子库。对 RISC-V 服务器而言，RV64 不再被标为实验性支持，且官方开始提供 RV64 预编译包，降低了在 RISC-V 服务器上部署深度学习推理软件栈的门槛；但发布说明没有给出任何性能数字、基准测试或具体 RVV 配置要求，也未说明此前标为实验性时缺少哪些功能。"
+    source: "oneDNN 发布说明（GitHub）"
+    url: "https://github.com/uxlfoundation/oneDNN/releases/tag/v3.15"
+    vendors: ["Intel", "UXL Foundation"]
+    tags: ["软件栈"]
+    importance: "medium"
   - date: "2026-12-20"
     title: "KVM/riscv 提出 PVM 后端 RFC：没有 H 扩展的 RISC-V 主机也能用 KVM 跑 Linux 客户机，以 Sv39 影子 MMU 实现，QEMU 上多 vCPU 验证通过"
     summary: "Linux RISC-V 邮件列表 12 月 20 日（太平洋时间）刊出 Ruoqing He 的 [RFC PATCH 0/10] KVM: riscv: Add PVM backend without H extension：为 KVM/riscv 增加基于页表的 PVM（Pagetable-based Virtual Machine）后端，让没有 Hypervisor（H）扩展的 RISC-V 主机也能通过 /dev/kvm 运行 Linux 客户机；事件模型沿用 x86 PVM 规范并使用 PVCS。H 扩展硬件上的 RISC-V KVM 用 G-stage 页表、没有软件影子 MMU，因此该系列为 PVM 增加 Sv39 影子 MMU：客户机 S 态与 U 态都运行在硬件 U 态、用两张影子页表，宿主内核 PGD 槽以 PTE_U=0 别名映射，影子 MMU 锁住宿主页并用 rmap 处理 mmu_notifier 失效与脏页日志写保护，支持 2MiB 影子页。补丁 1 把 H 扩展代码从 kvm.ko 拆成 kvm-riscv-h.ko 并加入 kvm_riscv_ops，kvm.ko 不再自己创建 /dev/kvm，需加载 kvm-riscv-h.ko 或 kvm-pvm.ko（两者只能加载其一）；补丁 4、5 加入影子 MMU 与 kvm-pvm.ko，补丁 6 启用共享内核内 AIA 的模拟模式并模拟 S 态 AIA CSR，后续补丁加入宿主与客户机 PVCS 路径、客户机内存布局和 KVM selftests。后端实现现有 RISC-V KVM UAPI，QEMU 等 VMM 无需 PVM 专用改动；客户机内核需以 CONFIG_PVM_GUEST=y 构建，以半虚拟化方式在 U 态运行 S 态。作者在关闭 H 的 QEMU virt 上测试（h=false、sv48/sv57 关闭）：pvm_test、pvm_huge_test、pvm_race_test 通过，未修改的上游 QEMU 8.2 能经内核内 AIA 启动带 virtio-blk/virtio-net 的多 vCPU Linux 客户机；h=true 的宿主上 kvm-riscv-h.ko 仍能正常运行 H 扩展客户机。当前限制：宿主内核必须用 Sv39 分页，客户机内存受 Sv39 布局限制为 4GiB，客户机内核的 CONFIG_PVM_GUEST 会关闭 KVM 与 KASAN；系列基于 Linux 7.4 加 kvm-riscv/next，属 RFC、仅 QEMU 测试，未见真机验证与合入时间表。对 RISC-V 服务器而言，它把 KVM 的门槛从「必须带 H 扩展」降到「有 Sv39 分页即可」，为没有 H 扩展的存量芯片与低成本主机提供一条虚拟化路径；但 4GiB 客户机内存上限与 Sv39 限制使其目前只适合轻量场景。"

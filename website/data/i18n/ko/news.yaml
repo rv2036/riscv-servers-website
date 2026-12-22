@@ -1,5 +1,29 @@
 # RISC-V 서버 뉴스(한국어판, 중국어 원본 대응, 날짜 내림차순)
 items:
+  - date: "2026-12-22"
+    title: "인민일보 1면이 보도한 선전 AI 산업―랑신컴퓨팅 LX500 통지융합 서버 칩 탑재 호스트 국내외 시험 중, 난산전략신흥산업투자회사가 2차례 걸쳐 누적 1억 4천만 위안 투자"
+    summary: "인민일보 12월 22일자 1면 '선전이 인공지능 산업 전 체인 발전을 지속 추진' 기사는 선전 난산즈위안의 랑신컴퓨팅(Lanxin Computing) 실험실에서 LX500 칩을 탑재한 호스트가 안정적으로 가동 중이며, 이 자체 개발한 'RISC-V + 인공지능' 통지융합 서버 칩이 국내외에서 차례로 시험되고 있다고 전했다. 랑신컴퓨팅 창업자 루산은 한 번의 테이프아웃 비용이 높아 중소기업이 감당하기 어렵다고 말했으며, 선전시 난산전략신흥산업투자유한공사가 두 차례에 걸쳐 누적 1억 4천만 위안을 투자해 자금 부족을 메웠다고 밝혔다. 기사의 나머지는 선전의 컴퓨팅 인프라(국가초계산 선전센터 2기, 선전 개방지산센터), 훈력권·모형권, 로봇·대형 모델 기업 등 AI 산업 전 체인 내용이다. RISC-V 서버 입장에서는 당 기관지가 LX500 서버 칩의 시험 진행과 지방 국유 투자 금액을 언급한 드문 사례이지만, LX500의 시험 항목, 성능 데이터, 고객, 양산 시점은 밝히지 않았고 투자의 기업가치나 지분율도 공개하지 않았다."
+    source: "인민일보"
+    url: "http://finance.people.com.cn/n1/2026/1222/c1004-40855315.html"
+    vendors: ["蓝芯算力"]
+    tags: ["인수합병·투자"]
+    importance: "low"
+  - date: "2026-12-21"
+    title: "OpenAI, Voyager 프로그램과 GPT-Ada 공개―64비트 아웃오브오더 RISC-V CPU 코어를 처음부터 설계, 세 기준 모두 충족한 설계의 평균 추정 처리량은 참조 코어의 5배"
+    summary: "OpenAI는 12월 21일 Voyager 프로그램을 발표하고 첫 모델 GPT-Ada의 칩 설계 분야 초기 결과를 공개했다. 서면 사양을 주고 고성능 64비트 RISC-V CPU 코어를 처음부터 설계하도록 했으며, 고정된 칩 면적 한도 안에서 아웃오브오더 RISC-V 참조 코어를 앞서고 RV64GC 명령 집합을 정확히 실행하며 시스템 내 데이터 공유 규칙을 지켜야 했다. 마이크로아키텍처는 모델이 스스로 정하고 이를 구현하는 RTL 코드도 모델이 작성했다. OpenAI는 EDA 도구로 설계를 검사하고 성능을 추정했으며, 시뮬레이션 동작을 RISC-V 참조 시뮬레이터 Spike와 비교했다. 최대 추론 강도에서 90%의 설계가 세 기준을 모두 충족하고 모든 held-out 워크로드에서 참조 코어를 앞섰다. 시뮬레이션에서 이 코어는 Linux를 부팅하고 메모리 테스트를 통과했다. 처리량은 초당 명령 수(시뮬레이션 IPC × 추정 최대 클록 주파수)로 추정했으며, 통과 설계의 평균 추정 처리량은 참조 코어의 5.0배, GPT-6.3 Astra는 2.1배, GPT-6.2 Astra는 1.6배였다. SemiAnalysis의 GDPx 칩 설계 벤치마크에서 GPT-Ada는 persistent 모드에서 37.1점, Claude Fable 5.2는 15.6점을 기록했다. GPT-Ada는 Voyager를 통해 소수 파트너 기업과 연구 기관에 제공되는 첫 모델이고, 평가는 OpenAI의 독점 칩 설계와 벤치마크에 기반하며 모델은 아직 공개되지 않았다. RISC-V 서버 입장에서는 AI가 64비트 고성능 아웃오브오더 코어의 RTL을 독자적으로 내놓기 시작했다는 뜻이지만, 결과는 시뮬레이션과 추정 처리량뿐이며 테이프아웃, 면적·주파수 수치, RTL 공개, 상용 RISC-V IP와의 비교는 없다."
+    source: "OpenAI"
+    url: "https://openai.com/index/voyager/"
+    vendors: ["OpenAI"]
+    tags: ["칩 설계"]
+    importance: "medium"
+  - date: "2026-12-21"
+    title: "Intel oneDNN 3.15, RISC-V 64비트 프로세서 지원을 실험적에서 프로덕션으로 승격―Linux RV64 사전 빌드 패키지 추가 및 RVV 최적화 다수"
+    summary: "Intel과 UXL Foundation의 oneDNN이 12월 21일 v3.15를 출시했다. 기능 부문의 'RISC-V Processors' 항목은 RISC-V 64비트(RV64) 프로세서 지원을 experimental에서 production으로 승격했다고 명시했고, 사용성 부문에서 새로 추가된 사전 빌드 바이너리 패키지에는 Linux RV64 CPU 전용 빌드가 포함된다. 성능 부문에도 RISC-V 최적화가 여러 개 나열됐다. f32/f16/bf16 배치 정규화 순전파 학습, f32 레이어 정규화 역전파와 f16 순전파, 비연속 축소 축을 쓰는 f32 softmax/logsoftmax와 벡터 길이 256비트 이상의 f16/bf16 softmax, channels-first 풀링과 channels-last f16 최대 풀링, f32 리샘플링, 출력 형식이 f16인 1x1 합성곱과 내적, f32 바이어스가 있는 f16/bf16 matmul, 벡터 길이 1024비트 이상의 연속 reorder가 포함된다. oneDNN은 Intel과 UXL Foundation이 유지하는 오픈소스 딥러닝 연산자 라이브러리다. RISC-V 서버 입장에서는 RV64가 더 이상 실험적 지원이 아니고 공식 RV64 사전 빌드 패키지가 제공되기 시작해, RISC-V 서버에서 딥러닝 추론 스택을 배포하는 문턱이 낮아졌다. 다만 릴리스 노트에는 성능 수치나 벤치마크, 구체적인 RVV 구성 요건이 없고, 실험적이던 시절에 무엇이 빠져 있었는지도 밝히지 않았다."
+    source: "oneDNN 릴리스 노트(GitHub)"
+    url: "https://github.com/uxlfoundation/oneDNN/releases/tag/v3.15"
+    vendors: ["Intel", "UXL Foundation"]
+    tags: ["소프트웨어 스택"]
+    importance: "medium"
   - date: "2026-12-20"
     title: "KVM/riscv, PVM 백엔드 RFC 공개―H 확장 없는 RISC-V 호스트에서도 KVM으로 Linux 게스트 실행, Sv39 섀도 MMU 도입, QEMU 다중 vCPU 검증 통과"
     summary: "Linux RISC-V 메일링리스트는 12월 20일(미 태평양시간) Ruoqing He의 [RFC PATCH 0/10] KVM: riscv: Add PVM backend without H extension을 게재했다. KVM/riscv에 페이지 테이블 기반 PVM(Pagetable-based Virtual Machine) 백엔드를 추가해 Hypervisor(H) 확장이 없는 RISC-V 호스트에서도 /dev/kvm을 통해 Linux 게스트를 실행할 수 있게 하며, 이벤트 모델은 x86 PVM 사양을 따르고 PVCS를 사용한다. H 확장 하드웨어의 RISC-V KVM은 G-stage 페이지 테이블을 쓰고 소프트웨어 섀도 MMU가 없으므로, 이 시리즈는 PVM용 Sv39 섀도 MMU를 추가한다. 게스트 S 모드와 U 모드 모두 하드웨어 U 모드에서 두 개의 섀도 페이지 테이블로 실행되고, 호스트 커널 PGD 슬롯은 PTE_U=0으로 별칭 매핑되며, 섀도 MMU는 호스트 페이지를 고정하고 rmap으로 mmu_notifier 무효화와 dirty-log 쓰기 보호를 처리하며 2MiB 섀도 페이지를 지원한다. 패치 1은 H 확장 코드를 kvm.ko에서 kvm-riscv-h.ko로 분리하고 kvm_riscv_ops를 추가한다. kvm.ko는 더 이상 /dev/kvm을 직접 만들지 않고 kvm-riscv-h.ko 또는 kvm-pvm.ko를 로드해야 하며 둘 중 하나만 로드할 수 있다. 패치 4와 5가 섀도 MMU와 kvm-pvm.ko를 추가하고, 패치 6은 커널 내 공유 AIA의 에뮬레이션 모드를 켜고 S 모드 AIA CSR을 에뮬레이션하며, 이후 패치에서 호스트와 게스트의 PVCS 경로, 게스트 메모리 레이아웃, KVM selftests를 추가한다. 백엔드는 기존 RISC-V KVM UAPI를 구현하므로 QEMU 등 VMM은 PVM 전용 변경이 필요 없고, 게스트 커널은 CONFIG_PVM_GUEST=y로 빌드해 반가상화 S 모드를 U 모드에서 실행한다. 작성자는 H를 끈 QEMU virt(h=false, sv48=false, sv57=false)에서 검증해 pvm_test, pvm_huge_test, pvm_race_test가 통과했고, 수정하지 않은 업스트림 QEMU 8.2가 커널 내 AIA를 통해 virtio-blk/virtio-net이 붙은 다중 vCPU Linux 게스트를 부팅했으며, h=true 호스트에서는 kvm-riscv-h.ko가 H 확장 게스트를 정상 실행했다. 현재 제한은 호스트 커널이 Sv39 페이징을 사용해야 하고, Sv39 게스트 레이아웃으로 게스트 RAM이 4GiB로 제한되며, CONFIG_PVM_GUEST가 게스트 커널의 KVM과 KASAN을 끈다는 점이다. 시리즈는 Linux 7.4에 kvm-riscv/next를 얹은 기반의 RFC이며 QEMU에서만 검증됐고 실기 검증과 병합 일정은 없다. RISC-V 서버 입장에서는 KVM의 요건을 H 확장 필수에서 Sv39 페이징만 있으면 되는 것으로 낮춰 H 확장이 없는 기존 칩과 저가 호스트에 가상화 경로를 열어 주지만, 게스트 4GiB 상한과 Sv39 제약 때문에 당분간은 경량 시나리오에 적합하다."

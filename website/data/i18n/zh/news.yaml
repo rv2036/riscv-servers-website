@@ -8,6 +8,30 @@ items:
     vendors: ["蓝芯算力"]
     tags: ["并购与投资"]
     importance: "low"
+  - date: "2026-12-22"
+    title: "Linux 7.5 合并窗口 RISC-V 主架构 pull request 已并入主线：性能监控计数器委派、可预取 PCIe BAR 写合并 mmap()、RVA23 报告改进，sstatus.SIE 优化在部分负载上带来约 4% 提升"
+    summary: "Linux RISC-V 邮件列表 12 月 22 日（太平洋时间）刊出 Paul Walmsley 的 [GIT PULL] RISC-V updates for v7.5-rc1，pr-tracker-bot 当日确认已合并进 torvalds/linux（提交 ee89c1c96ab9）。pull 说明列出的改动包括：Atish Patra 的 9 个补丁新增从 M 态固件向 Linux 的性能监控计数器委派支持，并配套 QEMU virt 机器事件、sysfs 旧版事件编码与 tools/perf 的 CounterIDMask 事件字段；当存在 Svpbmt 或 THeadMae 厂商扩展时，支持对可预取 PCIe BAR 做写合并（write-combining）mmap()；hwprobe 改为只报告用户态可用的 ISA 扩展，移除 CONFIG_RISCV_ISA_V_DEFAULT_ENABLE 与「ISA 扩展包」概念，并改进 /proc/cpuinfo 与 hwprobe 的 RVA23 报告（Guodong Xu 的 ISA bases 位图与 rva23u64 检测等 11 个补丁）；arch_local_irq_restore() 减少对 sstatus.SIE 的 CSR 写，官方称在部分核心的部分负载上提升约 4%；另有 SiFive ccache 驱动、KASAN 与 MIPS P8700 errata 的交互、apply_relocate_add() 内存泄漏的修复，不可用核心时诊断输出的改进，以及在 ARCH_SPACEMIT 下默认把 MMP PDMA 驱动编为模块等。对 RISC-V 服务器而言，计数器委派让 S 态可直接访问硬件性能计数器、不必每次经 SBI 调用陷入 M 态固件；PCIe BAR 写合并 mmap() 关系到 CPU 对可预取外设 BAR（如加速卡、NVMe）的写入效率；RVA23 报告改进便于软件识别服务器级配置；但这是合并窗口的汇总，单条改动的适用范围与收益仍以各补丁说明为准。"
+    source: "Linux RISC-V 邮件列表"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107531.html"
+    vendors: ["Linux"]
+    tags: ["软件栈"]
+    importance: "medium"
+  - date: "2026-12-22"
+    title: "赛昉工程师发出 RISC-V RERI 错误记录驱动 v3：为 RISC-V RAS 错误 bank 增加通用设备树绑定与 EDAC 驱动，赛昉 JHB100 的 5 个错误 bank 在 EVB1 板上完成纠错与不可纠错注入测试"
+    summary: "Linux RISC-V 邮件列表 12 月 22 日（太平洋时间）刊出赛昉科技（starfivetech.com）Lianfeng Ouyang 的 [PATCH v3 0/2] EDAC: Add RISC-V RERI error bank driver：为实现了 RISC-V RAS Error-record Register Interface（RERI）的错误 bank 增加通用设备树绑定（补丁 1）与 EDAC 驱动（补丁 2），把硬件记录的 ECC 与奇偶校验等错误上报给内核。首个用户是赛昉 JHB100 SoC（服务器 BMC 芯片昉·惊鸿-B100），它用 5 个 RERI 错误 bank 收集各分区的 SRAM ECC 与数据通路奇偶校验错误。RERI 错误记录也可由固件处理再经 SSE 与 APEI/GHES 报给内核，但那条路依赖 ACPI；本驱动面向以设备树启动、把错误 bank 交给内核的系统。由于 JHB100 的设备树与时钟驱动尚未上游，系列暂未加入错误 bank 节点，并说明错误 bank 在时钟门控或复位时会停止记录、驱动未绑定期间也要继续记录，时钟驱动需保持其时钟开启（例如 CLK_IS_CRITICAL）。作者在基于 v7.4-rc6 的 JHB100 EVB1 板上开启 CONFIG_EDAC_DEBUG 测试：5 个错误 bank 均报告 version 1、layout 0，经 debugfs 向 DDRSS 错误 bank 的记录 0 与 3 注入可纠错和不可纠错错误后，EDAC 的 ce_count/ue_count 与名称属性符合预期，解绑再绑定后不重复上报。作者同时说明该驱动在 AI 编程助手的帮助下开发（多数代码由助手以 diff 形式提出，changelog 亦由其起草），本人逐条审阅、应用、构建并测试。对 RISC-V 服务器而言，这是把 RISC-V 服务器平台规范所要求的 RAS 错误上报落地到 Linux 内核的一块拼图，且首个目标是已量产的服务器 BMC 芯片；但系列仍是 v3、尚未合入，ACPI 固件路径与 JHB100 设备树节点也还未就位。"
+    source: "Linux RISC-V 邮件列表"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107516.html"
+    vendors: ["StarFive 赛昉科技"]
+    tags: ["软件栈"]
+    importance: "low"
+  - date: "2026-12-21"
+    title: "SiFive 发出 RISC-V IOMMU 硬件性能监控驱动 v18：作为 RISC-V IOMMU 驱动的辅助设备子驱动，经 perf 暴露 IOMMU 硬件计数器"
+    summary: "Linux RISC-V 邮件列表 12 月 21 日（太平洋时间）刊出 SiFive 工程师 Zong Li 的 [PATCH v18 0/2] RISC-V IOMMU HPM support：为 RISC-V IOMMU 增加硬件性能监控（HPM/PMU）支持，实现为父 RISC-V IOMMU 驱动创建的辅助设备（auxiliary device）子驱动，从父设备取得 MMIO 基址与中断号，经 perf 暴露 IOMMU 的硬件计数器。邮件里的变更记录停在 v17：重基到 v7.4，改用 IRQF_NO_THREAD 申请 PMU 中断、选择 AUXILIARY_BUS、把溢出更新推迟到事件所在 CPU 处理、irq_set_affinity() 失败时回退到最近的在线 CPU、溢出重编程期间抑制计数、修复 ->stop() 未带 PERF_EF_UPDATE 时丢计数、在 probe 与 teardown 复位计数器及溢出位、拒绝 config 第 63 位与没有 IOCOUNTINH.CY 的硬件、修复辅助设备创建失败时的 IDA 泄漏等（多由 sashiko-bot 报告）；v18 邮件未列新的改动项。对 RISC-V 服务器而言，IOMMU 是虚拟化与外设直通的核心部件，HPM 驱动让性能分析能读到 IOMMU 的硬件计数器（具体支持哪些事件取决于硬件）；但系列已到 v18 仍在邮件列表上迭代，未见合入时间表，也未给出实测数据。"
+    source: "Linux RISC-V 邮件列表"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107487.html"
+    vendors: ["SiFive"]
+    tags: ["软件栈"]
+    importance: "low"
   - date: "2026-12-21"
     title: "OpenAI 发布 Voyager 计划与 GPT-Ada：从零设计 64 位乱序 RISC-V CPU 核，满足全部三项标准的设计平均估算吞吐为参考核 5 倍"
     summary: "OpenAI 12 月 21 日发布 Voyager 计划，并披露首个模型 GPT-Ada 在芯片设计方向的结果：给它一份书面规格，要求从零设计一个高性能 64 位 RISC-V CPU 核——在固定芯片面积上限内超过乱序执行的 RISC-V 参考核，正确执行 RV64GC 指令集并遵守系统内数据共享规则；微架构由模型自行决定，再由它写出实现该微架构的 RTL 代码。OpenAI 用 EDA 工具检查设计并估算性能，仿真行为与 RISC-V 参考模拟器 Spike 对比：在最高推理强度下，90% 的设计满足全部三项标准，并在每个留出工作负载上超过参考核；仿真中该核启动 Linux 并通过内存测试。吞吐按每秒指令数估算（仿真 IPC 乘以估算最高时钟频率），合格设计的平均估算吞吐为参考核的 5.0 倍，GPT-6.3 Astra 为 2.1 倍、GPT-6.2 Astra 为 1.6 倍；在 SemiAnalysis 的 GDPx 芯片设计基准中 GPT-Ada 持续模式得 37.1 分，Claude Fable 5.2 得 15.6 分。GPT-Ada 是 Voyager 计划首个提供给少数合作企业与研究机构的模型，评估基于 OpenAI 专有芯片设计与基准，模型尚未公开发布。对 RISC-V 服务器而言，这意味着 AI 开始能独立交付 64 位高性能乱序核的 RTL 设计；但结果只有仿真与估算吞吐，未见流片、面积与频率数值、RTL 公开或与商用 RISC-V IP 的横向对比。"

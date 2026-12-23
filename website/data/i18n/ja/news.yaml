@@ -8,6 +8,30 @@ items:
     vendors: ["蓝芯算力"]
     tags: ["M&A・投資"]
     importance: "low"
+  - date: "2026-12-22"
+    title: "Linux 7.5 マージウィンドウの RISC-V アーキテクチャ向け pull request がメインラインにマージ―性能監視カウンター委譲、プリフェッチ可能な PCIe BAR のライトコンバイニング mmap()、RVA23 報告の改善、sstatus.SIE 最適化で一部ワークロード約 4% 向上"
+    summary: "Linux RISC-V メーリングリストは 12 月 22 日（米太平洋時間）、Paul Walmsley 氏の [GIT PULL] RISC-V updates for v7.5-rc1 を掲載し、pr-tracker-bot が同日 torvalds/linux へのマージを確認した（コミット ee89c1c96ab9）。pull の要約には次の変更が挙がる。Atish Patra 氏の 9 パッチによる M モードファームウェアから Linux への性能監視カウンター委譲のサポート（QEMU virt マシンのイベント、sysfs 経由の旧形式イベントエンコーディング、tools/perf の CounterIDMask イベントフィールドを伴う）。Svpbmt または THeadMae ベンダー拡張がある場合にプリフェッチ可能な PCIe BAR でライトコンバイニング mmap() をサポート。hwprobe はユーザーモードで利用可能な ISA 拡張のみを報告するようになり、CONFIG_RISCV_ISA_V_DEFAULT_ENABLE と「ISA 拡張バンドル」の概念を削除し、/proc/cpuinfo と hwprobe の RVA23 報告を改善（Guodong Xu 氏の ISA ベースビットマップと rva23u64 検出など 11 パッチ）。arch_local_irq_restore() が sstatus.SIE への CSR 書き込みを減らし、一部コアの一部ワークロードで約 4% の性能向上。ほかに SiFive ccache ドライバ、KASAN と MIPS P8700 errata の相互作用、apply_relocate_add() のメモリリーク修正、使用不能コア時のコンソール診断改善、ARCH_SPACEMIT で MMP PDMA ドライバを既定でモジュール化、など。RISC-V サーバーにとって、カウンター委譲は S モードが SBI 呼び出しで毎回 M モードファームウェアへトラップせずにハードウェア性能カウンターへ直接アクセスできるようにし、PCIe BAR のライトコンバイニング mmap() はアクセラレータや NVMe などプリフェッチ可能な BAR への CPU 書き込み効率に関わり、RVA23 報告の改善はソフトウェアがサーバー級構成を識別しやすくする。ただしマージウィンドウの総括であり、個々の変更の適用範囲と効果は各パッチの説明のとおり。"
+    source: "Linux RISC-V メーリングリスト"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107531.html"
+    vendors: ["Linux"]
+    tags: ["ソフトウェアスタック"]
+    importance: "medium"
+  - date: "2026-12-22"
+    title: "StarFive のエンジニアが RISC-V RERI エラーバンクドライバ v3 を投稿―RISC-V RAS エラーバンク向けの汎用 DT バインディングと EDAC ドライバ、StarFive JHB100 の 5 エラーバンクで訂正可能・訂正不能エラーの注入試験"
+    summary: "Linux RISC-V メーリングリストは 12 月 22 日（米太平洋時間）、StarFive の Lianfeng Ouyang 氏による [PATCH v3 0/2] EDAC: Add RISC-V RERI error bank driver を掲載した。RISC-V RAS Error-record Register Interface（RERI）を実装するエラーバンク向けに汎用のデバイスツリーバインディング（パッチ 1）と EDAC ドライバ（パッチ 2）を追加し、ハードウェアが記録した ECC やパリティエラーをカーネルへ報告する。最初の利用者は StarFive JHB100 SoC（サーバー BMC チップ「昉・驚鴻-B100」）で、パーティションごとの SRAM ECC とデータパスパリティエラーを 5 つの RERI エラーバンクで収集する。RERI のエラーレコードはファームウェアが処理して SSE と APEI/GHES 経由でカーネルへ報告することもできるが、その経路は ACPI に依存する。本ドライバはデバイスツリーで起動しエラーバンクをカーネルに任せるシステム向けである。JHB100 のデバイスツリーとクロックドライバがまだ上流にないため、本シリーズはエラーバンクのノードを追加しておらず、エラーバンクはクロックがゲートされたりリセットがアサートされたりすると記録をやめ、ドライバ未バインド時も記録を続ける必要があるため、クロックドライバがクロックを動かし続ける（例：CLK_IS_CRITICAL）必要があると説明している。作者は v7.4-rc6 ベースのカーネルと CONFIG_EDAC_DEBUG=y で JHB100 EVB1 ボード上にて試験し、5 つのエラーバンクすべてが version 1・layout 0 を報告、debugfs で DDRSS エラーバンクのレコード 0 と 3 に訂正可能・訂正不能エラーを注入すると EDAC の ce_count/ue_count と名前属性が期待通りになり、アンバインドと再バインド後に同じエラーが再報告されないことを確認した。作者は本ドライバが AI コーディングアシスタントの助けを借りて開発された（コードの大半はアシスタントが diff として提案し、changelog も起草）と明記し、本人が全変更をレビュー・適用・ビルド・試験したとしている。RISC-V サーバーにとって、RISC-V Server Platform 仕様が求める RAS エラー報告を Linux カーネルに実装するための一つのピースであり、最初の対象が量産済みのサーバー BMC チップである点は注目に値する。ただしシリーズは v3 で未マージ、ACPI ファームウェア経路と JHB100 のデバイスツリーノードもまだ整備されていない。"
+    source: "Linux RISC-V メーリングリスト"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107516.html"
+    vendors: ["StarFive 赛昉科技"]
+    tags: ["ソフトウェアスタック"]
+    importance: "low"
+  - date: "2026-12-21"
+    title: "SiFive が RISC-V IOMMU ハードウェア性能モニター（HPM）ドライバ v18 を投稿―RISC-V IOMMU ドライバの補助デバイス子ドライバとして perf に IOMMU ハードウェアカウンターを公開"
+    summary: "Linux RISC-V メーリングリストは 12 月 21 日（米太平洋時間）、SiFive の Zong Li 氏による [PATCH v18 0/2] RISC-V IOMMU HPM support を掲載した。RISC-V IOMMU にハードウェア性能モニター（HPM/PMU）サポートを追加するもので、親の RISC-V IOMMU ドライバが作成する補助デバイス（auxiliary device）の子ドライバとして実装され、親デバイスから MMIO ベースアドレスと IRQ 番号を取得し、IOMMU のハードウェアカウンターを perf に公開する。変更履歴は v17 で止まっており、v7.4 へのリベース、IRQF_NO_THREAD での PMU 割り込み要求、AUXILIARY_BUS の選択、オーバーフロー更新をイベントが追加された CPU へ延期、irq_set_affinity() 失敗時に最も近いオンライン CPU へフォールバック、オーバーフロー時の再プログラミング中はカウンターを抑制、PERF_EF_UPDATE なしの ->stop() で失うカウントの修正、probe と teardown でのカウンターおよびオーバーフロービットのリセット、config の 63 ビット目と IOCOUNTINH.CY のないハードウェアの拒否、補助デバイス作成失敗時の IDA リーク修正など（多くは sashiko-bot の報告）。v18 の投稿には新しい変更項目がない。RISC-V サーバーにとって IOMMU は仮想化とデバイスパススルーの中核であり、HPM ドライバは性能分析が IOMMU のハードウェアカウンター（どのイベントに対応するかはハードウェア依存）を読めるようにする。シリーズは v18 に達してもまだリスト上で反復中で、マージ時期や実測結果は示されていない。"
+    source: "Linux RISC-V メーリングリスト"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107487.html"
+    vendors: ["SiFive"]
+    tags: ["ソフトウェアスタック"]
+    importance: "low"
   - date: "2026-12-21"
     title: "OpenAI が Voyager 計画と GPT-Ada を発表―64 ビット乱序実行 RISC-V CPU コアをゼロから設計、全 3 基準を満たした設計の平均推定スループットは参照コアの 5 倍"
     summary: "OpenAI は 12 月 21 日、Voyager 計画を発表し、最初のモデル GPT-Ada のチップ設計分野での結果を公開した。書面仕様を与え、高性能な 64 ビット RISC-V CPU コアをゼロから設計するよう指示した。固定のチップ面積上限内で乱序実行の RISC-V 参照コアを上回り、RV64GC 命令セットを正しく実行し、システム内のデータ共有ルールを守ることが条件で、マイクロアーキテクチャはモデル自身が決め、それを実装する RTL コードもモデルが書いた。OpenAI は EDA ツールで設計を検査し性能を見積もり、シミュレーションの挙動を RISC-V 参照シミュレータ Spike と比較した。最大推論強度で 90% の設計が 3 基準すべてを満たし、すべてのホールドアウトワークロードで参照コアを上回った。シミュレーションでは Linux を起動しメモリテストにも合格した。スループットは毎秒命令数（シミュレーションの IPC に推定最高クロック周波数を乗じたもの）で見積もり、合格設計の平均推定スループットは参照コアの 5.0 倍、GPT-6.3 Astra は 2.1 倍、GPT-6.2 Astra は 1.6 倍だった。SemiAnalysis の GDPx チップ設計ベンチマークでは GPT-Ada が持続モードで 37.1 点、Claude Fable 5.2 は 15.6 点。GPT-Ada は Voyager で少数の提携企業・研究機関に提供する最初のモデルで、評価は OpenAI の独自チップ設計とベンチマークに基づき、モデルはまだ一般公開されていない。RISC-V サーバーにとっては、AI が 64 ビット高性能乱序コアの RTL を単独で出せる段階に入ったことを示すが、結果はシミュレーションと推定スループットのみで、テープアウト、面積・周波数の数値、RTL の公開、商用 RISC-V IP との比較は示されていない。"

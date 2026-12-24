@@ -1,5 +1,21 @@
 # RISC-V サーバーニュース（日本語版、日付の新しい順）
 items:
+  - date: "2026-12-23"
+    title: "Tenstorrent、TT-Bio をオープンソース化：タンパク質折り畳みとバインダー設計モデルを Blackhole へ、32 チップの Galaxy で 8 基 A100 サーバーの最大 15 倍のスループットと主張"
+    summary: "Tenstorrent は 12 月 23 日、MIT ライセンスの Python パッケージ TT-Bio を公開した。OpenFold3、Boltz-2、ESMFold2、BoltzGen、RFdiffusion3 などタンパク質構造予測・バインダー設計・親和性モデルを、チップカーネルからサービング層まで単一のコードベースで Blackhole 上で動かす。処理対象ごとに 1 チップを割り当て、32 チップの Galaxy は 32 件を同時並列、4 チップの TT-QuietBox 2 は 4 件を同時に実行し、同社の単チップ値から換算すると OpenFold3 が毎時約 2,400 件、Boltz-2 が毎時約 3,800 件の折り畳みに相当する。同社は 512 残基のベンチマークで、上流の素の PyTorch 実装に対して Galaxy のスループットが 8×A100 サーバーの最大 15 倍、DGX B200 の 7.5〜12 倍、最適化された ColabFold-CUDA に対しても 8×A100 の約 3 倍、DGX H100 の 1.2〜2.0 倍（6 モデル）と主張する一方、Protenix-v2 と ESMFold2-Fast では DGX B200/H200 の毎時予測数が Galaxy を下回らないとも認めている。RISC-V サーバーにとっては、RISC-V コアを集積する Blackhole サーバーシステムをライフサイエンス計算へ広げるソフトウェアスタックの動きだが、数値はすべてベンダー計測で第三者再現はなく、ttnn は glibc 2.34 以上が必要（RHEL 8 系は不可）、MSA 依存モデルはローカルデータベースがなければ配列を公開 ColabFold サーバーへ送るとの注意も付いている。"
+    source: "Tenstorrent"
+    url: "https://tenstorrent.com/developers/blog/protein-folding-with-tt-bio"
+    vendors: ["Tenstorrent"]
+    tags: ["ソフトウェアスタック"]
+    importance: "medium"
+  - date: "2026-12-23"
+    title: "Tenstorrent、単一の Blackhole Galaxy で LTX-2.3 Fast を動作：32 チップで 22B 音声付き動画モデルを分担、6 秒 1080p 音声付きクリップを端到端 9.3 秒"
+    summary: "Tenstorrent は 12 月 23 日の技術記事で、Lightricks の LTX-2.3 Fast（22B パラメータの生成モデルと 1080p デコーダー）を単一の Galaxy Blackhole 上で、スパース化・量子化・ステップキャッシュ・プロンプト拡張なしのフル品質で動かしたと発表した。API 経由で 6 秒・1080p・音声付きのクリップを生成するまで、プロンプトからダウンロードまで 9.3 秒（Artificial Analysis の 2026 年 12 月 16 日計測）で、Lightricks 自社 API の 17.7 秒に対して約 1.9 倍高速だとしている。同じベンチマークでは Nunchux が 5.5 秒と速いがキャッシュと量子化を使っているため、Tenstorrent は未改変モデルでの比較を選んだ。Galaxy は 4×8 メッシュの 32 チップ構成で、テキストエンコーダー、22B デノイザー、VAE 動画デコード、音声デコードを段階ごとにチップへ分割し、トレース再生、チップ間の通信と行列積の融合、リングアテンション、融合正規化、畳み込みブロック形状のチューニングで、チップ内生成時間を初版の 20.2 秒から 6 秒未満へ短縮。8 チップの 2×4 構成では 18.2 秒、32 チップでは 6.2 秒で、最適化はオープンソースの tt-metal リポジトリにフラグ付きで入っている。RISC-V サーバーにとっては、RISC-V コアを集積する Blackhole サーバーシステムが生成動画という重負荷で示した公開性能値だが、数値は同社計測と Artificial Analysis の API 計時で、第三者による独立再現はない。"
+    source: "Tenstorrent"
+    url: "https://tenstorrent.com/developers/blog/ltx-23-fast-video-generation-on-tenstorrent-blackhole-galaxy"
+    vendors: ["Tenstorrent"]
+    tags: ["ソフトウェアスタック"]
+    importance: "low"
   - date: "2026-12-22"
     title: "人民日報が深圳の AI 産業を一面報道―藍芯算力の LX500 通智融合サーバー向けチップ搭載ホストが国内外でテスト中、南山戦略新興産業投資公司が 2 回にわたり累計 1 億 4000 万元を出資"
     summary: "人民日報 12 月 22 日付一面の「深圳は人工知能産業の全チェーン発展を持続的に推進」は、深圳南山智園の藍芯算力（Lanxin Computing）のラボで LX500 チップを搭載したホストが安定稼働し、この自主開発の「RISC-V ＋ 人工知能」通智融合サーバーチップが国内外で順次テストされていると伝えた。藍芯算力創業者の卢山氏は、1 回のテープアウト費用が高く中小企業には負担が大きいとし、深圳市南山戦略新興産業投資有限公司が 2 回にわたり累計 1 億 4000 万元を出資して資金の穴を埋めたという。記事の残りは深圳の計算基盤（国家超算深圳中心二期、深圳開放智算センター）、訓力券・模型券、ロボットや大規模モデルの企業など AI 産業の全チェーンに及ぶ。RISC-V サーバーにとっては、党の主要紙が LX500 サーバーチップのテスト進展と地方政府系投資の金額に言及した稀な例だが、LX500 のテスト項目、性能データ、顧客、量産時期は示されておらず、投資の企業価値や出資比率も明らかにされていない。"

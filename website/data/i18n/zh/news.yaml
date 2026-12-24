@@ -1,5 +1,21 @@
 # RISC-V 服务器新闻（中文母版，按日期倒序）
 items:
+  - date: "2026-12-23"
+    title: "Tenstorrent 开源 TT-Bio：把蛋白质折叠与结合剂设计模型搬到 Blackhole，称 32 颗芯片的 Galaxy 吞吐最高为 8 卡 A100 服务器的 15 倍"
+    summary: "Tenstorrent 12 月 23 日发布 MIT 许可的 Python 包 TT-Bio，用同一套从芯片内核到服务层的代码在 Blackhole 上运行 OpenFold3、Boltz-2、ESMFold2、BoltzGen、RFdiffusion3 等蛋白质结构预测、结合剂设计与亲和力模型。每个待算靶点占一颗芯片：32 颗 Blackhole 的 Galaxy 可同时跑 32 个预测，4 颗芯片的 TT-QuietBox 2 可同时跑 4 个，按厂商给出的单芯片数据折算约每小时 2,400 次 OpenFold3 预测或 3,800 次 Boltz-2 折叠。公司称在 512 残基基准上，Galaxy 对上游原版 PyTorch 实现的吞吐最高为 8×A100 服务器的 15 倍、DGX B200 的 7.5–12 倍；改用优化过的 ColabFold-CUDA 对比时，约为 8×A100 的 3 倍、DGX H100 的 1.2–2.0 倍（覆盖六个模型），同时承认在 Protenix-v2 与 ESMFold2-Fast 上 DGX B200/H200 的每小时预测数不低于 Galaxy。对 RISC-V 服务器而言，这是把带 RISC-V 核的 Blackhole 服务器系统推向生命科学算力场景的软件栈动作；全部吞吐为厂商基准、未见第三方复现，文中还提示 ttnn 需 glibc 2.34 以上（RHEL 8 系装不了），依赖 MSA 的模型若无本地数据库会把序列发往公共 ColabFold 服务器。"
+    source: "Tenstorrent"
+    url: "https://tenstorrent.com/developers/blog/protein-folding-with-tt-bio"
+    vendors: ["Tenstorrent"]
+    tags: ["软件栈"]
+    importance: "medium"
+  - date: "2026-12-23"
+    title: "Tenstorrent 在单台 Blackhole Galaxy 上跑通 LTX-2.3 Fast：32 颗芯片分摊 22B 音视频模型，6 秒 1080p 带音频短片端到端 9.3 秒"
+    summary: "Tenstorrent 12 月 23 日发布技术文章，称把 Lightricks 的 LTX-2.3 Fast（22B 参数生成模型加 1080p 解码器）完整跑在单台 Galaxy Blackhole 上，不做稀疏化、量化、步数缓存与提示词增强：通过 API 生成 6 秒 1080p 带音频短片，从提示词到下载 9.3 秒（Artificial Analysis 2026 年 12 月 16 日口径），约为 Lightricks 自家 API 17.7 秒的 1.9 倍速；同一基准里 Nunchux 为 5.5 秒，但使用了缓存与量化，Tenstorrent 选择跑未改动的全量模型。Galaxy 是 4×8 网格、32 颗 Blackhole 的整机，文章把文本编码、22B 去噪、VAE 与音频解码按阶段切到芯片上，用 trace 回放、跨芯片融合通信与矩阵乘、ring attention、融合归一化与卷积块尺寸表等把芯片内生成时间从初版 20.2 秒压到 6 秒以内；8 芯片 2×4 系统为 18.2 秒、32 芯片为 6.2 秒，相关优化都在开源的 tt-metal 仓库里并可按开关启停。对 RISC-V 服务器而言，这是集成 RISC-V 核的 Blackhole 服务器系统在生成式视频这类重负载上的公开性能口径；数字为厂商测量与 Artificial Analysis 的 API 计时，未见第三方独立复现。"
+    source: "Tenstorrent"
+    url: "https://tenstorrent.com/developers/blog/ltx-23-fast-video-generation-on-tenstorrent-blackhole-galaxy"
+    vendors: ["Tenstorrent"]
+    tags: ["软件栈"]
+    importance: "low"
   - date: "2026-12-22"
     title: "人民日报头版报道深圳 AI 产业：蓝芯算力 LX500 通智融合服务器芯片主机在国内外陆续测试，南山战略新兴产业投资公司分两轮累计投资 1.4 亿元"
     summary: "人民日报 12 月 22 日头版《深圳持续推动人工智能产业全链条发展》提到，深圳南山智园的蓝芯算力实验室里，搭载 LX500 芯片的主机稳定运转，这款「RISC-V + 人工智能」通智融合服务器芯片正陆续在国内外测试；蓝芯算力创始人卢山称单轮芯片流片成本高昂，中小企业难以承担，深圳市南山战略新兴产业投资有限公司分两轮累计投资 1.4 亿元，补上发展资金缺口。文章其余部分为深圳算力基础设施（超算二期、深圳开放智算中心）、训力券与模型券、机器人与大模型企业等 AI 产业全链条内容。对 RISC-V 服务器而言，这是官方党媒对蓝芯 LX500 服务器芯片测试进展与地方国资投资金额的少见公开表述；但文中未给出 LX500 的测试项目、性能数据、客户或量产时间，也未披露该轮投资的估值与股权比例。"

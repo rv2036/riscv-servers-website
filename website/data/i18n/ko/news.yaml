@@ -1,5 +1,21 @@
 # RISC-V 서버 뉴스(한국어판, 중국어 원본 대응, 날짜 내림차순)
 items:
+  - date: "2026-12-23"
+    title: "Tenstorrent, TT-Bio 오픈소스 공개: 단백질 접힘·바인더 설계 모델을 Blackhole로, 32칩 Galaxy가 8x A100 서버의 최대 15배 처리량 주장"
+    summary: "Tenstorrent는 12월 23일 MIT 라이선스 Python 패키지 TT-Bio를 공개했다. OpenFold3, Boltz-2, ESMFold2, BoltzGen, RFdiffusion3 등 단백질 구조 예측·바인더 설계·친화도 모델을 칩 커널부터 서빙 계층까지 하나의 코드베이스로 Blackhole에서 실행한다. 대상마다 칩 하나를 배정해 32칩 Galaxy는 32개 예측을 동시에, 4칩 TT-QuietBox 2는 4개를 동시에 돌리며, 회사가 밝힌 칩당 수치로 환산하면 시간당 약 2,400건의 OpenFold3 예측 또는 3,800건의 Boltz-2 접힘에 해당한다. 회사는 512 잔기 벤치마크에서 업스트림 순정 PyTorch 구현 대비 Galaxy 처리량이 8x A100 서버의 최대 15배, DGX B200의 7.5~12배이며, 최적화된 ColabFold-CUDA와 비교해도 8x A100의 약 3배, DGX H100의 1.2~2.0배(6개 모델)라고 주장하면서도 Protenix-v2와 ESMFold2-Fast에서는 DGX B200/H200의 시간당 예측 수가 Galaxy보다 적지 않다고 인정했다. RISC-V 서버 관점에서는 RISC-V 코어를 통합한 Blackhole 서버 시스템을 생명과학 연산으로 넓히는 소프트웨어 스택 행보이지만, 모든 수치는 벤더 측정이며 제3자 재현은 없고, ttnn은 glibc 2.34 이상이 필요해 RHEL 8 계열은 설치할 수 없으며 MSA 의존 모델은 로컬 데이터베이스가 없으면 서열을 공개 ColabFold 서버로 보낸다는 주의도 달려 있다."
+    source: "Tenstorrent"
+    url: "https://tenstorrent.com/developers/blog/protein-folding-with-tt-bio"
+    vendors: ["Tenstorrent"]
+    tags: ["소프트웨어 스택"]
+    importance: "medium"
+  - date: "2026-12-23"
+    title: "Tenstorrent, 단일 Blackhole Galaxy에서 LTX-2.3 Fast 구동: 32칩이 22B 오디오-비디오 모델 분담, 6초 1080p 오디오 클립을 종단 간 9.3초에"
+    summary: "Tenstorrent는 12월 23일 기술 블로그에서 Lightricks의 LTX-2.3 Fast(220억 파라미터 생성 모델과 1080p 디코더)를 단일 Galaxy Blackhole에서 희소화·양자화·스텝 캐싱·프롬프트 증강 없이 전량 구동했다고 밝혔다. API로 6초·1080p·오디오 포함 클립을 생성할 때 프롬프트에서 다운로드까지 9.3초(Artificial Analysis의 2026년 12월 16일 측정)로 Lightricks 자체 API의 17.7초보다 약 1.9배 빠르다고 주장한다. 같은 벤치마크에서 Nunchux는 5.5초로 더 빠르지만 캐싱과 양자화를 사용해, Tenstorrent는 원본 모델 그대로의 비교를 택했다. Galaxy는 4×8 메시의 32칩 시스템으로, 텍스트 인코더·22B 디노이저·VAE 비디오 디코더·오디오 디코더를 단계별로 칩에 나누고 트레이스 재생, 칩 간 통신과 행렬곱 융합, 링 어텐션, 융합 정규화, 컨볼루션 블록 형태 튜닝으로 칩 내 생성 시간을 초기 20.2초에서 6초 미만으로 줄였다. 8칩 2×4 구성은 18.2초, 32칩은 6.2초이며 최적화는 오픈소스 tt-metal 저장소에 플래그와 함께 들어 있다. RISC-V 서버 관점에서는 RISC-V 코어를 통합한 Blackhole 서버 시스템이 생성형 비디오라는 무거운 작업에서 제시한 공개 성능 수치지만, 회사 측정과 Artificial Analysis API 타이밍이며 독립적 제3자 재현은 없다."
+    source: "Tenstorrent"
+    url: "https://tenstorrent.com/developers/blog/ltx-23-fast-video-generation-on-tenstorrent-blackhole-galaxy"
+    vendors: ["Tenstorrent"]
+    tags: ["소프트웨어 스택"]
+    importance: "low"
   - date: "2026-12-22"
     title: "인민일보 1면이 보도한 선전 AI 산업―랑신컴퓨팅 LX500 통지융합 서버 칩 탑재 호스트 국내외 시험 중, 난산전략신흥산업투자회사가 2차례 걸쳐 누적 1억 4천만 위안 투자"
     summary: "인민일보 12월 22일자 1면 '선전이 인공지능 산업 전 체인 발전을 지속 추진' 기사는 선전 난산즈위안의 랑신컴퓨팅(Lanxin Computing) 실험실에서 LX500 칩을 탑재한 호스트가 안정적으로 가동 중이며, 이 자체 개발한 'RISC-V + 인공지능' 통지융합 서버 칩이 국내외에서 차례로 시험되고 있다고 전했다. 랑신컴퓨팅 창업자 루산은 한 번의 테이프아웃 비용이 높아 중소기업이 감당하기 어렵다고 말했으며, 선전시 난산전략신흥산업투자유한공사가 두 차례에 걸쳐 누적 1억 4천만 위안을 투자해 자금 부족을 메웠다고 밝혔다. 기사의 나머지는 선전의 컴퓨팅 인프라(국가초계산 선전센터 2기, 선전 개방지산센터), 훈력권·모형권, 로봇·대형 모델 기업 등 AI 산업 전 체인 내용이다. RISC-V 서버 입장에서는 당 기관지가 LX500 서버 칩의 시험 진행과 지방 국유 투자 금액을 언급한 드문 사례이지만, LX500의 시험 항목, 성능 데이터, 고객, 양산 시점은 밝히지 않았고 투자의 기업가치나 지분율도 공개하지 않았다."

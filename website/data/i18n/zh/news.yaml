@@ -1,5 +1,29 @@
 # RISC-V 服务器新闻（中文母版，按日期倒序）
 items:
+  - date: "2026-12-24"
+    title: "RISC-V KVM 发出 PMU 事件过滤 v3：以 VM 级过滤表限制客户机可配置的 SBI PMU 事件，过滤项同时保存 event_idx 与 event_data"
+    summary: "Linux RISC-V 邮件列表 12 月 24 日（太平洋时间）刊出 Yuhang.chen（与中科院计算所 Quan Zhou 共同署名）的 [PATCH v3 0/2] RISC-V: KVM: Add PMU event filter support，为 RISC-V KVM 增加 VM 级的 SBI PMU 事件过滤：用户态 VMM 可以限制客户机能配置哪些 PMU 事件。按 Anup Patel 的评审，v3 把 event_idx 与 event_data 合并存进同一过滤项（只用 event_idx 分不清 SBI RAW 与 RAWv2，两者事件码为 0、靠 event_data 的有效位区分），对硬件、cache、固件与保留事件编码在 ioctl 与客户机 SBI 请求两条路径上校验，过滤表替换改用 SRCU 保护并保留 ALLOW/DENY 语义，selftest 覆盖 Instructions、RAW/RAWv2、固件区间、非法输入与替换失败的状态保持；测试在 QEMU 10.1.5 TCG 下分别用 KVM 内置与模块构建通过，W=1 构建通过，作者也披露 v2 有 AI 助手参与、v3 使用 Codex 与 ChatGPT 协助内核实现与测试。对 RISC-V 服务器而言，PMU 事件过滤是多租户云主机场景按虚拟机收窄性能监控面、避免客户机通过 PMU 事件干扰宿主机的手段；系列仍是 v3 在邮件列表评审，未见合入时间表，也没有性能数据。"
+    source: "Linux RISC-V 邮件列表"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107604.html"
+    vendors: ["KVM", "Linux"]
+    tags: ["软件栈"]
+    importance: "medium"
+  - date: "2026-12-24"
+    title: "XuanTie 工程师 GUO Ren 发出 RISC-V KVM 修复：vCPU 阻塞期间迁到另一 CPU 时，IMSIC put 路径会用错 CPU 的 HGEI 号置位 HGEIE"
+    summary: "Linux RISC-V 邮件列表 12 月 24 日（太平洋时间）刊出 GUO Ren（XuanTie）的 [PATCH] RISC-V: KVM: Fixup kvm_riscv_vcpu_aia_imsic_put set local IMSIC VS-file：vCPU X 在 kvm_vcpu_block() 中被抢占后可能迁到 CPU B，而它的 IMSIC VS-file 仍在 CPU A；若在 finish_rcuwait() 前再次被抢占，kvm_vcpu_is_blocking() 仍为真，IMSIC put 路径会拿 CPU A 的 HGEI 号去置 CPU B 的 HGEIE 位，而该位可能属于 CPU B 上的另一个 vCPU Y，导致多余的 SGEI 并踢错 vCPU。此前提交 873f10cf8e4d 已在 HGEIP 读取侧按「VS-file 在远端则报 pending 中断」处理，但 vCPU 仍可能在检查前被调度出去；补丁把 vcpu->cpu = -1 延后到 kvm_arch_vcpu_put() 末尾，并只在 imsic->vsfile_cpu == vcpu->cpu 时置 HGEIE（CPU 判断与 HGEI 查找同在 vsfile_hgei_lock 下，3 行改动，Fixes: 4cec89db80ba）。对 RISC-V 服务器而言，AIA/IMSIC 是 RVA23 服务器核的中断虚拟化部件，这类 vCPU 跨 CPU 迁移竞态直接影响多 vCPU 客户机的正确性；该补丁为单发修复，尚无 Reviewed-by 或合入记录。"
+    source: "Linux RISC-V 邮件列表"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107603.html"
+    vendors: ["KVM", "Linux", "XuanTie"]
+    tags: ["软件栈"]
+    importance: "low"
+  - date: "2026-12-24"
+    title: "字节跳动工程师发出 riscv: lib 内存与字符串例程优化 4 补丁：Zbb 按字扫描 memchr/strchr/strrchr，RV64 memcmp 改汇编，称 1 KiB 键的 BPF 哈希查找快约 28%"
+    summary: "Linux RISC-V 邮件列表 12 月 24 日（太平洋时间）刊出字节跳动工程师 Yunhui Cui 的 [PATCH 0/4] riscv: lib: Optimize memory and string routines：新增 arch/riscv/lib/memchr.S（Zbb 按字扫描）与 memcmp.S（RV64 汇编）两个实现，展开大块 memmove() 拷贝，并让 strchr()/strrchr() 用 Zbb 扫描对齐字，共动 7 个文件、+408/-9 行。作者给出的数字是 RV64 memcmp() 把 1 KiB 键的 BPF 哈希表查找耗时降低约 28%，memmove()/strchr()/strrchr() 的计时来自用户态直接调用 RV64 汇编。对 RISC-V 服务器而言，memcpy/memcmp 这类底层例程处在内核、网络与 BPF 路径的热点上，Zbb 字扫描与汇编实现是通用性能补强；系列为首版，未见 Reviewed-by、合入时间表或其他架构同条件对比。"
+    source: "Linux RISC-V 邮件列表"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107647.html"
+    vendors: ["ByteDance 字节跳动"]
+    tags: ["软件栈"]
+    importance: "low"
   - date: "2026-12-23"
     title: "Tenstorrent 开源 TT-Bio：把蛋白质折叠与结合剂设计模型搬到 Blackhole，称 32 颗芯片的 Galaxy 吞吐最高为 8 卡 A100 服务器的 15 倍"
     summary: "Tenstorrent 12 月 23 日发布 MIT 许可的 Python 包 TT-Bio，用同一套从芯片内核到服务层的代码在 Blackhole 上运行 OpenFold3、Boltz-2、ESMFold2、BoltzGen、RFdiffusion3 等蛋白质结构预测、结合剂设计与亲和力模型。每个待算靶点占一颗芯片：32 颗 Blackhole 的 Galaxy 可同时跑 32 个预测，4 颗芯片的 TT-QuietBox 2 可同时跑 4 个，按厂商给出的单芯片数据折算约每小时 2,400 次 OpenFold3 预测或 3,800 次 Boltz-2 折叠。公司称在 512 残基基准上，Galaxy 对上游原版 PyTorch 实现的吞吐最高为 8×A100 服务器的 15 倍、DGX B200 的 7.5–12 倍；改用优化过的 ColabFold-CUDA 对比时，约为 8×A100 的 3 倍、DGX H100 的 1.2–2.0 倍（覆盖六个模型），同时承认在 Protenix-v2 与 ESMFold2-Fast 上 DGX B200/H200 的每小时预测数不低于 Galaxy。对 RISC-V 服务器而言，这是把带 RISC-V 核的 Blackhole 服务器系统推向生命科学算力场景的软件栈动作；全部吞吐为厂商基准、未见第三方复现，文中还提示 ttnn 需 glibc 2.34 以上（RHEL 8 系装不了），依赖 MSA 的模型若无本地数据库会把序列发往公共 ColabFold 服务器。"

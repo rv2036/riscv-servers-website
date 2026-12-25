@@ -1,5 +1,29 @@
 # RISC-V サーバーニュース（日本語版、日付の新しい順）
 items:
+  - date: "2026-12-24"
+    title: "RISC-V KVM、PMU イベントフィルタリングの v3 を投稿―VM 単位のフィルタ表でゲストが設定できる SBI PMU イベントを制限、フィルタ項目に event_idx と event_data を併記"
+    summary: "Linux RISC-V メーリングリストは 12 月 24 日（米太平洋時間）、Yuhang.chen 氏（中国科学院計算技術研究所の Quan Zhou 氏と共同）の [PATCH v3 0/2] RISC-V: KVM: Add PMU event filter support を掲載した。RISC-V KVM に VM 単位の SBI PMU イベントフィルタを追加し、ユーザー空間の VMM がゲストに設定を許す PMU イベントを絞り込めるようにする。Anup Patel 氏のレビューを受け、v3 は event_idx と event_data を 1 つのフィルタ項目にまとめて格納する（event_idx だけでは SBI RAW と RAWv2 を区別できず、両者はイベントコード 0 で event_data のビットで判別する）。ハードウェア・キャッシュ・ファームウェア・予約の各エンコーディングを ioctl とゲスト SBI 要求の両経路で検証し、フィルタ表の置き換えは SRCU で保護して ALLOW/DENY の意味を保ち、selftest は Instructions、RAW/RAWv2、ファームウェア範囲、不正入力、置き換え失敗時の状態保持をカバーする。QEMU 10.1.5 TCG 上で KVM 組み込み・モジュールの両構成と W=1 ビルドが通過し、作者は v2 で AI アシスタント、v3 で Codex と ChatGPT をカーネル実装と selftest に使ったことも開示している。RISC-V サーバーにとって PMU イベントフィルタはマルチテナントのクラウドホストで VM ごとに性能監視の露出を絞り、ゲストが PMU イベントでホストを乱すのを防ぐ仕組みであり、シリーズは v3 のレビュー段階でマージ時期も性能値も示されていない。"
+    source: "Linux RISC-V メーリングリスト"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107604.html"
+    vendors: ["KVM", "Linux"]
+    tags: ["ソフトウェアスタック"]
+    importance: "medium"
+  - date: "2026-12-24"
+    title: "XuanTie の GUO Ren 氏が RISC-V KVM の修正を投稿―ブロック中の vCPU が別 CPU へ移ると、IMSIC put 経路が誤った CPU の HGEI 番号で HGEIE を立てる"
+    summary: "Linux RISC-V メーリングリストは 12 月 24 日（米太平洋時間）、GUO Ren 氏（XuanTie）の [PATCH] RISC-V: KVM: Fixup kvm_riscv_vcpu_aia_imsic_put set local IMSIC VS-file を掲載した。vCPU X は kvm_vcpu_block() 内でプリエンプトされて CPU B に移ることがあるが、その IMSIC VS-file はまだ CPU A にある。finish_rcuwait() の前に再びプリエンプトされると kvm_vcpu_is_blocking() は真のままで、IMSIC put 経路は CPU A の HGEI 番号を使って CPU B の HGEIE ビットを立ててしまい、そのビットが CPU B 上の別の vCPU Y のものなら不要な SGEI と誤った vCPU へのキックが起きる。先行コミット 873f10cf8e4d は HGEIP 読み出し側で VS-file が遠隔の場合に保留割り込みを報告するようにしたが、その検査の前に vCPU がスケジュールアウトし得る。パッチは vcpu->cpu = -1 を kvm_arch_vcpu_put() の末尾へ遅らせ、imsic->vsfile_cpu == vcpu->cpu のときだけ HGEIE を立てるようにし（CPU 判定と HGEI 探索は vsfile_hgei_lock の下、3 行変更、Fixes: 4cec89db80ba）。RISC-V サーバーにとって AIA/IMSIC は RVA23 サーバーコアの割り込み仮想化ブロックであり、この vCPU 移行競合はマルチ vCPU ゲストの正しさに直結する。単発の修正投稿で Reviewed-by やマージ記録はまだない。"
+    source: "Linux RISC-V メーリングリスト"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107603.html"
+    vendors: ["KVM", "Linux", "XuanTie"]
+    tags: ["ソフトウェアスタック"]
+    importance: "low"
+  - date: "2026-12-24"
+    title: "ByteDance のエンジニアが riscv: lib のメモリ・文字列ルーチン最適化 4 パッチを投稿―memchr/strchr/strrchr を Zbb のワード走査に、RV64 memcmp をアセンブリ化し、1 KiB キーの BPF ハッシュ探索が約 28% 高速と主張"
+    summary: "Linux RISC-V メーリングリストは 12 月 24 日（米太平洋時間）、ByteDance のエンジニア Yunhui Cui 氏による [PATCH 0/4] riscv: lib: Optimize memory and string routines を掲載した。arch/riscv/lib/memchr.S（Zbb のワード走査）と memcmp.S（RV64 アセンブリ）を新設し、大きな memmove() のコピーを展開、strchr()/strrchr() を Zbb でアラインワード走査するようにし、7 ファイル・+408/-9 行を変更する。作者の数字では、RV64 memcmp() のパッチで 1 KiB キーの BPF ハッシュマップ探索時間が約 28% 減り、memmove()/strchr()/strrchr() の計測はユーザー空間から RV64 アセンブリを直接呼んだものという。RISC-V サーバーにとって memcpy/memcmp のようなルーチンはカーネル・ネットワーク・BPF のホットパスにあり、Zbb ワード走査とアセンブリ実装は汎用的な性能強化になる。シリーズは初版で Reviewed-by もマージ時期も他のアーキテクチャとの同条件比較もない。"
+    source: "Linux RISC-V メーリングリスト"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107647.html"
+    vendors: ["ByteDance 字节跳动"]
+    tags: ["ソフトウェアスタック"]
+    importance: "low"
   - date: "2026-12-23"
     title: "Tenstorrent、TT-Bio をオープンソース化：タンパク質折り畳みとバインダー設計モデルを Blackhole へ、32 チップの Galaxy で 8 基 A100 サーバーの最大 15 倍のスループットと主張"
     summary: "Tenstorrent は 12 月 23 日、MIT ライセンスの Python パッケージ TT-Bio を公開した。OpenFold3、Boltz-2、ESMFold2、BoltzGen、RFdiffusion3 などタンパク質構造予測・バインダー設計・親和性モデルを、チップカーネルからサービング層まで単一のコードベースで Blackhole 上で動かす。処理対象ごとに 1 チップを割り当て、32 チップの Galaxy は 32 件を同時並列、4 チップの TT-QuietBox 2 は 4 件を同時に実行し、同社の単チップ値から換算すると OpenFold3 が毎時約 2,400 件、Boltz-2 が毎時約 3,800 件の折り畳みに相当する。同社は 512 残基のベンチマークで、上流の素の PyTorch 実装に対して Galaxy のスループットが 8×A100 サーバーの最大 15 倍、DGX B200 の 7.5〜12 倍、最適化された ColabFold-CUDA に対しても 8×A100 の約 3 倍、DGX H100 の 1.2〜2.0 倍（6 モデル）と主張する一方、Protenix-v2 と ESMFold2-Fast では DGX B200/H200 の毎時予測数が Galaxy を下回らないとも認めている。RISC-V サーバーにとっては、RISC-V コアを集積する Blackhole サーバーシステムをライフサイエンス計算へ広げるソフトウェアスタックの動きだが、数値はすべてベンダー計測で第三者再現はなく、ttnn は glibc 2.34 以上が必要（RHEL 8 系は不可）、MSA 依存モデルはローカルデータベースがなければ配列を公開 ColabFold サーバーへ送るとの注意も付いている。"

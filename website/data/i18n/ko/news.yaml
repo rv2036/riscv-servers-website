@@ -1,5 +1,29 @@
 # RISC-V 서버 뉴스(한국어판, 중국어 원본 대응, 날짜 내림차순)
 items:
+  - date: "2026-12-24"
+    title: "RISC-V KVM, PMU 이벤트 필터링 v3 게재―VM 단위 필터 표로 게스트가 설정할 수 있는 SBI PMU 이벤트 제한, 필터 항목에 event_idx와 event_data 함께 저장"
+    summary: "Linux RISC-V 메일링리스트는 12월 24일(미 태평양시간) Yuhang.chen(중국과학원 계산기술연구소 Quan Zhou와 공동)의 [PATCH v3 0/2] RISC-V: KVM: Add PMU event filter support를 게재했다. RISC-V KVM에 VM 단위 SBI PMU 이벤트 필터를 추가해 사용자 공간 VMM이 게스트가 설정할 수 있는 PMU 이벤트를 제한할 수 있게 한다. Anup Patel의 리뷰에 따라 v3는 event_idx와 event_data를 한 필터 항목에 함께 저장한다(event_idx만으로는 SBI RAW와 RAWv2를 구분할 수 없고, 둘 다 이벤트 코드 0이며 event_data 비트로 구별된다). 하드웨어·캐시·펌웨어·예약 인코딩을 ioctl과 게스트 SBI 요청 두 경로에서 검증하고, 필터 표 교체는 SRCU로 보호하며 ALLOW/DENY 의미를 유지하고, selftest는 Instructions, RAW/RAWv2, 펌웨어 범위, 잘못된 입력, 교체 실패 시 상태 보존을 다룬다. QEMU 10.1.5 TCG에서 KVM 내장·모듈 두 구성과 W=1 빌드가 통과했고, 작성자는 v2에 AI 어시스턴트가, v3에 Codex와 ChatGPT가 커널 구현과 selftest에 쓰였다는 점도 공개했다. RISC-V 서버에서 PMU 이벤트 필터는 멀티테넌트 클라우드 호스트가 VM별 성능 모니터링 노출을 좁히고 게스트가 PMU 이벤트로 호스트를 방해하지 않게 하는 수단이며, 시리즈는 아직 v3 리뷰 단계로 병합 일정과 성능 수치가 없다."
+    source: "Linux RISC-V 메일링리스트"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107604.html"
+    vendors: ["KVM", "Linux"]
+    tags: ["소프트웨어 스택"]
+    importance: "medium"
+  - date: "2026-12-24"
+    title: "XuanTie의 GUO Ren, RISC-V KVM 수정 게재―블록 중인 vCPU가 다른 CPU로 옮겨가면 IMSIC put 경로가 잘못된 CPU의 HGEI 번호로 HGEIE를 세운다"
+    summary: "Linux RISC-V 메일링리스트는 12월 24일(미 태평양시간) GUO Ren(XuanTie)의 [PATCH] RISC-V: KVM: Fixup kvm_riscv_vcpu_aia_imsic_put set local IMSIC VS-file을 게재했다. vCPU X는 kvm_vcpu_block() 안에서 선점되어 CPU B에서 다시 실행될 수 있지만 그 IMSIC VS-file은 아직 CPU A에 있다. finish_rcuwait() 전에 다시 선점되면 kvm_vcpu_is_blocking()이 여전히 참이어서 IMSIC put 경로는 CPU A의 HGEI 번호로 CPU B의 HGEIE 비트를 세우게 되고, 그 비트가 CPU B의 다른 vCPU Y의 것이라면 불필요한 SGEI와 엉뚱한 vCPU에 대한 킥이 발생한다. 커밋 873f10cf8e4d가 HGEIP 읽기 쪽에서 VS-file이 원격이면 대기 중 인터럽트를 보고하도록 처리했지만 vCPU는 그 검사 전에 스케줄아웃될 수 있다. 패치는 vcpu->cpu = -1을 kvm_arch_vcpu_put() 끝으로 미루고 imsic->vsfile_cpu == vcpu->cpu일 때만 HGEIE를 세우며(CPU 확인과 HGEI 조회는 vsfile_hgei_lock 아래, 3줄 변경, Fixes: 4cec89db80ba). RISC-V 서버에서 AIA/IMSIC는 RVA23 서버 코어의 인터럽트 가상화 블록이며 이 vCPU 마이그레이션 경쟁은 다중 vCPU 게스트의 정확성에 직결한다. 단발 수정 게시물로 Reviewed-by나 병합 기록은 아직 없다."
+    source: "Linux RISC-V 메일링리스트"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107603.html"
+    vendors: ["KVM", "Linux", "XuanTie"]
+    tags: ["소프트웨어 스택"]
+    importance: "low"
+  - date: "2026-12-24"
+    title: "ByteDance 엔지니어, riscv: lib 메모리·문자열 루틴 최적화 4패치 게재―memchr/strchr/strrchr Zbb 워드 스캔, RV64 memcmp 어셈블리화, 1 KiB 키 BPF 해시 조회 약 28% 빨라졌다고 주장"
+    summary: "Linux RISC-V 메일링리스트는 12월 24일(미 태평양시간) ByteDance 엔지니어 Yunhui Cui의 [PATCH 0/4] riscv: lib: Optimize memory and string routines을 게재했다. arch/riscv/lib/memchr.S(Zbb 워드 스캔)와 memcmp.S(RV64 어셈블리)를 새로 넣고, 큰 memmove() 복사를 펼치며 strchr()/strrchr()이 Zbb로 정렬된 워드를 스캔하도록 해 7개 파일, +408/-9줄을 바꾼다. 작성자에 따르면 RV64 memcmp() 패치로 1 KiB 키의 BPF 해시 맵 조회 시간이 약 28% 줄고, memmove()/strchr()/strrchr() 수치는 사용자 공간에서 RV64 어셈블리를 직접 호출해 잰 것이다. RISC-V 서버에서 memcpy/memcmp 같은 루틴은 커널·네트워킹·BPF의 핫 패스에 있어 Zbb 워드 스캔과 어셈블리 구현은 범용 성능 강화다. 시리즈는 초판으로 Reviewed-by, 병합 일정, 다른 아키텍처와의 동일 조건 비교가 없다."
+    source: "Linux RISC-V 메일링리스트"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107647.html"
+    vendors: ["ByteDance 字节跳动"]
+    tags: ["소프트웨어 스택"]
+    importance: "low"
   - date: "2026-12-23"
     title: "Tenstorrent, TT-Bio 오픈소스 공개: 단백질 접힘·바인더 설계 모델을 Blackhole로, 32칩 Galaxy가 8x A100 서버의 최대 15배 처리량 주장"
     summary: "Tenstorrent는 12월 23일 MIT 라이선스 Python 패키지 TT-Bio를 공개했다. OpenFold3, Boltz-2, ESMFold2, BoltzGen, RFdiffusion3 등 단백질 구조 예측·바인더 설계·친화도 모델을 칩 커널부터 서빙 계층까지 하나의 코드베이스로 Blackhole에서 실행한다. 대상마다 칩 하나를 배정해 32칩 Galaxy는 32개 예측을 동시에, 4칩 TT-QuietBox 2는 4개를 동시에 돌리며, 회사가 밝힌 칩당 수치로 환산하면 시간당 약 2,400건의 OpenFold3 예측 또는 3,800건의 Boltz-2 접힘에 해당한다. 회사는 512 잔기 벤치마크에서 업스트림 순정 PyTorch 구현 대비 Galaxy 처리량이 8x A100 서버의 최대 15배, DGX B200의 7.5~12배이며, 최적화된 ColabFold-CUDA와 비교해도 8x A100의 약 3배, DGX H100의 1.2~2.0배(6개 모델)라고 주장하면서도 Protenix-v2와 ESMFold2-Fast에서는 DGX B200/H200의 시간당 예측 수가 Galaxy보다 적지 않다고 인정했다. RISC-V 서버 관점에서는 RISC-V 코어를 통합한 Blackhole 서버 시스템을 생명과학 연산으로 넓히는 소프트웨어 스택 행보이지만, 모든 수치는 벤더 측정이며 제3자 재현은 없고, ttnn은 glibc 2.34 이상이 필요해 RHEL 8 계열은 설치할 수 없으며 MSA 의존 모델은 로컬 데이터베이스가 없으면 서열을 공개 ColabFold 서버로 보낸다는 주의도 달려 있다."

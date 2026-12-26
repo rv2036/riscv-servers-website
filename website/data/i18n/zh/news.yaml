@@ -1,5 +1,21 @@
 # RISC-V 服务器新闻（中文母版，按日期倒序）
 items:
+  - date: "2026-12-25"
+    title: "央广网刊出睿思芯科谭章熹专访：灵羽服务器 CPU 集成 32 个 CPU 核心与 8 个智算专用核，称产品化约 80%、42U 机柜方案三年 TCO 可降至 NVIDIA GPU 加 x86 服务器的三分之一"
+    summary: "央广网 12 月 25 日刊出《前海观察｜一颗芯片的 AI 时间表》，是对睿思芯科（RIVAI Technologies）创始人兼 CEO 谭章熹的专访（记者郭媛）。据企业提供的资料，2025 年 3 月 31 日在深圳前海发布的灵羽服务器处理器在一颗芯片上集成 32 个 CPU 核心与 8 个智算专用核，处理器核心与片上网络均为团队自研；谭章熹称过去一年至少做了 4 次小规模试验流片，灵羽产品化进度约 80%，公司正进入下一代芯片测试，客户从最初三四家扩大到数据中心、企业、银行等几十家并开始小批量市场验证。他给出的测算是：以标准 42U 机柜、风冷、单柜功率控制在 20 千瓦以内并沿用机房已有供电散热，按数据中心运营三年计，总体成本（TCO）有望降至原有 NVIDIA GPU 加 x86 服务器方案的三分之一，运营一年到一年半省下的费用可能覆盖下一代产品的升级支出，文中注明这些数字属睿思芯科测算。文章还提到灵羽发布当天三诺同步推出基于该处理器的服务器，深圳计算科学研究院崖山数据库 V23 已与灵羽系列完成兼容互认证、2026 年双方共建联合实验室；公司年营收已从数千万元增长到数亿元，谭章熹预计 2027 年有望成倍增长。对 RISC-V 服务器而言，这是国产 RISC-V 服务器 CPU 在量产交付前的产品化进度、客户规模与 TCO 口径的少有一手披露；但文中未给出客户名称、性能跑分与量产时间表。"
+    source: "央广网"
+    url: "https://sz.cnr.cn/VR/20261225/t20261225_527916364.shtml"
+    vendors: ["RIVAI Technologies 睿思芯科"]
+    tags: ["服务器出货"]
+    importance: "medium"
+  - date: "2026-12-25"
+    title: "RISC-V IMSIC 驱动新增 split IPI 模式：可为每个 IPI 类型分配独立 IID 取代 ipi-mux 的软件状态管理，Picoheart 称 31 目标 smp_call_function_many 吞吐提升 45%"
+    summary: "Linux RISC-V 邮件列表 12 月 25 日（太平洋时间）刊出 Picoheart 工程师 Yicong Yang 的 [PATCH] irqchip/riscv-imsic: Add support for split IPI：目前 IMSIC 系统上的 IPI 由 ipi-mux 在单个 IID 上复用，每个 IPI 的使能与状态由软件用原子操作维护，带来跨 CPU 的内存访问与同步开销，软件状态与 doorbell 之间需要屏障，还可能迫使硬件把广播 doorbell 串行化；而高端服务器处理器的每个 irqfile 通常有更多 IID。补丁因此在 ipi-mux 之外新增 split IPI 模式，为每个 IPI 类型分配独立 IID，去掉软件管理的 IPI 状态与相关开销；需内核开启 CONFIG_RISCV_IMSIC_SPLIT_IPI 并在命令行传 irqchip.riscv_imsic_split_ipi=1，否则仍回退 ipi-mux。作者在自述平台上的数据：smp_call_function_single 回调延迟为基线的 0.861（CPU 7→8）与 0.876（CPU 7→31），smp_call_function_many 31 目标完成时间 0.688、吞吐 1.454 倍，libmicro mprotect（32 线程）吞吐 1.304 倍、munmap 延迟 0.859，hackbench 耗时 0.915 与 0.924。对 RISC-V 服务器而言，IPI 路径同时承载 TLB shootdown 等跨核操作，IID 充足时不再靠软件复用中断身份是降低多核通信开销的直接办法；补丁改 6 个文件、+264/-7 行，为首版，尚无 Reviewed-by 或合入记录。"
+    source: "Linux RISC-V 邮件列表"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107656.html"
+    vendors: ["Linux", "Picoheart"]
+    tags: ["软件栈"]
+    importance: "medium"
   - date: "2026-12-24"
     title: "RISC-V KVM 发出 PMU 事件过滤 v3：以 VM 级过滤表限制客户机可配置的 SBI PMU 事件，过滤项同时保存 event_idx 与 event_data"
     summary: "Linux RISC-V 邮件列表 12 月 24 日（太平洋时间）刊出 Yuhang.chen（与中科院计算所 Quan Zhou 共同署名）的 [PATCH v3 0/2] RISC-V: KVM: Add PMU event filter support，为 RISC-V KVM 增加 VM 级的 SBI PMU 事件过滤：用户态 VMM 可以限制客户机能配置哪些 PMU 事件。按 Anup Patel 的评审，v3 把 event_idx 与 event_data 合并存进同一过滤项（只用 event_idx 分不清 SBI RAW 与 RAWv2，两者事件码为 0、靠 event_data 的有效位区分），对硬件、cache、固件与保留事件编码在 ioctl 与客户机 SBI 请求两条路径上校验，过滤表替换改用 SRCU 保护并保留 ALLOW/DENY 语义，selftest 覆盖 Instructions、RAW/RAWv2、固件区间、非法输入与替换失败的状态保持；测试在 QEMU 10.1.5 TCG 下分别用 KVM 内置与模块构建通过，W=1 构建通过，作者也披露 v2 有 AI 助手参与、v3 使用 Codex 与 ChatGPT 协助内核实现与测试。对 RISC-V 服务器而言，PMU 事件过滤是多租户云主机场景按虚拟机收窄性能监控面、避免客户机通过 PMU 事件干扰宿主机的手段；系列仍是 v3 在邮件列表评审，未见合入时间表，也没有性能数据。"

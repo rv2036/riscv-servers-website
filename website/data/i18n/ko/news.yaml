@@ -1,5 +1,21 @@
 # RISC-V 서버 뉴스(한국어판, 중국어 원본 대응, 날짜 내림차순)
 items:
+  - date: "2026-12-25"
+    title: "CNR, RIVAI Technologies(睿思芯科) 탄장시 인터뷰 게재―링위(Lingyu) 서버 CPU는 CPU 32코어와 AI 전용 코어 8개 집적, 제품화 약 80%, 42U 랙 3년 TCO는 NVIDIA GPU+x86 서버의 3분의 1로 추산"
+    summary: "CNR(중앙광파망)은 12월 25일 RIVAI Technologies(睿思芯科) 창업자 겸 CEO 탄장시(谭章熹) 인터뷰 '첸하이 관찰｜한 칩의 AI 시간표'(기자 궈위안)를 게재했다. 회사 제공 자료에 따르면 2025년 3월 31일 선전 첸하이에서 발표된 링위(Lingyu) 서버 프로세서는 한 칩에 CPU 코어 32개와 지산(智算) 전용 코어 8개를 집적했으며 CPU 코어와 온칩 네트워크 모두 자체 개발이다. 탄장시는 지난 1년간 최소 4차례 소규모 시험 테이프아웃을 했고 링위의 제품화는 약 80%이며 현재 차세대 칩 테스트 단계로, 고객이 처음 3~4곳에서 데이터센터·기업·은행 등 수십 곳으로 늘어 소량 검증을 시작했다고 말했다. 그의 추산은 표준 42U 랙, 공랭, 랙당 20kW 이내, 기존 전력·냉각 설비 활용을 전제로 데이터센터 3년 운영 시 총소유비용(TCO)이 기존 NVIDIA GPU+x86 서버 구성의 3분의 1까지 내려갈 수 있고 1년~1년 반 절감액으로 차세대 제품 업그레이드 비용을 충당할 수 있다는 것이며, 기사는 이를 RIVAI Technologies 자체 추산이라고 밝혔다. 기사는 또 링위 발표 당일 싼눠(三诺, 3Nod)가 이 프로세서 기반 서버를 함께 선보였고, 선전계산과학연구원의 야산(Yashan) 데이터베이스 V23이 링위 시리즈와 호환성 인증을 마쳤으며 2026년 양측이 공동 연구실을 세웠다고 전했다. 회사 연매출은 수천만 위안에서 수억 위안으로 늘었고 탄장시는 2027년 배수 성장을 기대한다. RISC-V 서버 관점에서 이는 양산 출하 전 국산 RISC-V 서버 CPU의 제품화 진척, 고객 규모, TCO 수치를 당사자가 직접 밝힌 드문 1차 공개이나, 고객명·성능 점수·양산 일정은 제시되지 않았다."
+    source: "CNR(중앙광파망)"
+    url: "https://sz.cnr.cn/VR/20261225/t20261225_527916364.shtml"
+    vendors: ["RIVAI Technologies 睿思芯科"]
+    tags: ["서버 출하"]
+    importance: "medium"
+  - date: "2026-12-25"
+    title: "RISC-V IMSIC 드라이버에 split IPI 모드 추가―IPI 종류별로 독립 IID 할당해 ipi-mux 소프트웨어 상태 관리 제거, Picoheart는 31개 대상 smp_call_function_many 처리량 45% 향상 주장"
+    summary: "Linux RISC-V 메일링리스트는 12월 25일(미 태평양시간) Picoheart 엔지니어 Yicong Yang의 [PATCH] irqchip/riscv-imsic: Add support for split IPI를 게재했다. IMSIC 시스템의 IPI는 현재 ipi-mux가 단일 IID로 다중화하며 각 IPI의 활성화와 상태를 소프트웨어가 원자 연산으로 관리하므로 CPU 간 메모리 접근과 동기화 오버헤드가 생기고, 소프트웨어 상태와 도어벨 사이에 배리어가 필요하며, 브로드캐스트 도어벨을 하드웨어가 직렬화하도록 강제할 수도 있다. 반면 하이엔드 서버 프로세서는 irqfile당 IID가 더 많은 경우가 많다. 패치는 ipi-mux 옆에 split IPI 모드를 추가해 IPI 종류마다 별도 IID를 할당하고 소프트웨어가 관리하던 IPI 상태와 관련 오버헤드를 없앤다. 커널에서 CONFIG_RISCV_IMSIC_SPLIT_IPI를 켜고 커맨드라인에 irqchip.riscv_imsic_split_ipi=1을 넘겨야 하며, 없으면 ipi-mux로 폴백한다. 작성자 플랫폼 수치는 smp_call_function_single 콜백 지연이 기준의 0.861(CPU 7→8), 0.876(CPU 7→31), smp_call_function_many 31개 대상 완료 시간 0.688에 처리량 1.454배, libmicro mprotect(32스레드) 처리량 1.304배, munmap 지연 0.859, hackbench 소요 시간 0.915와 0.924다. RISC-V 서버에서 IPI 경로는 TLB shootdown 같은 코어 간 작업도 나르므로 IID가 넉넉할 때 인터럽트 ID를 소프트웨어로 다중화하지 않는 것은 다중 코어 통신 오버헤드를 줄이는 직접적인 방법이다. 패치는 파일 6개, +264/-7줄이며 첫 게시이고 Reviewed-by나 병합 기록은 아직 없다."
+    source: "Linux RISC-V 메일링리스트"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107656.html"
+    vendors: ["Linux", "Picoheart"]
+    tags: ["소프트웨어 스택"]
+    importance: "medium"
   - date: "2026-12-24"
     title: "RISC-V KVM, PMU 이벤트 필터링 v3 게재―VM 단위 필터 표로 게스트가 설정할 수 있는 SBI PMU 이벤트 제한, 필터 항목에 event_idx와 event_data 함께 저장"
     summary: "Linux RISC-V 메일링리스트는 12월 24일(미 태평양시간) Yuhang.chen(중국과학원 계산기술연구소 Quan Zhou와 공동)의 [PATCH v3 0/2] RISC-V: KVM: Add PMU event filter support를 게재했다. RISC-V KVM에 VM 단위 SBI PMU 이벤트 필터를 추가해 사용자 공간 VMM이 게스트가 설정할 수 있는 PMU 이벤트를 제한할 수 있게 한다. Anup Patel의 리뷰에 따라 v3는 event_idx와 event_data를 한 필터 항목에 함께 저장한다(event_idx만으로는 SBI RAW와 RAWv2를 구분할 수 없고, 둘 다 이벤트 코드 0이며 event_data 비트로 구별된다). 하드웨어·캐시·펌웨어·예약 인코딩을 ioctl과 게스트 SBI 요청 두 경로에서 검증하고, 필터 표 교체는 SRCU로 보호하며 ALLOW/DENY 의미를 유지하고, selftest는 Instructions, RAW/RAWv2, 펌웨어 범위, 잘못된 입력, 교체 실패 시 상태 보존을 다룬다. QEMU 10.1.5 TCG에서 KVM 내장·모듈 두 구성과 W=1 빌드가 통과했고, 작성자는 v2에 AI 어시스턴트가, v3에 Codex와 ChatGPT가 커널 구현과 selftest에 쓰였다는 점도 공개했다. RISC-V 서버에서 PMU 이벤트 필터는 멀티테넌트 클라우드 호스트가 VM별 성능 모니터링 노출을 좁히고 게스트가 PMU 이벤트로 호스트를 방해하지 않게 하는 수단이며, 시리즈는 아직 v3 리뷰 단계로 병합 일정과 성능 수치가 없다."

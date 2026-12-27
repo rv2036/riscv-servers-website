@@ -1,5 +1,21 @@
 # RISC-V 服务器新闻（中文母版，按日期倒序）
 items:
+  - date: "2026-12-26"
+    title: "RISC-V KVM 发出 G-stage 缺页访问类型修复：隐式 VS-stage 页表访问改以 htinst 伪指令判定读写，避免脏页日志下客户机反复缺页或误获写权限"
+    summary: "Linux RISC-V 邮件列表 12 月 26 日（太平洋时间）刊出 Tan Chi 的 [PATCH] RISC-V: KVM: Fix G-stage fault access type for implicit VS-stage accesses：由隐式 VS-stage 页表访问引发的客户机页错误（guest-page fault），scause 报告的是原始访问类型而非实际触发缺页的隐式访问类型。开启硬件 A/D 位更新后，取指或加载可能触发对 VS-stage PTE 的隐式写，KVM 目前按读错误处理，在启用脏页日志（dirty logging）时会让 G-stage 映射保持写保护，可能导致客户机反复缺页而无法继续执行；反过来，客户机存储引起的隐式页表读被当成写错误，可能被授予不必要的 G-stage 写权限并把页面标脏。补丁改为从 htinst 的伪指令判断隐式 VS-stage 访问的类型（0x2000/0x3000 为加载，0x2020/0x3020 为存储），识别不出时回退到 scause。改动 arch/riscv/kvm/vcpu_exit.c 与 asm/insn.h 两个文件，+26/-1 行，Fixes: 9f7013265112（\"RISC-V: KVM: Handle MMIO exits for VCPU\"），为首版，尚无 Reviewed-by 或合入记录。对 RISC-V 服务器而言，RVA23 服务器级的 KVM 虚拟化依赖 G-stage 权限与脏页日志的正确性，这类隐式访问路径在启用 A/D 位更新的硬件上才会暴露；补丁未附测试与性能数据。"
+    source: "Linux RISC-V 邮件列表"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107669.html"
+    vendors: ["KVM", "Linux"]
+    tags: ["软件栈"]
+    importance: "low"
+  - date: "2026-12-26"
+    title: "RISC-V IOMMU 平台驱动两处修复：platform_irq_count() 的 -EPROBE_DEFER 被当成无中断资源而探测永久失败，探测失败时已分配的 MSI 中断也未释放"
+    summary: "Linux RISC-V 邮件列表 12 月 26 日（太平洋时间）刊出 Anlai Lu 的两份 [PATCH] iommu/riscv 平台驱动修复。第一份（iommu/riscv: Propagate IRQ lookup errors in platform probe）指出 riscv_iommu_platform_probe() 中 platform_irq_count() 在中断控制器尚未探测完成时可返回 -EPROBE_DEFER 等负错误码，原代码判断 \"ret <= 0\" 后一律返回 -ENODEV，把 -EPROBE_DEFER 吞掉会让驱动探测永久失败；platform_get_irq() 失败时返回的负错误码也被直接存进无符号的 iommu->irqs[] 数组而未检查。补丁把两处负错误码原样向上传递，并把 irq 计数改为 min(ret, RISCV_IOMMU_INTR_COUNT) 的写法（Fixes: 5c0ebbd3c6c6、553a127cb665），改动 1 个文件、+11/-7 行。第二份（iommu/riscv: Free platform MSI IRQs via devm on teardown）指出 platform_device_msi_init_and_alloc_irqs() 分配的 MSI 中断与描述符不会自动释放、需要 platform_device_msi_free_irqs_all()，而原代码只在 remove() 里清理，探测中 riscv_iommu_init() 失败就会泄漏；补丁在分配成功后用 devm_add_action_or_reset() 注册清理动作（与 arm-smmu-v3 一致）并删掉 remove() 里的手工清理（Fixes: d5f88acdd6ff），改动 1 个文件、+13/-7 行。对 RISC-V 服务器而言，RISC-V IOMMU 是服务器平台规范里的关键 IO 虚拟化部件，这两条是平台设备探测路径的错误处理与资源回收修复；均为单发补丁，尚无 Reviewed-by 或合入记录。"
+    source: "Linux RISC-V 邮件列表"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107666.html"
+    vendors: ["Linux"]
+    tags: ["软件栈"]
+    importance: "low"
   - date: "2026-12-25"
     title: "央广网刊出睿思芯科谭章熹专访：灵羽服务器 CPU 集成 32 个 CPU 核心与 8 个智算专用核，称产品化约 80%、42U 机柜方案三年 TCO 可降至 NVIDIA GPU 加 x86 服务器的三分之一"
     summary: "央广网 12 月 25 日刊出《前海观察｜一颗芯片的 AI 时间表》，是对睿思芯科（RIVAI Technologies）创始人兼 CEO 谭章熹的专访（记者郭媛）。据企业提供的资料，2025 年 3 月 31 日在深圳前海发布的灵羽服务器处理器在一颗芯片上集成 32 个 CPU 核心与 8 个智算专用核，处理器核心与片上网络均为团队自研；谭章熹称过去一年至少做了 4 次小规模试验流片，灵羽产品化进度约 80%，公司正进入下一代芯片测试，客户从最初三四家扩大到数据中心、企业、银行等几十家并开始小批量市场验证。他给出的测算是：以标准 42U 机柜、风冷、单柜功率控制在 20 千瓦以内并沿用机房已有供电散热，按数据中心运营三年计，总体成本（TCO）有望降至原有 NVIDIA GPU 加 x86 服务器方案的三分之一，运营一年到一年半省下的费用可能覆盖下一代产品的升级支出，文中注明这些数字属睿思芯科测算。文章还提到灵羽发布当天三诺同步推出基于该处理器的服务器，深圳计算科学研究院崖山数据库 V23 已与灵羽系列完成兼容互认证、2026 年双方共建联合实验室；公司年营收已从数千万元增长到数亿元，谭章熹预计 2027 年有望成倍增长。对 RISC-V 服务器而言，这是国产 RISC-V 服务器 CPU 在量产交付前的产品化进度、客户规模与 TCO 口径的少有一手披露；但文中未给出客户名称、性能跑分与量产时间表。"

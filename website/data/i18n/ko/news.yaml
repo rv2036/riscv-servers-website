@@ -1,5 +1,21 @@
 # RISC-V 서버 뉴스(한국어판, 중국어 원본 대응, 날짜 내림차순)
 items:
+  - date: "2026-12-26"
+    title: "RISC-V KVM, G-stage 폴트 접근 유형 수정 게재―암묵적 VS-stage 페이지 테이블 접근은 htinst 의사명령으로 읽기/쓰기를 판정해 더티 로깅 시 게스트의 반복 폴트나 불필요한 쓰기 권한을 방지"
+    summary: "Linux RISC-V 메일링리스트는 12월 26일(미 태평양시간) Tan Chi의 [PATCH] RISC-V: KVM: Fix G-stage fault access type for implicit VS-stage accesses를 게재했다. 암묵적 VS-stage 페이지 테이블 접근으로 발생한 게스트 페이지 폴트에서 scause는 폴트를 일으킨 암묵적 접근이 아니라 원래의 접근 유형을 보고한다. 하드웨어 A/D 비트 갱신이 켜진 경우 명령 패치나 로드가 VS-stage PTE로의 암묵적 쓰기를 유발할 수 있는데, KVM은 이를 현재 읽기 폴트로 처리하므로 더티 로깅이 활성화되면 G-stage 매핑이 쓰기 보호 상태로 남아 게스트가 폴트를 반복하며 진행하지 못할 수 있다. 반대로 게스트의 저장에 따른 암묵적 페이지 테이블 읽기는 쓰기 폴트로 취급되어 불필요한 G-stage 쓰기 권한을 부여하고 페이지를 더티로 표시할 수 있다. 패치는 htinst의 의사명령(0x2000/0x3000은 로드, 0x2020/0x3020은 저장)으로 암묵적 VS-stage 접근 유형을 판정하고, 인식 가능한 의사명령이 없으면 scause로 폴백한다. 변경은 arch/riscv/kvm/vcpu_exit.c와 asm/insn.h 두 파일, +26/-1행이며 Fixes: 9f7013265112(\"RISC-V: KVM: Handle MMIO exits for VCPU\")이고, 첫 게시로 Reviewed-by나 병합 기록은 아직 없다. RISC-V 서버에게 RVA23 서버 코어의 KVM 가상화는 G-stage 권한과 더티 로깅의 정확성에 의존하며 이 암묵적 접근 경로는 A/D 비트 갱신을 갖춘 하드웨어에서만 드러난다. 패치에는 테스트나 성능 수치가 없다."
+    source: "Linux RISC-V 메일링리스트"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107669.html"
+    vendors: ["KVM", "Linux"]
+    tags: ["소프트웨어 스택"]
+    importance: "low"
+  - date: "2026-12-26"
+    title: "RISC-V IOMMU 플랫폼 드라이버 두 건 수정―platform_irq_count()의 -EPROBE_DEFER가 \"IRQ 리소스 없음\"으로 처리되어 프로브 영구 실패, 프로브 실패 시 할당된 MSI 인터럽트도 해제되지 않아"
+    summary: "Linux RISC-V 메일링리스트는 12월 26일(미 태평양시간) Anlai Lu의 [PATCH] iommu/riscv 플랫폼 드라이버 수정 두 건을 게재했다. 첫째(iommu/riscv: Propagate IRQ lookup errors in platform probe)는 riscv_iommu_platform_probe()에서 platform_irq_count()가 인터럽트 컨트롤러 프로브 전에 -EPROBE_DEFER 같은 음수 오류 코드를 반환할 수 있는데, 기존 코드는 \"ret <= 0\"으로 일률적으로 -ENODEV를 반환해 -EPROBE_DEFER를 삼키고 프로브를 영구 실패시켰으며, platform_get_irq() 실패 시의 음수 코드도 검사 없이 부호 없는 iommu->irqs[] 배열에 그대로 저장했다는 점을 지적한다. 패치는 두 음수 코드를 그대로 전달하고 IRQ 수 할당을 min(ret, RISCV_IOMMU_INTR_COUNT)로 바꾼다(Fixes: 5c0ebbd3c6c6, 553a127cb665). 1개 파일, +11/-7행. 둘째(iommu/riscv: Free platform MSI IRQs via devm on teardown)는 platform_device_msi_init_and_alloc_irqs()가 할당한 MSI 인터럽트와 디스크립터가 자동으로 해제되지 않아 platform_device_msi_free_irqs_all()이 필요한데, 기존 코드는 remove()에서만 정리했으므로 프로브 중 riscv_iommu_init()이 실패하면 누수된다는 점을 지적한다. 패치는 할당 직후 devm_add_action_or_reset()으로 정리 동작을 등록하고(arm-smmu-v3와 동일) remove()의 수동 정리를 제거한다(Fixes: d5f88acdd6ff). 1개 파일, +13/-7행. RISC-V 서버에서 RISC-V IOMMU는 서버 플랫폼 규격의 핵심 I/O 가상화 블록이며, 이 두 패치는 플랫폼 디바이스 프로브 경로의 오류 처리와 자원 회수 수정이다. 둘 다 단발 게시로 Reviewed-by나 병합 기록은 아직 없다."
+    source: "Linux RISC-V 메일링리스트"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107666.html"
+    vendors: ["Linux"]
+    tags: ["소프트웨어 스택"]
+    importance: "low"
   - date: "2026-12-25"
     title: "CNR, RIVAI Technologies(睿思芯科) 탄장시 인터뷰 게재―링위(Lingyu) 서버 CPU는 CPU 32코어와 AI 전용 코어 8개 집적, 제품화 약 80%, 42U 랙 3년 TCO는 NVIDIA GPU+x86 서버의 3분의 1로 추산"
     summary: "CNR(중앙광파망)은 12월 25일 RIVAI Technologies(睿思芯科) 창업자 겸 CEO 탄장시(谭章熹) 인터뷰 '첸하이 관찰｜한 칩의 AI 시간표'(기자 궈위안)를 게재했다. 회사 제공 자료에 따르면 2025년 3월 31일 선전 첸하이에서 발표된 링위(Lingyu) 서버 프로세서는 한 칩에 CPU 코어 32개와 지산(智算) 전용 코어 8개를 집적했으며 CPU 코어와 온칩 네트워크 모두 자체 개발이다. 탄장시는 지난 1년간 최소 4차례 소규모 시험 테이프아웃을 했고 링위의 제품화는 약 80%이며 현재 차세대 칩 테스트 단계로, 고객이 처음 3~4곳에서 데이터센터·기업·은행 등 수십 곳으로 늘어 소량 검증을 시작했다고 말했다. 그의 추산은 표준 42U 랙, 공랭, 랙당 20kW 이내, 기존 전력·냉각 설비 활용을 전제로 데이터센터 3년 운영 시 총소유비용(TCO)이 기존 NVIDIA GPU+x86 서버 구성의 3분의 1까지 내려갈 수 있고 1년~1년 반 절감액으로 차세대 제품 업그레이드 비용을 충당할 수 있다는 것이며, 기사는 이를 RIVAI Technologies 자체 추산이라고 밝혔다. 기사는 또 링위 발표 당일 싼눠(三诺, 3Nod)가 이 프로세서 기반 서버를 함께 선보였고, 선전계산과학연구원의 야산(Yashan) 데이터베이스 V23이 링위 시리즈와 호환성 인증을 마쳤으며 2026년 양측이 공동 연구실을 세웠다고 전했다. 회사 연매출은 수천만 위안에서 수억 위안으로 늘었고 탄장시는 2027년 배수 성장을 기대한다. RISC-V 서버 관점에서 이는 양산 출하 전 국산 RISC-V 서버 CPU의 제품화 진척, 고객 규모, TCO 수치를 당사자가 직접 밝힌 드문 1차 공개이나, 고객명·성능 점수·양산 일정은 제시되지 않았다."

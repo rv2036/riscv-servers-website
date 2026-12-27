@@ -1,5 +1,21 @@
 # RISC-V サーバーニュース（日本語版、日付の新しい順）
 items:
+  - date: "2026-12-26"
+    title: "RISC-V KVM、G-stage フォルトのアクセス種別修正を投稿―暗黙の VS-stage ページテーブルアクセスは htinst の疑似命令で読み書きを判定、ダーティロギング下でのゲストのフォルト反復や誤った書き込み許可を回避"
+    summary: "Linux RISC-V メーリングリストは 12 月 26 日（米太平洋時間）、Tan Chi 氏の [PATCH] RISC-V: KVM: Fix G-stage fault access type for implicit VS-stage accesses を掲載した。暗黙の VS-stage ページテーブルアクセスに起因するゲストページフォルトでは、scause はフォルトを起こした暗黙アクセスの種別ではなく元のアクセス種別を報告する。ハードウェアの A/D ビット更新が有効な場合、命令フェッチやロードが VS-stage PTE への暗黙の書き込みを引き起こすことがあり、KVM は現在これを読み出しフォルトとして扱うため、ダーティロギング有効時には G-stage マッピングが書き込み保護のままになり、ゲストがフォルトを繰り返して前に進めなくなる可能性がある。逆に、ゲストのストアに伴う暗黙のページテーブル読み出しは書き込みフォルトと見なされ、不要な G-stage 書き込み許可を与えてページをダーティにすることがある。パッチは htinst の疑似命令（0x2000/0x3000 がロード、0x2020/0x3020 がストア）から暗黙の VS-stage アクセスの種別を判定し、認識できる疑似命令がない場合は scause にフォールバックする。変更は arch/riscv/kvm/vcpu_exit.c と asm/insn.h の 2 ファイル、+26/-1 行、Fixes: 9f7013265112（「RISC-V: KVM: Handle MMIO exits for VCPU」）で、初版投稿であり Reviewed-by やマージ記録はまだない。RISC-V サーバーにとって、RVA23 サーバーコア上の KVM 仮想化は G-stage の権限とダーティロギングの正しさに依存し、この暗黙アクセス経路は A/D ビット更新を備えたハードウェアで初めて現れる。パッチにはテストや性能値は付いていない。"
+    source: "Linux RISC-V メーリングリスト"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107669.html"
+    vendors: ["KVM", "Linux"]
+    tags: ["ソフトウェアスタック"]
+    importance: "low"
+  - date: "2026-12-26"
+    title: "RISC-V IOMMU プラットフォームドライバの 2 件の修正―platform_irq_count() の -EPROBE_DEFER が「割り込みリソースなし」と扱われてプローブが恒久失敗、プローブ失敗時には割り当て済み MSI 割り込みも解放されず"
+    summary: "Linux RISC-V メーリングリストは 12 月 26 日（米太平洋時間）、Anlai Lu 氏の 2 件の [PATCH] iommu/riscv プラットフォームドライバ修正を掲載した。1 件目（iommu/riscv: Propagate IRQ lookup errors in platform probe）は、riscv_iommu_platform_probe() で platform_irq_count() が割り込みコントローラのプローブ前に -EPROBE_DEFER などの負のエラーコードを返し得るが、旧コードは「ret <= 0」で一律 -ENODEV を返し、-EPROBE_DEFER を飲み込んでプローブを恒久的に失敗させること、また platform_get_irq() 失敗時の負のエラーコードも確認せず符号なしの iommu->irqs[] 配列に直接格納していたことを指摘。パッチは両方の負のエラーコードをそのまま伝え、irq 数は min(ret, RISCV_IOMMU_INTR_COUNT) とする（Fixes: 5c0ebbd3c6c6、553a127cb665）。1 ファイル、+11/-7 行。2 件目（iommu/riscv: Free platform MSI IRQs via devm on teardown）は、platform_device_msi_init_and_alloc_irqs() が割り当てた MSI 割り込みとディスクリプタは自動解放されず platform_device_msi_free_irqs_all() が必要だが、旧コードは remove() だけで解放していたため、プローブ中に riscv_iommu_init() が失敗すると漏れていた。パッチは割り当て成功直後に devm_add_action_or_reset() でクリーンアップを登録し（arm-smmu-v3 と同様）、remove() の手動クリーンアップを削除する（Fixes: d5f88acdd6ff）。1 ファイル、+13/-7 行。RISC-V サーバーにとって RISC-V IOMMU はサーバープラットフォーム仕様の重要な I/O 仮想化ブロックであり、これらはプラットフォームデバイスのプローブ経路におけるエラー処理とリソース解放の修正だ。いずれも単発投稿で Reviewed-by やマージ記録はまだない。"
+    source: "Linux RISC-V メーリングリスト"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107666.html"
+    vendors: ["Linux"]
+    tags: ["ソフトウェアスタック"]
+    importance: "low"
   - date: "2026-12-25"
     title: "CNR が睿思芯科（RIVAI Technologies）の譚章熹氏インタビューを掲載―霊羽サーバー CPU は CPU 32 コアと AI 専用コア 8 個を集積、製品化は約 80%、42U ラック 3 年 TCO は NVIDIA GPU＋x86 サーバー構成の 3 分の 1 と試算"
     summary: "CNR（中央広播網）は 12 月 25 日、睿思芯科（RIVAI Technologies）創業者兼 CEO の譚章熹氏へのインタビュー「前海観察｜あるチップの AI 時間表」（記者：郭媛）を掲載した。企業提供資料によれば、2025 年 3 月 31 日に深圳前海で発表された霊羽（Lingyu）サーバープロセッサは 1 チップに CPU コア 32 個と智算専用コア 8 個を集積し、CPU コアとオンチップネットワークはいずれも自社開発。譚氏は、過去 1 年で少なくとも 4 回の小規模試験テープアウトを行い、霊羽の製品化は約 80%、現在は次世代チップのテスト段階で、顧客は当初の 3〜4 社からデータセンター・企業・銀行など数十社に広がり小量検証を始めたと述べた。同氏の試算は、標準 42U ラック・空冷・1 ラック 20kW 以内で既存の電源と冷却を流用し、データセンター運用 3 年で総所有コスト（TCO）を既存の NVIDIA GPU＋x86 サーバー構成の 3 分の 1 に抑えられ、1 年から 1 年半で節約できる費用が次世代製品への更新費用を賄える可能性があるというもので、記事はこれが睿思芯科の試算であると注記している。記事はまた、霊羽発表当日に三諾（3Nod）が同プロセッサ搭載サーバーを同時発表したこと、深圳計算科学研究院の崖山データベース V23 が霊羽シリーズと互換性認証を完了し 2026 年に両者で共同ラボを設立したこと、同社の年売上高が数千万元から数億元に増え 2027 年は倍増の見込みだと伝える。RISC-V サーバーにとって、量産出荷前の国産 RISC-V サーバー CPU の製品化進捗・顧客規模・TCO を当事者が語った貴重な開示だが、顧客名・性能スコア・量産時期は示されていない。"

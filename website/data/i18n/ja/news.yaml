@@ -1,5 +1,21 @@
 # RISC-V サーバーニュース（日本語版、日付の新しい順）
 items:
+  - date: "2026-12-27"
+    title: "iommu/riscv の 64 ビットレジスタを 32 ビット MMIO 2 回でアクセスする v3 パッチがベンダー間で論争に―ByteDance は仕様が許すと主張、ZTE と Alibaba DAMO は仕様を根拠に反対"
+    summary: "Linux RISC-V メーリングリストは 12 月 24 日から 27 日（米太平洋時間）にかけて、ByteDance のエンジニア Zhanpeng Zhang 氏の [PATCH v3] iommu/riscv: Use 32-bit MMIO accesses for 64-bit registers を巡って議論した。パッチは RISC-V IOMMU ドライバの 64 ビットレジスタへのアクセスをすべて 2 回の 32 ビットアクセスに統一する。根拠は、批准済みの RISC-V IOMMU 仕様第 6 章が「IOMMU レジスタへの 8 バイトアクセスが単一コピー原子的かどうかは UNSPECIFIED」と定め、7.1 節がソフトウェアによる 64 ビットレジスタへの 32 ビットアクセスを認めていること。作者は v1 に 64 ビットアクセスを残す Kconfig オプションがあったがコミュニティのフィードバックで外し、共通のアクセス経路にしたと説明した。ZTE の Zhang Cheng 氏（zhang.cheng35）と tan.hu 氏は反対し、仕様編集者の Ved Shanbhogue 氏が issue #765 で述べた「ハードウェアは自然にアラインされた 64 ビットアクセスをサポートしなければならない」を引き、64 ビットアクセスを残したまま 32 ビットアクセスを任意の workaround にするよう提案し、8 バイトアクセスの副作用の意味論を 4 バイト 2 回で再現できる保証は仕様にないと論じた。Alibaba DAMO の Guo Ren 氏も RFC 2119 を引き、「may be accessed」は許容的表現で必須ではないと反論した。David Laight 氏は、ハードウェアが 64 ビットアクセスを分割する場合とソフトウェアが 32 ビットを 2 回発行する場合で性能差は小さいだろうが、カウンタ読み出しでは下位 32 ビットと上位 32 ビットの間で桁上がりの問題が起き得ると指摘。27 日、Zhanpeng Zhang 氏は RV32 と RV64 で 32 ビットアクセスの許可に仕様上の区別はないと返し、具体的にどのレジスタアクセス列が意味論に違反するのか、あるいはハードウェアのエラッタがあるのかを示すよう求めた。RISC-V サーバーにとって RISC-V IOMMU はサーバープラットフォームの I/O 仮想化の中核ブロックであり、64 ビットレジスタのアクセス幅は仕様の最小保証の下でのドライバの移植性に直結する。あくまでメーリングリスト上のレビューであり、Reviewed-by やマージ記録はない。"
+    source: "Linux RISC-V メーリングリスト"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107689.html"
+    vendors: ["ByteDance 字节跳动", "中兴通讯", "Alibaba DAMO Academy"]
+    tags: ["ソフトウェアスタック", "標準・仕様"]
+    importance: "medium"
+  - date: "2026-12-27"
+    title: "ByteDance エンジニアが riscv: fpu の保存・復元最適化 5 パッチを投稿―タスクが FP レジスタを保持していれば復元を省略、FS 書き込みを 4 回から 2 回に、fio の 1 読み出し当たりタスク CPU 時間 1.21% 減と主張"
+    summary: "Linux RISC-V メーリングリストは 12 月 27 日（米太平洋時間）、ByteDance のエンジニア Yunhui Cui 氏の [PATCH 0/5] riscv: fpu: Reduce FP save and restore overhead を掲載した。FP 状態を持つタスクが idle や FS オフの別タスクへ切り替わる際、状態をレジスタに残しておける場合があり、タスクが同じ CPU に戻ってまだレジスタを保有していればその状態を再利用する。保存と復元の両方が必要なコンテキストスイッチでは FS を両端で有効のままにして FS 書き込みを 4 回から 2 回に減らし、kernel_fpu_begin() から kernel_fpu_end() まで FS を有効に保つと、ユーザー FP 状態がダーティな場合は 6 回から 2 回、クリーンな場合は 4 回から 2 回に減る。作者によれば RV64 システムで 5 パッチ合計の効果は、4 KiB ランダム直接読み出し（psync、depth 1）で fio の 1 読み出し当たりタスク CPU 時間が 1.21% 減、両タスクが受け渡しの前に FP 状態を書き換える futex ping-pong テストで所要時間が 2.02% 減で、いずれも 6 組のペアすべてで改善し、値はペア中央値。レジスタ再利用により idle から fio ワーカーへの切り替え時の FP 復元は、完了読み出し 1,000 回当たり約 782 回から約 1 回に減った。別途試した遅延復元（deferred restore）は切り替えごとの runqueue ロック保持時間を約 26 ns 短縮したが、sched pipe の所要時間をペア中央値で 1.11% 増やしたため、残りの復元はスイッチ経路に残している。シリーズは 9 ファイル、+188/-22 行で、初版投稿であり Reviewed-by やマージ記録はまだない。RISC-V サーバーにとって FP/SIMD 状態の保存・復元はコンテキストスイッチのたびに発生し、不要な CSR 書き込みの削減は汎用カーネルのオーバーヘッド最適化としてよくある方向だが、数値は作者自身の測定で特定のマイクロベンチマークに限られる。"
+    source: "Linux RISC-V メーリングリスト"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107690.html"
+    vendors: ["ByteDance 字节跳动"]
+    tags: ["ソフトウェアスタック"]
+    importance: "low"
   - date: "2026-12-26"
     title: "RISC-V KVM、G-stage フォルトのアクセス種別修正を投稿―暗黙の VS-stage ページテーブルアクセスは htinst の疑似命令で読み書きを判定、ダーティロギング下でのゲストのフォルト反復や誤った書き込み許可を回避"
     summary: "Linux RISC-V メーリングリストは 12 月 26 日（米太平洋時間）、Tan Chi 氏の [PATCH] RISC-V: KVM: Fix G-stage fault access type for implicit VS-stage accesses を掲載した。暗黙の VS-stage ページテーブルアクセスに起因するゲストページフォルトでは、scause はフォルトを起こした暗黙アクセスの種別ではなく元のアクセス種別を報告する。ハードウェアの A/D ビット更新が有効な場合、命令フェッチやロードが VS-stage PTE への暗黙の書き込みを引き起こすことがあり、KVM は現在これを読み出しフォルトとして扱うため、ダーティロギング有効時には G-stage マッピングが書き込み保護のままになり、ゲストがフォルトを繰り返して前に進めなくなる可能性がある。逆に、ゲストのストアに伴う暗黙のページテーブル読み出しは書き込みフォルトと見なされ、不要な G-stage 書き込み許可を与えてページをダーティにすることがある。パッチは htinst の疑似命令（0x2000/0x3000 がロード、0x2020/0x3020 がストア）から暗黙の VS-stage アクセスの種別を判定し、認識できる疑似命令がない場合は scause にフォールバックする。変更は arch/riscv/kvm/vcpu_exit.c と asm/insn.h の 2 ファイル、+26/-1 行、Fixes: 9f7013265112（「RISC-V: KVM: Handle MMIO exits for VCPU」）で、初版投稿であり Reviewed-by やマージ記録はまだない。RISC-V サーバーにとって、RVA23 サーバーコア上の KVM 仮想化は G-stage の権限とダーティロギングの正しさに依存し、この暗黙アクセス経路は A/D ビット更新を備えたハードウェアで初めて現れる。パッチにはテストや性能値は付いていない。"

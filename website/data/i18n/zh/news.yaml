@@ -1,5 +1,21 @@
 # RISC-V 服务器新闻（中文母版，按日期倒序）
 items:
+  - date: "2026-12-27"
+    title: "iommu/riscv 改 32 位 MMIO 访问的 v3 补丁引跨厂商争论：字节跳动主张按规范用两次 32 位访问，中兴与阿里达摩院引用规范条款反对"
+    summary: "Linux RISC-V 邮件列表 12 月 24 至 27 日（太平洋时间）围绕字节跳动工程师 Zhanpeng Zhang 的 [PATCH v3] iommu/riscv: Use 32-bit MMIO accesses for 64-bit registers 展开争论：该补丁把 RISC-V IOMMU 驱动对 64 位寄存器的访问统一改为两次 32 位访问，依据是已批准的 RISC-V IOMMU 规范第 6 章写明对 IOMMU 寄存器的 8 字节访问是否单拷贝原子为 UNSPECIFIED、7.1 节允许软件用两个 32 位访问，作者称 v1 曾包含保留 64 位访问的 Kconfig 选项、后按社区反馈去掉改为统一访问路径。中兴的张诚（zhang.cheng35）与 tan.hu 反对，援引规范编辑 Ved Shanbhogue 在 issue #765 的评论「硬件必须支持对 64 位寄存器的自然对齐 64 位访问」，建议保留 64 位访问并把 32 位做成可选 workaround，认为规范并未保证两次 4 字节访问能复现 8 字节访问的副作用语义；阿里达摩院郭任（Guo Ren）亦引 RFC 2119 论争「may be accessed」只是可选措辞。David Laight 认为硬件拆分 64 位访问与软件发两次 32 位性能差别不大，但读计数器时存在高低 32 位之间的进位问题；Zhanpeng Zhang 12 月 27 日回应称规范对 RV32 与 RV64 的 32 位访问许可没有区别，请对方指出具体违反寄存器语义的访问序列或硬件勘误。对 RISC-V 服务器而言，RISC-V IOMMU 是服务器平台做外设直通与虚拟化的核心部件，64 位寄存器的访问宽度直接关系驱动在规范最低保证下的可移植性；该讨论仅为邮件列表评审，无 Reviewed-by 或合入记录。"
+    source: "Linux RISC-V 邮件列表"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107689.html"
+    vendors: ["ByteDance 字节跳动", "中兴通讯", "Alibaba DAMO Academy"]
+    tags: ["软件栈", "标准与规范"]
+    importance: "medium"
+  - date: "2026-12-27"
+    title: "字节跳动工程师发出 riscv: fpu 保存恢复优化 5 补丁：任务仍持有 FP 寄存器时跳过恢复、FS 写入从 4 次减到 2 次，称 fio 每读任务 CPU 时间降 1.21%"
+    summary: "Linux RISC-V 邮件列表 12 月 27 日（太平洋时间）刊出字节跳动工程师 Yunhui Cui 的 [PATCH 0/5] riscv: fpu: Reduce FP save and restore overhead：FP 任务切到 idle 或 FS 关闭的另一个任务时可把状态留在寄存器里，若任务回到同一 CPU 且仍持有寄存器就复用该状态；需要同时保存与恢复的上下文切换里让 FS 在两端保持开启，把 FS 写入从 4 次降到 2 次，kernel_fpu_begin() 到 kernel_fpu_end() 区间保持 FS 开启则把写入从有脏用户 FP 状态时的 6 次降到 2 次、干净状态时的 4 次降到 2 次。作者称在 RV64 系统上 5 个补丁合起来使 4 KiB 随机直接读（psync，depth 1）的 fio 每读任务 CPU 时间降低 1.21%、双方每次交接前都改 FP 状态的 futex ping-pong 耗时减少 2.02%，两项指标在全部六组配对中都改善，为配对中位数；寄存器复用把 idle 切回 fio worker 时的 FP 恢复从每 1000 次完成读约 782 次降到约 1 次；另试的延迟恢复（deferred restore）使每次切换的 runqueue 锁持有时间减少约 26 ns，但 sched pipe 耗时升 1.11%，因此其余恢复仍留在切换路径。系列共 9 个文件、+188/-22 行，为首版，尚无 Reviewed-by 或合入记录。对 RISC-V 服务器而言，FP/SIMD 状态的保存与恢复在每次上下文切换都会发生，减少多余 CSR 写入是通用内核开销优化的常见方向，但收益为作者自测、只覆盖特定微基准。"
+    source: "Linux RISC-V 邮件列表"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107690.html"
+    vendors: ["ByteDance 字节跳动"]
+    tags: ["软件栈"]
+    importance: "low"
   - date: "2026-12-26"
     title: "RISC-V KVM 发出 G-stage 缺页访问类型修复：隐式 VS-stage 页表访问改以 htinst 伪指令判定读写，避免脏页日志下客户机反复缺页或误获写权限"
     summary: "Linux RISC-V 邮件列表 12 月 26 日（太平洋时间）刊出 Tan Chi 的 [PATCH] RISC-V: KVM: Fix G-stage fault access type for implicit VS-stage accesses：由隐式 VS-stage 页表访问引发的客户机页错误（guest-page fault），scause 报告的是原始访问类型而非实际触发缺页的隐式访问类型。开启硬件 A/D 位更新后，取指或加载可能触发对 VS-stage PTE 的隐式写，KVM 目前按读错误处理，在启用脏页日志（dirty logging）时会让 G-stage 映射保持写保护，可能导致客户机反复缺页而无法继续执行；反过来，客户机存储引起的隐式页表读被当成写错误，可能被授予不必要的 G-stage 写权限并把页面标脏。补丁改为从 htinst 的伪指令判断隐式 VS-stage 访问的类型（0x2000/0x3000 为加载，0x2020/0x3020 为存储），识别不出时回退到 scause。改动 arch/riscv/kvm/vcpu_exit.c 与 asm/insn.h 两个文件，+26/-1 行，Fixes: 9f7013265112（\"RISC-V: KVM: Handle MMIO exits for VCPU\"），为首版，尚无 Reviewed-by 或合入记录。对 RISC-V 服务器而言，RVA23 服务器级的 KVM 虚拟化依赖 G-stage 权限与脏页日志的正确性，这类隐式访问路径在启用 A/D 位更新的硬件上才会暴露；补丁未附测试与性能数据。"

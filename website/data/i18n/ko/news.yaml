@@ -1,5 +1,21 @@
 # RISC-V 서버 뉴스(한국어판, 중국어 원본 대응, 날짜 내림차순)
 items:
+  - date: "2026-12-27"
+    title: "iommu/riscv, 64비트 레지스터를 32비트 MMIO 두 번으로 접근하는 v3 패치가 벤더 간 논쟁 유발―ByteDance는 규격이 허용한다고 주장, ZTE와 Alibaba DAMO는 규격을 근거로 반대"
+    summary: "Linux RISC-V 메일링리스트는 12월 24일부터 27일(미 태평양시간)까지 ByteDance 엔지니어 Zhanpeng Zhang의 [PATCH v3] iommu/riscv: Use 32-bit MMIO accesses for 64-bit registers를 두고 논쟁을 벌였다. 이 패치는 RISC-V IOMMU 드라이버의 64비트 레지스터 접근을 모두 32비트 접근 두 번으로 통일한다. 근거는 승인된 RISC-V IOMMU 규격 제6장이 \"IOMMU 레지스터에 대한 8바이트 접근의 단일 복사 원자성은 UNSPECIFIED\"라고 명시하고 7.1절이 소프트웨어의 64비트 레지스터 32비트 접근을 허용한다는 것이다. 작성자는 v1에 64비트 접근을 남기는 Kconfig 옵션이 있었지만 커뮤니티 피드백으로 제거하고 공통 접근 경로로 바꿨다고 설명했다. ZTE의 Zhang Cheng(zhang.cheng35)과 tan.hu는 반대하며 규격 편집자 Ved Shanbhogue가 issue #765에서 말한 \"하드웨어는 자연 정렬된 64비트 접근을 지원해야 한다\"는 발언을 인용해 64비트 접근을 유지하고 32비트 접근을 선택적 workaround로 만들 것을 제안했고, 4바이트 두 번으로 8바이트 접근의 부작용 의미론을 재현한다는 보장이 규격에 없다고 주장했다. Alibaba DAMO의 Guo Ren도 RFC 2119를 인용해 \"may be accessed\"는 선택적 표현이지 필수가 아니라고 반박했다. David Laight는 하드웨어가 64비트 접근을 나누는 경우와 소프트웨어가 32비트를 두 번 보내는 경우 성능 차이는 크지 않겠지만 카운터 읽기에서는 하위 32비트와 상위 32비트 사이의 자리올림 문제가 생길 수 있다고 지적했다. 27일 Zhanpeng Zhang은 규격이 32비트 접근 허용에서 RV32와 RV64를 구분하지 않는다고 답하고, 구체적으로 어떤 레지스터 접근 순서가 의미론을 위반하는지 또는 하드웨어 에라타가 있는지 밝혀 달라고 요청했다. RISC-V 서버에서 RISC-V IOMMU는 서버 플랫폼의 핵심 I/O 가상화 블록이며 64비트 레지스터의 접근 폭은 규격의 최소 보장 아래 드라이버 이식성과 직결된다. 이는 메일링리스트 리뷰일 뿐이며 Reviewed-by나 병합 기록은 없다."
+    source: "Linux RISC-V 메일링리스트"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107689.html"
+    vendors: ["ByteDance 字节跳动", "中兴通讯", "Alibaba DAMO Academy"]
+    tags: ["소프트웨어 스택", "표준·규격"]
+    importance: "medium"
+  - date: "2026-12-27"
+    title: "ByteDance 엔지니어, riscv: fpu 저장·복원 최적화 5개 패치 게시―태스크가 FP 레지스터를 아직 소유하면 복원을 건너뛰고 FS 쓰기를 4회에서 2회로, fio 읽기당 태스크 CPU 시간 1.21% 감소 주장"
+    summary: "Linux RISC-V 메일링리스트는 12월 27일(미 태평양시간) ByteDance 엔지니어 Yunhui Cui의 [PATCH 0/5] riscv: fpu: Reduce FP save and restore overhead를 게재했다. FP 상태를 가진 태스크가 idle이나 FS가 꺼진 다른 태스크로 전환할 때 상태를 레지스터에 남겨 둘 수 있으며, 태스크가 같은 CPU로 돌아와 아직 레지스터를 소유하고 있으면 그 상태를 재사용한다. 저장과 복원이 모두 필요한 컨텍스트 스위치에서는 양쪽에서 FS를 켜 둔 채로 유지해 FS 쓰기를 4회에서 2회로 줄이고, kernel_fpu_begin()부터 kernel_fpu_end()까지 FS를 켜 두면 사용자 FP 상태가 더티일 때 6회에서 2회, 클린일 때 4회에서 2회로 줄어든다. 작성자에 따르면 RV64 시스템에서 5개 패치를 합친 효과는 4 KiB 랜덤 직접 읽기(psync, depth 1)에서 fio의 읽기당 태스크 CPU 시간이 1.21% 감소, 두 태스크가 핸드오프 전마다 FP 상태를 바꾸는 futex ping-pong 테스트에서 소요 시간이 2.02% 감소이며 두 지표 모두 6개 쌍에서 모두 개선됐고 값은 쌍 중앙값이다. 레지스터 재사용으로 idle에서 fio 워커로의 전환 시 FP 복원이 완료 읽기 1,000회당 약 782회에서 약 1회로 줄었다. 별도로 시험한 지연 복원(deferred restore)은 전환당 runqueue 락 보유 시간을 약 26ns 줄였지만 sched pipe 소요 시간을 쌍 중앙값 1.11% 늘렸으므로 나머지 복원은 스위치 경로에 남겼다. 시리즈는 9개 파일, +188/-22행이며 첫 게시로 Reviewed-by나 병합 기록은 아직 없다. RISC-V 서버에서 FP/SIMD 상태의 저장·복원은 컨텍스트 스위치마다 발생하며 불필요한 CSR 쓰기 감소는 범용 커널 오버헤드 최적화의 흔한 방향이지만, 수치는 작성자 자체 측정이고 특정 마이크로벤치마크에 한정된다."
+    source: "Linux RISC-V 메일링리스트"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107690.html"
+    vendors: ["ByteDance 字节跳动"]
+    tags: ["소프트웨어 스택"]
+    importance: "low"
   - date: "2026-12-26"
     title: "RISC-V KVM, G-stage 폴트 접근 유형 수정 게재―암묵적 VS-stage 페이지 테이블 접근은 htinst 의사명령으로 읽기/쓰기를 판정해 더티 로깅 시 게스트의 반복 폴트나 불필요한 쓰기 권한을 방지"
     summary: "Linux RISC-V 메일링리스트는 12월 26일(미 태평양시간) Tan Chi의 [PATCH] RISC-V: KVM: Fix G-stage fault access type for implicit VS-stage accesses를 게재했다. 암묵적 VS-stage 페이지 테이블 접근으로 발생한 게스트 페이지 폴트에서 scause는 폴트를 일으킨 암묵적 접근이 아니라 원래의 접근 유형을 보고한다. 하드웨어 A/D 비트 갱신이 켜진 경우 명령 패치나 로드가 VS-stage PTE로의 암묵적 쓰기를 유발할 수 있는데, KVM은 이를 현재 읽기 폴트로 처리하므로 더티 로깅이 활성화되면 G-stage 매핑이 쓰기 보호 상태로 남아 게스트가 폴트를 반복하며 진행하지 못할 수 있다. 반대로 게스트의 저장에 따른 암묵적 페이지 테이블 읽기는 쓰기 폴트로 취급되어 불필요한 G-stage 쓰기 권한을 부여하고 페이지를 더티로 표시할 수 있다. 패치는 htinst의 의사명령(0x2000/0x3000은 로드, 0x2020/0x3020은 저장)으로 암묵적 VS-stage 접근 유형을 판정하고, 인식 가능한 의사명령이 없으면 scause로 폴백한다. 변경은 arch/riscv/kvm/vcpu_exit.c와 asm/insn.h 두 파일, +26/-1행이며 Fixes: 9f7013265112(\"RISC-V: KVM: Handle MMIO exits for VCPU\")이고, 첫 게시로 Reviewed-by나 병합 기록은 아직 없다. RISC-V 서버에게 RVA23 서버 코어의 KVM 가상화는 G-stage 권한과 더티 로깅의 정확성에 의존하며 이 암묵적 접근 경로는 A/D 비트 갱신을 갖춘 하드웨어에서만 드러난다. 패치에는 테스트나 성능 수치가 없다."

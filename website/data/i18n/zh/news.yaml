@@ -1,5 +1,29 @@
 # RISC-V 服务器新闻（中文母版，按日期倒序）
 items:
+  - date: "2026-12-28"
+    title: "RISC-V PMU 计数器委派修复 v2 共 8 补丁：补回 7.5-rc1 中因 rebase 丢失的 SBI PMU 修复，并修 cyclecfg/instretcfg 写入、kexec/kdump 与 suspend 后状态"
+    summary: "Linux RISC-V 邮件列表 12 月 28 日（太平洋时间）刊出 Meta 工程师 Atish Patra 的 [PATCH v2 0/8] drivers/perf: riscv: Fix various issues reported by sashiko in counter delegation：针对 Linux 7.5-rc1 已合并的 v10 计数器委派系列（Fixes: 5d0ace07b6ab）被 sashiko 自动评审指出的问题做修正，8 个补丁全部改 drivers/perf/riscv_pmu_sbi.c 一个文件（+174/-169）。v2 把此前单独发出的 rebase 回归修复并入第 1 个补丁，恢复被 rebase 丢掉的 3 处 SBI PMU 修复：事件 config 位宽从 config:0-47 恢复到 config:0-55、ctr_start_mask 为空时跳过 SBI_EXT_PMU_COUNTER_START ecall、去掉重复的 riscv_pmu_sbi_available() 宏；其余补丁分别修正 Smcntrpmf 下 cyclecfg/instretcfg 只应写过滤位（62:58）却把事件码与溢出位置入保留位、perf_user_access=2 时旧版非采样 cycles/instructions 未绑定到 CY/IR 导致读计数器触发 SIGILL、raw 事件码位宽超出 hpmevent 应返回 -EINVAL、kexec 后委派计数器仍在运行且先恢复 scountinhibit 导致位宽探测读错、非保持型 suspend 恢复后委派计数器 CSR 与 mhpmevent 选择器丢失需重新禁止并重编程、固件不带 SBI PMU 或只提供 pre-v3.0 时的兼容处理，以及 get_deleg_fixed_hw_idx() 与 get_deleg_next_hpm_hw_idx() 的计数器掩码查找统一。作者称已在 QEMU 加 OpenSBI 上测试 SBI 与计数器委派模式（含非保持型 idle、kdump、KVM 有无 SBI PMU、SBI v2.0、Smcntrpmf 有无的 legacy perf_user_access），RV32 仅编译测试。对 RISC-V 服务器而言，计数器委派是 Linux 7.5 为服务器核新增的性能监控能力：S 态可直接读写硬件计数器、不必每次经 SBI 调用陷入 M 态固件，这批修复关系 perf 在 kexec、休眠恢复与新版固件下的正确性；补丁为邮件列表评审版，尚无 Reviewed-by 或合入记录。"
+    source: "Linux RISC-V 邮件列表"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107738.html"
+    vendors: ["Meta", "Linux"]
+    tags: ["软件栈"]
+    importance: "medium"
+  - date: "2026-12-28"
+    title: "字节跳动工程师发出 riscv 标量加密路径 RFC 5 补丁：RVA23 只强制 V、向量加密可选，改用 Zbb/clmul 后 GHASH 吞吐 2.45 倍、POLYVAL 2.79 倍"
+    summary: "Linux RISC-V 邮件列表 12 月 28 日（太平洋时间）刊出字节跳动工程师 Zhanpeng Zhang 的 [RFC PATCH 0/5] riscv: Use Zbb and carry-less multiply in scalar crypto paths：指出 RVA23 只强制要求 V 扩展、把 GHASH 与 SHA-256 所需的向量加密指令留作可选，缺少这些指令时内核即使 CPU 有标量 Zbb 移位与 clmul（Zbc）也会退回通用 C 代码，RV64 defconfig 同样走通用路径。5 个补丁依次用 roriw 改写 vDSO getrandom() 的 ChaCha20 循环、用 Zbb 改写 chacha20_block()（内核 RNG 在关闭 ChaCha 流密码时仍会调用）、用 clmul/clmulh 实现 GHASH 与 POLYVAL 的域乘、用 Zbb 改写 Keccak-f 与 SHA-256 压缩函数；新增两个内部 Kconfig 符号 CRYPTO_LIB_RISCV_ZBB 与 CRYPTO_LIB_RISCV_VECTOR，不增加菜单项。作者给出 RV64 板卡上用户态原型的测量：GHASH 4 KiB 从 313.7 升到 768.0 MiB/s（2.45 倍）、POLYVAL 从 338.2 到 942.9 MiB/s（2.79 倍）、AES-256-GCM 1.19 倍、AES-256-HCTR2 1.34 倍、SHA3-256 1.52 倍、SHA-256 1.32 倍、vDSO ChaCha20 助手 64 字节从 136.5 ns 降到 86.8 ns（1.57 倍）；8 个 QEMU 配置通过 84 项 KUnit 与 3 项 vDSO 自测，硬件计时尚未验证。对 RISC-V 服务器而言，RVA23 服务器核普遍带 Zbb 但向量加密并非必配，这条让 AES-GCM、IPsec 与磁盘加密等内核加密路径在无向量加密的机器上也能用到标量加速；但系列仍是 RFC，作者也在征求 Zkt 常量时间要求的意见，尚无 Reviewed-by 或合入记录。"
+    source: "Linux RISC-V 邮件列表"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107703.html"
+    vendors: ["ByteDance 字节跳动"]
+    tags: ["软件栈"]
+    importance: "low"
+  - date: "2026-12-28"
+    title: "SpacemiT K3 随机损坏排查进展：Aurelien Jarno 在 K3 上无法复现缺页用例，认为稳定性问题更可能来自 k3skip，清除 CSR_MSETUP 第 4 位禁用分支预测后整周无崩溃"
+    summary: "Linux RISC-V 邮件列表 12 月 28 日（太平洋时间）刊出 Aurelien Jarno 对 11 月 13 日「Random corruption on SpacemiT K3」一串的回复：原报告用两个线程对共享 memfd 映射反复做 vle8.v（e8, m8）加载、另两个线程 madvise(MADV_DONTNEED)，部分加载只写出前 16*n 字节却不触发陷阱，stock 6.18 内核经 write() 也能复现出同款 usercopy 特征；Aurelien 在其 K3 上未能复现该用例，认为它与 K3 的稳定性问题很可能是两回事，后者更可能来自 Jason Montleon 的 k3skip 项目记录的勘误。他按 k3skip 的说明，在厂商版 OpenSBI 中清除 CSR_MSETUP 的第 4 位（按上游 OpenSBI 的 spacemit/common.h 定义即禁用分支预测），改动 fw_base.S 两处热启动路径与 cache.h 的 csi_enable_cache()；此后开发板连续一周编译作业没有出现一次崩溃（未测 KVM），性能有损失但整机仍快于 SpacemiT K1。对 RISC-V 服务器而言，K3 已被 Firefly 等厂商做成 4U 48 节点服务器节点，这类现场勘误与固件 workaround 直接影响 K3 整机能否长期稳定运行；该结论来自个人实测的邮件列表回复，尚未见官方勘误文档或上游合入，workaround 的性能损失幅度作者未给出数字。"
+    source: "Linux RISC-V 邮件列表"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107726.html"
+    vendors: ["SpacemiT 进迭时空"]
+    tags: ["软件栈"]
+    importance: "low"
   - date: "2026-12-27"
     title: "iommu/riscv 改 32 位 MMIO 访问的 v3 补丁引跨厂商争论：字节跳动主张按规范用两次 32 位访问，中兴与阿里达摩院引用规范条款反对"
     summary: "Linux RISC-V 邮件列表 12 月 24 至 27 日（太平洋时间）围绕字节跳动工程师 Zhanpeng Zhang 的 [PATCH v3] iommu/riscv: Use 32-bit MMIO accesses for 64-bit registers 展开争论：该补丁把 RISC-V IOMMU 驱动对 64 位寄存器的访问统一改为两次 32 位访问，依据是已批准的 RISC-V IOMMU 规范第 6 章写明对 IOMMU 寄存器的 8 字节访问是否单拷贝原子为 UNSPECIFIED、7.1 节允许软件用两个 32 位访问，作者称 v1 曾包含保留 64 位访问的 Kconfig 选项、后按社区反馈去掉改为统一访问路径。中兴的张诚（zhang.cheng35）与 tan.hu 反对，援引规范编辑 Ved Shanbhogue 在 issue #765 的评论「硬件必须支持对 64 位寄存器的自然对齐 64 位访问」，建议保留 64 位访问并把 32 位做成可选 workaround，认为规范并未保证两次 4 字节访问能复现 8 字节访问的副作用语义；阿里达摩院郭任（Guo Ren）亦引 RFC 2119 论争「may be accessed」只是可选措辞。David Laight 认为硬件拆分 64 位访问与软件发两次 32 位性能差别不大，但读计数器时存在高低 32 位之间的进位问题；Zhanpeng Zhang 12 月 27 日回应称规范对 RV32 与 RV64 的 32 位访问许可没有区别，请对方指出具体违反寄存器语义的访问序列或硬件勘误。对 RISC-V 服务器而言，RISC-V IOMMU 是服务器平台做外设直通与虚拟化的核心部件，64 位寄存器的访问宽度直接关系驱动在规范最低保证下的可移植性；该讨论仅为邮件列表评审，无 Reviewed-by 或合入记录。"

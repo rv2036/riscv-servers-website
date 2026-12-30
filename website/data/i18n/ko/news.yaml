@@ -1,5 +1,29 @@
 # RISC-V 서버 뉴스(한국어판, 중국어 원본 대응, 날짜 내림차순)
 items:
+  - date: "2026-12-29"
+    title: "RISC-V KVM 수정: 더티 로깅 종료 후에도 G-stage 분할 페이지 캐시가 VM 소멸까지 남는 문제 — 마지막 memslot이 로깅을 멈추면 해제"
+    summary: "Linux RISC-V 메일링리스트는 12월 29일(미 태평양시간) Bingyu.Xian의 [PATCH] RISC-V: KVM: Free G-stage split page cache when dirty logging ends를 게재했다. kvm->arch.pgd_split_page_cache는 더티 로깅 중 대형 페이지 분할 시 필요에 따라 채워지며 VM당 최대 KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE = 32개의 사전 할당 4K 페이지와 객체 포인터 배열을 캐시하지만, 이전에는 kvm_arch_destroy_vm()에서만 해제되어 스냅샷이나 라이브 마이그레이션이 취소·완료된 뒤에도 이 페이지들이 VM 수명 동안 고정됐다. 패치는 kvm_arch_commit_memory_region()에서 kvm->nr_memslots_dirty_logging이 0이 되면 kvm_mmu_free_memory_cache()를 호출해 해제한다(다른 memslot이 아직 로깅 중이면 캐시 유지). pgd_split_page_cache 사용자는 모두 kvm->slots_lock으로 직렬화되고 kvm_mmu_free_memory_cache()는 __GFP_ZERO를 유지하고 objects/capacity를 초기화하므로 다시 채울 수 있으며 소멸 경로에서도 멱등이라고 설명한다. 변경은 arch/riscv/kvm/mmu.c 한 파일 +8줄, base-commit 113be58dcf98이며 작성자는 RV64 QEMU virt(h=true, sstc=true)에서 2M THP 더티 로깅 활성/분할/비활성/재활성 반복과 KVM_CAP_MANUAL_DIRTY_LOG_PROTECT2 다중 memslot 전환을 테스트했고 RV64·RV32 W=1 빌드를 통과했다고 밝혔다. 단일 패치이며 Reviewed-by나 병합 기록은 없다. RISC-V 서버에서 더티 로깅은 KVM 라이브 마이그레이션과 메모리 스냅샷의 핵심이며, VM당 수십 페이지의 상주는 멀티테넌트 호스트에서 눈에 띄는 메모리 누수다."
+    source: "Linux RISC-V 메일링리스트"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107775.html"
+    vendors: ["Linux"]
+    tags: ["소프트웨어 스택"]
+    importance: "low"
+  - date: "2026-12-29"
+    title: "PConline, RISC-V 2026년 연간 회고 게재: 전원 칩에서 데이터센터까지, StarFive JH-B100·Lanxin LX500·SpacemiT V100이 서버와 시스템으로 진입했지만 데이터센터는 여전히 BMC·스토리지·NIC부터"
+    summary: "PConline은 12월 29일 펑웨이의 연간 회고 「RISC-V的2026年，从电源芯片到数据中心」(RISC-V의 2026년, 전원 칩에서 데이터센터까지)를 게재했다. The SHD Group의 2026년 4월 전망을 축으로 2026년 RISC-V 코어를 포함한 SoC는 91.35억 개 출하, 매출 1203억 달러가 예상되며 출하 증가는 주로 센서, MCU, GPU에서 나온다고 정리한다. 서버 부분에서는 StarFive가 8월에 昉·天枢-100 프로세서 코어를 발표하고 11월 서버 관리 칩 JH-B100 양산 출하를 알렸으며, Lanxin Computing의 48코어 LX500이 2월에 첫 점등하고 7월 Lenovo 问天 WR5219 G5가 허페이 롄바오 공장에서 내려왔고(부사장 쉬칭웨이가 12월 第一财经에 20만 개 이상 주문을 확보했지만 통신사 클라우드와 국유기업 데이터센터의 일상 업무 규모는 아직 작다고 밝힘), SpacemiT가 10월에 46코어 V100(香山 昆明湖 V2R2 6개 + X100 40개, 8개 메모리 채널, 최대 52개 고속 레인)을 출시했으며, 11월 16일 Red Hat RHEL 10.3 RISC-V 개발자 프리뷰 대상에 V100 두 개 탑재 서버와 K3 클러스터가 포함되고, ZTE R6910 G4가 자체 珠峰 200을 탑재하고, 希姆计算 STCP950L이 라싸 1000카드 클러스터에서 운영되며, 益思芯 C3000 듀얼 100G DPU가 12월 11일 점등했음을 다룬다. 결론은 데이터센터 고객이 먼저 같은 x86 서버 안에서 RISC-V BMC, SSD 컨트롤러, NIC, 가속 카드를 쓸 수 있고, 서버 CPU 전면 교체는 소프트웨어 생태계와 부팅 호환(서버 플랫폼 규격은 펌웨어가 x86 부팅 드라이버를 에뮬레이트할 것을 제안하고 RVA23S64가 필수 기준)이 정리될 때까지 더뎌진다는 것이다."
+    source: "PConline(太平洋科技)"
+    url: "https://notebook.pconline.com.cn/2188/21883066.html"
+    vendors: ["StarFive 赛昉科技", "SpacemiT 进迭时空", "蓝芯算力", "中兴通讯", "希姆计算"]
+    tags: ["칩 발표", "생태계 협력"]
+    importance: "low"
+  - date: "2026-12-29"
+    title: "베이징일보, 베이징 RISC-V 디지털 인프라 혁신센터 보도: 협력 기관 50곳 넘고 칩·보드 100종 이상, SpacemiT V100 서버 칩과 K3 시범 적용, 보고서는 RISC-V가 세계 프로세서 시장 25%라고 제시"
+    summary: "베이징일보 클라이언트는 12월 29일 「칩의 새로운 오픈소스 언어가 베이징에서 생태계를 키운다」를 게재했다. 국가신창위안(国家信创园)에 있는 베이징 RISC-V 디지털 인프라 혁신센터(北京 RISC-V 数字基础设施创新中心) 전시실에는 PC·서버·AI 계산용 64비트 고성능 칩이 전시돼 있고, 센터 총경리 천징웨이는 센터가 칩을 개발하거나 완제품을 팔지 않고 산업의 연결자 역할을 하며 협력 기관이 50곳이 넘고 100종 이상의 칩·보드·소프트웨어 솔루션을 모았다고 말했다. 기사는 SpacemiT K3가 휴먼로봇 灵龙 2.0에 탑재돼 이좡 하프마라톤을 완주했고 회사가 올해 10월 RISC-V 서버 규격에 맞는 V100 범용 계산 칩을 발표했으며, 센터가 K3와 V100을 로봇 컨트롤러와 엣지 장비에 넣어 시범 적용하고 SpacemiT 본사를 국가신창위안으로 유치하고 있다고 전한다. 또 최근 《중국 RISC-V 산업 발전 연구보고서(2026)》가 RISC-V가 세계 프로세서 시장 25%를 차지하고 중국 RISC-V 칩 출하가 세계의 약 절반이라고 밝힌 것, 중국과학원 계산기술연구소 바오윈강 부소장이 오픈소스 칩 실용화에는 진짜 수요·높은 수준·높은 품질이 필요하며 생태계 전환점은 첫 기업들이 이익을 내는 것이라고 말한 것을 인용한다."
+    source: "베이징일보(北京日报)"
+    url: "https://pc.bjd.com.cn/detail?id=s6b3322a0e4b039a8e2f5614d"
+    vendors: ["北京 RISC-V 数字基础设施创新中心", "SpacemiT 进迭时空"]
+    tags: ["생태계 협력"]
+    importance: "low"
   - date: "2026-12-28"
     title: "RISC-V PMU 카운터 위임 수정 v2, 8개 패치: 7.5-rc1에서 rebase로 잃은 SBI PMU 수정 복원, cyclecfg/instretcfg 쓰기와 kexec/kdump·suspend 후 상태 수정"
     summary: "Linux RISC-V 메일링리스트는 12월 28일(미 태평양시간) Meta 엔지니어 Atish Patra의 [PATCH v2 0/8] drivers/perf: riscv: Fix various issues reported by sashiko in counter delegation을 게재했다. Linux 7.5-rc1에 이미 병합된 v10 카운터 위임 시리즈(Fixes: 5d0ace07b6ab)에 대해 sashiko 자동 리뷰가 지적한 문제를 고치는 것으로, 8개 패치 모두 drivers/perf/riscv_pmu_sbi.c 한 파일을 수정한다(+174/-169). v2는 앞서 따로 올라온 rebase 회귀 수정을 패치 1에 합쳐 rebase 과정에서 잃은 SBI PMU 수정 3건을 복원한다: 이벤트 config 폭을 config:0-47에서 config:0-55로 되돌리고, ctr_start_mask가 비면 SBI_EXT_PMU_COUNTER_START ecall을 건너뛰며, 중복된 riscv_pmu_sbi_available() 매크로를 제거한다. 나머지 패치는 Smcntrpmf에서 cyclecfg/instretcfg에 필터 비트(62:58)만 써야 하는데 이벤트 코드와 오버플로 비트를 예약 비트에 쓰던 점, perf_user_access=2에서 기존 비샘플링 cycles/instructions가 CY/IR에 고정되지 않아 카운터 읽기에서 SIGILL이 나던 점, hpmevent 폭을 넘는 raw 이벤트 코드를 -EINVAL로 거부하도록, kexec 후 위임 카운터가 아직 돌고 있고 scountinhibit를 먼저 복원해 폭 탐지가 잘못 읽히던 점, non-retentive suspend 복귀 후 위임 카운터 CSR과 mhpmevent 선택자가 사라져 다시 금지·재프로그래밍해야 하는 점, SBI PMU가 없거나 v3.0 미만 펌웨어일 때의 호환 처리, get_deleg_fixed_hw_idx()와 get_deleg_next_hpm_hw_idx()의 카운터 마스크 조회 통일을 수정한다. 작성자는 QEMU와 OpenSBI에서 SBI 및 카운터 위임 모드(비유지형 idle, kdump, SBI PMU 유무 KVM, SBI v2.0, Smcntrpmf 유무별 legacy perf_user_access)를 테스트했고 RV32는 컴파일만 했다고 밝혔다. RISC-V 서버에서 카운터 위임은 Linux 7.5가 서버급 코어에 추가한 성능 모니터링 기능으로, S 모드가 매번 SBI 호출로 M 모드 펌웨어에 트랩하지 않고 하드웨어 카운터를 직접 읽고 쓸 수 있다. 이번 수정은 kexec, suspend 복귀, 새 펌웨어에서 perf의 정확성과 직결된다. 메일링리스트 리뷰 버전이며 Reviewed-by나 병합 기록은 없다."

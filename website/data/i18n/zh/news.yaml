@@ -1,5 +1,29 @@
 # RISC-V 服务器新闻（中文母版，按日期倒序）
 items:
+  - date: "2026-12-29"
+    title: "RISC-V KVM 发出修复：脏页日志结束后 G-stage 拆分页缓存仍被钉住到虚拟机销毁，改为在最后一个 memslot 关闭日志时释放"
+    summary: "Linux RISC-V 邮件列表 12 月 29 日（太平洋时间）刊出 Bingyu.Xian 的 [PATCH] RISC-V: KVM: Free G-stage split page cache when dirty logging ends：kvm->arch.pgd_split_page_cache 在脏页日志（dirty logging）开启大页拆分时按需补足，每个虚拟机最多缓存 KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE = 32 个预分配 4K 页及其对象指针数组，但此前只在 kvm_arch_destroy_vm() 中释放；快照或热迁移取消、完成后这些页仍被钉在内存里直到虚拟机销毁。补丁在 kvm_arch_commit_memory_region() 中，当 kvm->nr_memslots_dirty_logging 归零时调用 kvm_mmu_free_memory_cache() 释放缓存（其他 memslot 仍开日志时保持预热），并说明 pgd_split_page_cache 的所有使用者都由 kvm->slots_lock 串行化，kvm_mmu_free_memory_cache() 保留 __GFP_ZERO 并重置 objects/capacity，可再次补齐并在销毁路径保持幂等。改动仅 arch/riscv/kvm/mmu.c 一个文件、+8 行，base-commit 113be58dcf98，作者称在 RV64 QEMU virt（h=true、sstc=true）上做了 2M THP 脏页日志反复开启/拆分/关闭/再开启与 KVM_CAP_MANUAL_DIRTY_LOG_PROTECT2 多 memslot 切换测试，并通过 RV64 与 RV32 W=1 构建；单发补丁，尚无 Reviewed-by 或合入记录。对 RISC-V 服务器而言，脏页日志是 KVM 热迁移与内存快照的核心机制，每虚拟机几十个页面的常驻占用在多租户宿主机上属于内存泄漏。"
+    source: "Linux RISC-V 邮件列表"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107775.html"
+    vendors: ["Linux"]
+    tags: ["软件栈"]
+    importance: "low"
+  - date: "2026-12-29"
+    title: "太平洋科技刊出 RISC-V 2026 年度回顾：从电源芯片到数据中心，赛昉 JH-B100、蓝芯 LX500、进迭 V100 进入服务器与整机，但数据中心仍先由 BMC、存储与网卡切入"
+    summary: "太平洋科技 12 月 29 日刊出冯伟的年度回顾《RISC-V的2026年，从电源芯片到数据中心》，按 The SHD Group 2026 年 4 月预测梳理：2026 年含 RISC-V 核的系统级芯片预计出货 91.35 亿颗、销售额 1203 亿美元，新增出货主要来自传感器、MCU 与 GPU；服务器部分盘点赛昉 8 月发布昉·天枢-100 处理器核、11 月宣布服务器管理芯片 JH-B100 量产交货，蓝芯算力 48 核 LX500 于 2 月点亮、7 月联想问天 WR5219 G5 在合肥联宝下线（副总裁许庆伟 12 月向第一财经称已拿到超过 20 万片订单，运营商云与央国企数据中心已用于日常业务的规模还小），进迭时空 10 月发布 46 核 V100（6 个香山昆明湖 V2R2 加 40 个 X100，8 通道内存、最多 52 条高速通道），11 月 16 日红帽 RHEL 10.3 RISC-V 开发者预览版的机器名单中有双 V100 服务器与 K3 集群，中兴 R6910 G4 装自研珠峰 200，希姆 STCP950L 在拉萨千卡集群运行，益思芯 C3000 双 100G DPU 于 12 月 11 日点亮；文章结论是数据中心客户可先在同一台 x86 服务器里用 RISC-V 的 BMC、SSD 控制器、网卡与加速卡，服务器 CPU 整体替换在软件生态与启动兼容（服务器平台规范建议固件模拟 x86 启动驱动、RVA23S64 为硬性基线）解决前更慢。"
+    source: "太平洋科技"
+    url: "https://notebook.pconline.com.cn/2188/21883066.html"
+    vendors: ["StarFive 赛昉科技", "SpacemiT 进迭时空", "蓝芯算力", "中兴通讯", "希姆计算"]
+    tags: ["芯片发布", "生态合作"]
+    importance: "low"
+  - date: "2026-12-29"
+    title: "北京日报报道北京 RISC-V 数字基础设施创新中心：合作单位超 50 家、汇聚上百款芯片板卡，进迭 V100 服务器芯片与 K3 列入试点，报告称 RISC-V 已占全球处理器市场 25%"
+    summary: "北京日报客户端 12 月 29 日刊出《芯片的一门开源“新语言”，正在北京长成生态圈》：报道位于国家信创园的北京 RISC-V 数字基础设施创新中心展厅陈列面向电脑、服务器与 AI 计算的 64 位高性能芯片，创新中心总经理陈景伟称平台不研发芯片、不销售整机，核心是串联产业力量，目前合作单位超过 50 家、汇聚上百款芯片、板卡与软件方案；文章提到进迭时空 K3 用于“灵龙 2.0”人形机器人并跑完亦庄半程马拉松，今年 10 月该公司发布符合 RISC-V 服务器规范的 V100 通用计算芯片，创新中心把 K3、V100 嵌入机器人控制器与边缘设备做试点，并推进进迭时空总部落地国家信创园。报道引述近期《中国 RISC-V 产业发展研究报告（2026）》称 RISC-V 已占全球处理器市场 25%、中国 RISC-V 芯片出货量占全球约一半，中科院计算所副所长包云岗称开源芯片落地需要真需求、高水平、高质量，生态拐点是首批企业实现盈利。"
+    source: "北京日报"
+    url: "https://pc.bjd.com.cn/detail?id=s6b3322a0e4b039a8e2f5614d"
+    vendors: ["北京 RISC-V 数字基础设施创新中心", "SpacemiT 进迭时空"]
+    tags: ["生态合作"]
+    importance: "low"
   - date: "2026-12-28"
     title: "RISC-V PMU 计数器委派修复 v2 共 8 补丁：补回 7.5-rc1 中因 rebase 丢失的 SBI PMU 修复，并修 cyclecfg/instretcfg 写入、kexec/kdump 与 suspend 后状态"
     summary: "Linux RISC-V 邮件列表 12 月 28 日（太平洋时间）刊出 Meta 工程师 Atish Patra 的 [PATCH v2 0/8] drivers/perf: riscv: Fix various issues reported by sashiko in counter delegation：针对 Linux 7.5-rc1 已合并的 v10 计数器委派系列（Fixes: 5d0ace07b6ab）被 sashiko 自动评审指出的问题做修正，8 个补丁全部改 drivers/perf/riscv_pmu_sbi.c 一个文件（+174/-169）。v2 把此前单独发出的 rebase 回归修复并入第 1 个补丁，恢复被 rebase 丢掉的 3 处 SBI PMU 修复：事件 config 位宽从 config:0-47 恢复到 config:0-55、ctr_start_mask 为空时跳过 SBI_EXT_PMU_COUNTER_START ecall、去掉重复的 riscv_pmu_sbi_available() 宏；其余补丁分别修正 Smcntrpmf 下 cyclecfg/instretcfg 只应写过滤位（62:58）却把事件码与溢出位置入保留位、perf_user_access=2 时旧版非采样 cycles/instructions 未绑定到 CY/IR 导致读计数器触发 SIGILL、raw 事件码位宽超出 hpmevent 应返回 -EINVAL、kexec 后委派计数器仍在运行且先恢复 scountinhibit 导致位宽探测读错、非保持型 suspend 恢复后委派计数器 CSR 与 mhpmevent 选择器丢失需重新禁止并重编程、固件不带 SBI PMU 或只提供 pre-v3.0 时的兼容处理，以及 get_deleg_fixed_hw_idx() 与 get_deleg_next_hpm_hw_idx() 的计数器掩码查找统一。作者称已在 QEMU 加 OpenSBI 上测试 SBI 与计数器委派模式（含非保持型 idle、kdump、KVM 有无 SBI PMU、SBI v2.0、Smcntrpmf 有无的 legacy perf_user_access），RV32 仅编译测试。对 RISC-V 服务器而言，计数器委派是 Linux 7.5 为服务器核新增的性能监控能力：S 态可直接读写硬件计数器、不必每次经 SBI 调用陷入 M 态固件，这批修复关系 perf 在 kexec、休眠恢复与新版固件下的正确性；补丁为邮件列表评审版，尚无 Reviewed-by 或合入记录。"

@@ -1,5 +1,29 @@
 # RISC-V 서버 뉴스(한국어판, 중국어 원본 대응, 날짜 내림차순)
 items:
+  - date: "2026-12-28"
+    title: "RISC-V PMU 카운터 위임 수정 v2, 8개 패치: 7.5-rc1에서 rebase로 잃은 SBI PMU 수정 복원, cyclecfg/instretcfg 쓰기와 kexec/kdump·suspend 후 상태 수정"
+    summary: "Linux RISC-V 메일링리스트는 12월 28일(미 태평양시간) Meta 엔지니어 Atish Patra의 [PATCH v2 0/8] drivers/perf: riscv: Fix various issues reported by sashiko in counter delegation을 게재했다. Linux 7.5-rc1에 이미 병합된 v10 카운터 위임 시리즈(Fixes: 5d0ace07b6ab)에 대해 sashiko 자동 리뷰가 지적한 문제를 고치는 것으로, 8개 패치 모두 drivers/perf/riscv_pmu_sbi.c 한 파일을 수정한다(+174/-169). v2는 앞서 따로 올라온 rebase 회귀 수정을 패치 1에 합쳐 rebase 과정에서 잃은 SBI PMU 수정 3건을 복원한다: 이벤트 config 폭을 config:0-47에서 config:0-55로 되돌리고, ctr_start_mask가 비면 SBI_EXT_PMU_COUNTER_START ecall을 건너뛰며, 중복된 riscv_pmu_sbi_available() 매크로를 제거한다. 나머지 패치는 Smcntrpmf에서 cyclecfg/instretcfg에 필터 비트(62:58)만 써야 하는데 이벤트 코드와 오버플로 비트를 예약 비트에 쓰던 점, perf_user_access=2에서 기존 비샘플링 cycles/instructions가 CY/IR에 고정되지 않아 카운터 읽기에서 SIGILL이 나던 점, hpmevent 폭을 넘는 raw 이벤트 코드를 -EINVAL로 거부하도록, kexec 후 위임 카운터가 아직 돌고 있고 scountinhibit를 먼저 복원해 폭 탐지가 잘못 읽히던 점, non-retentive suspend 복귀 후 위임 카운터 CSR과 mhpmevent 선택자가 사라져 다시 금지·재프로그래밍해야 하는 점, SBI PMU가 없거나 v3.0 미만 펌웨어일 때의 호환 처리, get_deleg_fixed_hw_idx()와 get_deleg_next_hpm_hw_idx()의 카운터 마스크 조회 통일을 수정한다. 작성자는 QEMU와 OpenSBI에서 SBI 및 카운터 위임 모드(비유지형 idle, kdump, SBI PMU 유무 KVM, SBI v2.0, Smcntrpmf 유무별 legacy perf_user_access)를 테스트했고 RV32는 컴파일만 했다고 밝혔다. RISC-V 서버에서 카운터 위임은 Linux 7.5가 서버급 코어에 추가한 성능 모니터링 기능으로, S 모드가 매번 SBI 호출로 M 모드 펌웨어에 트랩하지 않고 하드웨어 카운터를 직접 읽고 쓸 수 있다. 이번 수정은 kexec, suspend 복귀, 새 펌웨어에서 perf의 정확성과 직결된다. 메일링리스트 리뷰 버전이며 Reviewed-by나 병합 기록은 없다."
+    source: "Linux RISC-V 메일링리스트"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107738.html"
+    vendors: ["Meta", "Linux"]
+    tags: ["소프트웨어 스택"]
+    importance: "medium"
+  - date: "2026-12-28"
+    title: "ByteDance 엔지니어, RISC-V 스칼라 암호화 경로 RFC 5개 패치 게시: RVA23은 V만 필수이고 벡터 암호화는 선택, Zbb/clmul로 GHASH 2.45배·POLYVAL 2.79배"
+    summary: "Linux RISC-V 메일링리스트는 12월 28일(미 태평양시간) ByteDance 엔지니어 Zhanpeng Zhang의 [RFC PATCH 0/5] riscv: Use Zbb and carry-less multiply in scalar crypto paths를 게재했다. RVA23은 V 확장만 필수로 하고 GHASH와 SHA-256에 필요한 벡터 암호화 명령은 선택 사항으로 두기 때문에, 이 명령이 없으면 CPU에 스칼라 Zbb 회전과 clmul(Zbc)이 있어도 커널이 범용 C 코드로 되돌아가고 RV64 defconfig도 범용 경로를 쓴다는 지적이다. 5개 패치는 vDSO getrandom()의 ChaCha20 루프를 roriw로, chacha20_block()(ChaCha 스트림 암호가 꺼져 있어도 커널 RNG가 호출)을 Zbb로, GHASH와 POLYVAL의 유한체 곱셈을 clmul/clmulh로, Keccak-f와 SHA-256 압축 함수를 Zbb로 바꾼다. 내부 Kconfig 심볼 CRYPTO_LIB_RISCV_ZBB와 CRYPTO_LIB_RISCV_VECTOR를 추가하며 메뉴 항목은 늘지 않는다. 작성자는 RV64 보드의 사용자 공간 프로토타입 측정값으로 GHASH 4 KiB가 313.7에서 768.0 MiB/s(2.45배), POLYVAL이 338.2에서 942.9 MiB/s(2.79배), AES-256-GCM 1.19배, AES-256-HCTR2 1.34배, SHA3-256 1.52배, SHA-256 1.32배, vDSO ChaCha20 헬퍼가 64바이트에서 136.5 ns에서 86.8 ns(1.57배)를 제시했다. 8개 QEMU 구성에서 84개 KUnit와 3개 vDSO 셀프테스트를 통과했고 하드웨어 계측은 아직 검증되지 않았다. RISC-V 서버에서 RVA23 서버 코어는 보통 Zbb를 갖지만 벡터 암호화는 필수가 아니므로, AES-GCM·IPsec·디스크 암호화 같은 커널 암호화 경로가 벡터 암호화 없는 기계에서도 스칼라 가속을 쓸 수 있다. 다만 아직 RFC이며 작성자도 Zkt 상수 시간 요구에 대한 의견을 구하고 있고 Reviewed-by나 병합 기록은 없다."
+    source: "Linux RISC-V 메일링리스트"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107703.html"
+    vendors: ["ByteDance 字节跳动"]
+    tags: ["소프트웨어 스택"]
+    importance: "low"
+  - date: "2026-12-28"
+    title: "SpacemiT K3 랜덤 손상 추적: Aurelien Jarno, K3에서 폴트 사례를 재현하지 못하고 안정성 문제는 k3skip 가능성으로 봐, CSR_MSETUP 비트 4를 지워 분기 예측을 끄면 일주일간 크래시 없음"
+    summary: "Linux RISC-V 메일링리스트는 12월 28일(미 태평양시간) 11월 13일 「Random corruption on SpacemiT K3」 스레드에 대한 Aurelien Jarno의 답장을 게재했다. 원 보고는 두 스레드가 공유 memfd 매핑에서 vle8.v(e8, m8) 로드를 반복하고 다른 두 스레드가 madvise(MADV_DONTNEED)를 호출하면, 일부 로드가 첫 16*n 바이트만 쓰고 트랩 없이 완료되며 stock 6.18 커널에서 write()로도 같은 usercopy 시그니처가 재현된다는 내용이었다. Aurelien은 자신의 K3에서 이 사례를 재현하지 못했고, 이것은 K3 안정성 문제와는 별개일 가능성이 높으며 후자는 Jason Montleon의 k3skip 프로젝트가 기록한 에라타에서 비롯됐다고 본다. k3skip 설명대로 벤더 OpenSBI에서 CSR_MSETUP 비트 4를 지우고(업스트림 OpenSBI의 spacemit/common.h 정의로는 분기 예측 비활성화) fw_base.S의 웜부트 경로 두 곳과 cache.h의 csi_enable_cache()를 고쳤다. 이후 보드는 일주일간 빌드 작업을 하면서 크래시가 한 번도 없었고(KVM 미시험), 성능 손실은 있지만 여전히 SpacemiT K1보다 빠르다고 한다. RISC-V 서버에서 K3는 Firefly 등이 4U 48노드 서버 노드로 채택하고 있어 이런 현장 에라타와 펌웨어 workaround는 K3 시스템의 장기 안정 운영과 직결된다. 개인 실측에 기반한 메일링리스트 답장이며 공식 에라타 문서나 업스트림 병합은 아직 없고, workaround의 성능 손실 폭은 수치를 제시하지 않았다."
+    source: "Linux RISC-V 메일링리스트"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107726.html"
+    vendors: ["SpacemiT 进迭时空"]
+    tags: ["소프트웨어 스택"]
+    importance: "low"
   - date: "2026-12-27"
     title: "iommu/riscv, 64비트 레지스터를 32비트 MMIO 두 번으로 접근하는 v3 패치가 벤더 간 논쟁 유발―ByteDance는 규격이 허용한다고 주장, ZTE와 Alibaba DAMO는 규격을 근거로 반대"
     summary: "Linux RISC-V 메일링리스트는 12월 24일부터 27일(미 태평양시간)까지 ByteDance 엔지니어 Zhanpeng Zhang의 [PATCH v3] iommu/riscv: Use 32-bit MMIO accesses for 64-bit registers를 두고 논쟁을 벌였다. 이 패치는 RISC-V IOMMU 드라이버의 64비트 레지스터 접근을 모두 32비트 접근 두 번으로 통일한다. 근거는 승인된 RISC-V IOMMU 규격 제6장이 \"IOMMU 레지스터에 대한 8바이트 접근의 단일 복사 원자성은 UNSPECIFIED\"라고 명시하고 7.1절이 소프트웨어의 64비트 레지스터 32비트 접근을 허용한다는 것이다. 작성자는 v1에 64비트 접근을 남기는 Kconfig 옵션이 있었지만 커뮤니티 피드백으로 제거하고 공통 접근 경로로 바꿨다고 설명했다. ZTE의 Zhang Cheng(zhang.cheng35)과 tan.hu는 반대하며 규격 편집자 Ved Shanbhogue가 issue #765에서 말한 \"하드웨어는 자연 정렬된 64비트 접근을 지원해야 한다\"는 발언을 인용해 64비트 접근을 유지하고 32비트 접근을 선택적 workaround로 만들 것을 제안했고, 4바이트 두 번으로 8바이트 접근의 부작용 의미론을 재현한다는 보장이 규격에 없다고 주장했다. Alibaba DAMO의 Guo Ren도 RFC 2119를 인용해 \"may be accessed\"는 선택적 표현이지 필수가 아니라고 반박했다. David Laight는 하드웨어가 64비트 접근을 나누는 경우와 소프트웨어가 32비트를 두 번 보내는 경우 성능 차이는 크지 않겠지만 카운터 읽기에서는 하위 32비트와 상위 32비트 사이의 자리올림 문제가 생길 수 있다고 지적했다. 27일 Zhanpeng Zhang은 규격이 32비트 접근 허용에서 RV32와 RV64를 구분하지 않는다고 답하고, 구체적으로 어떤 레지스터 접근 순서가 의미론을 위반하는지 또는 하드웨어 에라타가 있는지 밝혀 달라고 요청했다. RISC-V 서버에서 RISC-V IOMMU는 서버 플랫폼의 핵심 I/O 가상화 블록이며 64비트 레지스터의 접근 폭은 규격의 최소 보장 아래 드라이버 이식성과 직결된다. 이는 메일링리스트 리뷰일 뿐이며 Reviewed-by나 병합 기록은 없다."

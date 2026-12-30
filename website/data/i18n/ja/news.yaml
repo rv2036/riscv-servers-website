@@ -1,5 +1,29 @@
 # RISC-V サーバーニュース（日本語版、日付の新しい順）
 items:
+  - date: "2026-12-28"
+    title: "RISC-V PMU カウンター委譲の修正 v2、8 パッチ：7.5-rc1 でリベースにより失われた SBI PMU 修正を復元し、cyclecfg/instretcfg の書き込みや kexec/kdump・suspend 後の状態も修正"
+    summary: "Linux RISC-V メーリングリストは 12 月 28 日（米太平洋時間）、Meta のエンジニア Atish Patra 氏の [PATCH v2 0/8] drivers/perf: riscv: Fix various issues reported by sashiko in counter delegation を掲載した。Linux 7.5-rc1 でマージ済みの v10 カウンター委譲シリーズ（Fixes: 5d0ace07b6ab）に対し sashiko の自動レビューが指摘した問題を修正するもので、8 パッチすべてが drivers/perf/riscv_pmu_sbi.c の 1 ファイルを変更する（+174/-169）。v2 は以前単独で投稿されたリベース回帰修正をパッチ 1 に取り込み、リベースで失われた 3 件の SBI PMU 修正を復元する：イベント config の幅を config:0-47 から config:0-55 に戻す、ctr_start_mask が空のとき SBI_EXT_PMU_COUNTER_START ecall を飛ばす、重複した riscv_pmu_sbi_available() マクロを削除する。残りのパッチは、Smcntrpmf 下で cyclecfg/instretcfg にフィルタビット（62:58）だけを書くべきところにイベントコードとオーバーフロービットを予約ビットへ書いていた点、perf_user_access=2 で旧来の非サンプリング cycles/instructions が CY/IR に固定されずカウンター読み出しで SIGILL になる点、hpmevent の幅を超える raw イベントコードを -EINVAL で拒否する点、kexec 後に委譲カウンターが動いたままで scountinhibit を先に復元して幅プローブが誤読する点、非保持型 suspend 復帰後に委譲カウンター CSR と mhpmevent セレクタが失われ再禁止・再プログラミングが必要な点、SBI PMU が無い／v3.0 未満のファームウェアでの委譲の扱い、get_deleg_fixed_hw_idx() と get_deleg_next_hpm_hw_idx() のカウンターマスク探索の統一を修正する。作者によれば QEMU と OpenSBI で SBI モードとカウンター委譲モード（非保持型 idle、kdump、SBI PMU あり／なしの KVM、SBI v2.0、Smcntrpmf あり／なしの旧 perf_user_access）をテスト済みで、RV32 はコンパイルテストのみ。RISC-V サーバーにとってカウンター委譲は Linux 7.5 がサーバー向けコアに追加した性能監視機能で、S モードが毎回 SBI 呼び出しで M モードファームウェアへトラップせずハードウェアカウンターを直接読み書きできる。今回の修正は kexec、サスペンド復帰、新しいファームウェアでの perf の正確性に関わる。メーリングリスト上のレビュー版であり、Reviewed-by やマージ記録はない。"
+    source: "Linux RISC-V メーリングリスト"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107738.html"
+    vendors: ["Meta", "Linux"]
+    tags: ["ソフトウェアスタック"]
+    importance: "medium"
+  - date: "2026-12-28"
+    title: "ByteDance のエンジニアが RISC-V スカラー暗号経路の RFC 5 パッチを投稿：RVA23 は V のみ必須でベクター暗号は任意、Zbb/clmul で GHASH 2.45 倍・POLYVAL 2.79 倍"
+    summary: "Linux RISC-V メーリングリストは 12 月 28 日（米太平洋時間）、ByteDance のエンジニア Zhanpeng Zhang 氏の [RFC PATCH 0/5] riscv: Use Zbb and carry-less multiply in scalar crypto paths を掲載した。RVA23 は V 拡張のみを必須とし、GHASH と SHA-256 に必要なベクター暗号命令は任意のため、これらが無いと CPU がスカラーの Zbb ローテートや clmul（Zbc）を持っていてもカーネルは汎用 C コードに戻り、RV64 defconfig も汎用経路を使うという指摘。5 パッチは vDSO getrandom() の ChaCha20 ループを roriw に、chacha20_block()（ChaCha ストリーム暗号が無効でもカーネル RNG が呼ぶ）を Zbb に、GHASH と POLYVAL の体乗算を clmul/clmulh に、Keccak-f と SHA-256 圧縮関数を Zbb に置き換える。内部 Kconfig シンボル CRYPTO_LIB_RISCV_ZBB と CRYPTO_LIB_RISCV_VECTOR を追加し、メニュー項目は増やさない。作者は RV64 ボード上のユーザー空間プロトタイプの測定値として、GHASH 4 KiB が 313.7 から 768.0 MiB/s（2.45 倍）、POLYVAL が 338.2 から 942.9 MiB/s（2.79 倍）、AES-256-GCM 1.19 倍、AES-256-HCTR2 1.34 倍、SHA3-256 1.52 倍、SHA-256 1.32 倍、vDSO の ChaCha20 ヘルパーが 64 バイトで 136.5 ns から 86.8 ns（1.57 倍）を挙げた。8 つの QEMU 構成で 84 件の KUnit と 3 件の vDSO セルフテストを通過し、ハードウェアでの計時は未検証。RISC-V サーバーにとって RVA23 サーバーコアは一般に Zbb を持つがベクター暗号は必須ではなく、AES-GCM、IPsec、ディスク暗号などのカーネル暗号経路がベクター暗号の無いマシンでもスカラー加速を使える。ただしシリーズは RFC であり、作者も Zkt の定数時間要件について意見を募集している。Reviewed-by やマージ記録はない。"
+    source: "Linux RISC-V メーリングリスト"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107703.html"
+    vendors: ["ByteDance 字节跳动"]
+    tags: ["ソフトウェアスタック"]
+    importance: "low"
+  - date: "2026-12-28"
+    title: "SpacemiT K3 のランダム破損の続報：Aurelien Jarno 氏は K3 でフォールト用例を再現できず、安定性問題は k3skip が原因と見立て、CSR_MSETUP のビット 4 を消して分岐予測を無効化後 1 週間クラッシュなし"
+    summary: "Linux RISC-V メーリングリストは 12 月 28 日（米太平洋時間）、11 月 13 日の「Random corruption on SpacemiT K3」スレッドに対する Aurelien Jarno 氏の返信を掲載した。元の報告は、2 スレッドが共有 memfd マッピングから vle8.v（e8, m8）ロードを繰り返す一方、別の 2 スレッドが madvise(MADV_DONTNEED) を呼ぶと、一部のロードが最初の 16*n バイトだけ書いてトラップせず完了し、stock 6.18 カーネルでも write() 経由で同じ usercopy シグネチャが再現するというもの。Aurelien 氏は自身の K3 でこの用例を再現できず、K3 の安定性問題とは別物の可能性が高く、後者は Jason Montleon 氏の k3skip プロジェクトが記録するエラッタに由来すると考えている。k3skip の説明に従い、ベンダー版 OpenSBI で CSR_MSETUP のビット 4 を消す（上流 OpenSBI の spacemit/common.h の定義では分岐予測の無効化）ため、fw_base.S の 2 か所のウォームブート経路と cache.h の csi_enable_cache() を変更した。その後ボードは 1 週間ビルド作業を続けて一度もクラッシュせず（KVM は未試験）、性能は落ちるがマシンは SpacemiT K1 より速いという。RISC-V サーバーにとって K3 は Firefly などが 4U 48 ノードのサーバーノードに採用しており、この種の現場エラッタとファームウェア workaround は K3 システムの長期安定運用に直結する。個人の実測に基づくメーリングリストの返信であり、公式エラッタ文書や上流へのマージはまだなく、workaround の性能低下幅について作者は数値を示していない。"
+    source: "Linux RISC-V メーリングリスト"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107726.html"
+    vendors: ["SpacemiT 进迭时空"]
+    tags: ["ソフトウェアスタック"]
+    importance: "low"
   - date: "2026-12-27"
     title: "iommu/riscv の 64 ビットレジスタを 32 ビット MMIO 2 回でアクセスする v3 パッチがベンダー間で論争に―ByteDance は仕様が許すと主張、ZTE と Alibaba DAMO は仕様を根拠に反対"
     summary: "Linux RISC-V メーリングリストは 12 月 24 日から 27 日（米太平洋時間）にかけて、ByteDance のエンジニア Zhanpeng Zhang 氏の [PATCH v3] iommu/riscv: Use 32-bit MMIO accesses for 64-bit registers を巡って議論した。パッチは RISC-V IOMMU ドライバの 64 ビットレジスタへのアクセスをすべて 2 回の 32 ビットアクセスに統一する。根拠は、批准済みの RISC-V IOMMU 仕様第 6 章が「IOMMU レジスタへの 8 バイトアクセスが単一コピー原子的かどうかは UNSPECIFIED」と定め、7.1 節がソフトウェアによる 64 ビットレジスタへの 32 ビットアクセスを認めていること。作者は v1 に 64 ビットアクセスを残す Kconfig オプションがあったがコミュニティのフィードバックで外し、共通のアクセス経路にしたと説明した。ZTE の Zhang Cheng 氏（zhang.cheng35）と tan.hu 氏は反対し、仕様編集者の Ved Shanbhogue 氏が issue #765 で述べた「ハードウェアは自然にアラインされた 64 ビットアクセスをサポートしなければならない」を引き、64 ビットアクセスを残したまま 32 ビットアクセスを任意の workaround にするよう提案し、8 バイトアクセスの副作用の意味論を 4 バイト 2 回で再現できる保証は仕様にないと論じた。Alibaba DAMO の Guo Ren 氏も RFC 2119 を引き、「may be accessed」は許容的表現で必須ではないと反論した。David Laight 氏は、ハードウェアが 64 ビットアクセスを分割する場合とソフトウェアが 32 ビットを 2 回発行する場合で性能差は小さいだろうが、カウンタ読み出しでは下位 32 ビットと上位 32 ビットの間で桁上がりの問題が起き得ると指摘。27 日、Zhanpeng Zhang 氏は RV32 と RV64 で 32 ビットアクセスの許可に仕様上の区別はないと返し、具体的にどのレジスタアクセス列が意味論に違反するのか、あるいはハードウェアのエラッタがあるのかを示すよう求めた。RISC-V サーバーにとって RISC-V IOMMU はサーバープラットフォームの I/O 仮想化の中核ブロックであり、64 ビットレジスタのアクセス幅は仕様の最小保証の下でのドライバの移植性に直結する。あくまでメーリングリスト上のレビューであり、Reviewed-by やマージ記録はない。"

@@ -1,5 +1,37 @@
 # RISC-V サーバーニュース（日本語版、日付の新しい順）
 items:
+  - date: "2026-12-30"
+    title: "EE Times、CHIPNATION 2026 の欧州 RISC-V サーバー路線論争を報道：BSC は主権 RISC-V 超算用 CPU を主張、SiPearl CTO は純粋なサーバー CPU は未熟で機会はアクセラレータにあると主張"
+    summary: "EE Times は 12 月 30 日、Pablo Valerio 氏の「Barcelona Researchers Press for Sovereign RISC-V Supercomputers」を掲載した。今月の CHIPNATION 2026 で、バルセロナ・スーパーコンピューティング・センター（BSC）の高性能計算機アーキテクチャ研究責任者 Miquel Moretó 氏と SiPearl の CTO Vincent Casillas 氏が真っ向から対立した内容を伝える。Moretó 氏は Intel Foundry と進める複数年にわたるシリコン開発パイプラインと、Sargantana 4.0（64 ビット単一発行順序実行の RISC-V コア。RVA23 完全準拠まで足りないのは LMUL が 1 を超えるベクトル能力のみで、Eclipse 財団の OpenHW ワーキンググループに採択済み。4 コアをオープンソースの mesh とキャッシュで結び FPGA 上で Linux を起動）を披露し、欧州の次世代スーパーコンピュータは RISC-V CPU を基盤にすべきだと主張した。一方 Casillas 氏は、純粋なサーバー CPU の面では RISC-V は「まだそこまで来ていない」と述べ、顧客が x86/Arm から離れたがらないこと、企業向けソフトウェアの移植が難しいこと、サーバー級 RAS 仕様が未完成であることを理由に挙げ、商業機会はカスタム命令を追加できるアクセラレータにより大きいと述べた。記事はまた、BSC が 8 年かけて 100 人規模のチップ設計組織と 8 個の試作テストチップを作り、スペインの PERTE Chip 計画の下で Intel Foundry と Barcelona Zettascale Laboratory を運営していることを紹介する（2025 年に Intel 3nm で試作、2026 年 2 月に Intel 18A のデュアルコア試作チップを投入、次は 2028 年に 8 ウェイ乱序実行コアを備えた 8 コア試作チップ、2030 年に 4 個目）。RISC-V サーバーにとって、これは欧州の主権計算路線における汎用サーバー CPU とアクセラレータの公開路線論争であり、サーバー級 RAS 仕様とソフトウェア生態系が依然としてデータセンター参入の壁であることを示す。"
+    source: "EE Times"
+    url: "https://www.eetimes.com/barcelona-researchers-press-for-sovereign-risc-v-supercomputers/"
+    vendors: ["BSC-CNS", "SiPearl"]
+    tags: ["HPC"]
+    importance: "medium"
+  - date: "2026-12-30"
+    title: "恒一紀元、数億元のエンジェル++ラウンドを完了—半年で3回目、データセンター向け RISC-V CPU「長風一号」に注力、単核 SPECint2006 77 点@3GHz と主張"
+    summary: "投資界（Pedaily）は 12 月 30 日、深センの恒一紀元が数億元のエンジェル++ラウンドを完了したと報じた。半年で3回目の調達で、今回の投資家には啓賦資本、朝希資本、国中資本、穂開基金、某 AI 産業背景基金などの市場化機関・戦略投資家・国有資本が名を連ね、力合基金、海松資本、卓源アジアなどの既存株主も額を上乗せして追加投資した。恒一紀元は AI 推論とエージェント向けの高性能 RISC-V データセンター CPU を手がける。CEO の高剣林氏は 12 月の 2026 RISC-V 産業発展大会で、12 月 1 日時点で「長風一号」のマイクロアーキテクチャを 1000 回超反復し、単核 SPECint2006 が 77 点@3GHz（25 点/GHz 超、ピーク値ではない）に達し、RVA23.1、4×256 ビット RVV 1.0、CoVE 機密計算拡張に対応すると述べた。また「雲帆」生態系移行プラットフォームは基礎ツールチェーン、データベース、クラウドネイティブ、AI ソフトウェアスタックにわたり累計 302 件のソフトウェア移行事例を達成した。RISC-V サーバーにとって、これは中国でデータセンター CPU を狙う RISC-V スタートアップが半年で得た3回目の資金調達であり、チップの量産、顧客、受注は未公表だ。"
+    source: "投資界（Pedaily）"
+    url: "https://news.pedaily.cn/202612/573866.shtml"
+    vendors: ["恒一纪元"]
+    tags: ["M&A・投資"]
+    importance: "medium"
+  - date: "2026-12-30"
+    title: "RISC-V KVM 修正 v2：ブロック中の vCPU が別 hart へ移行すると IMSIC put 経路が誤った hart の HGEI 番号で HGEIE を設定—smp_processor_id() で VS-file の局所性を確認してから HGEIE/HGEIP を読み書きするよう変更"
+    summary: "Linux RISC-V メーリングリストは 12 月 30 日（米太平洋時間）、XuanTie の GUO Ren 氏による [PATCH v2] RISC-V: KVM: Check VS-file locality before accessing HGEIE and HGEIP を掲載した。12 月 24 日の v1 を置き換えるもので、HGEI 番号は hart ごとにローカルだが、IMSIC put 経路はブロック中の vCPU が保存した HGEI 番号をそのまま使い、その VS-file がどの hart に属するかを確認していなかった。vCPU が kvm_vcpu_block() 中に別の hart へ移行すると VS-file は次のゲスト進入まで古い hart に残り、2 回目の put が新しい hart 上の別 vCPU の同番号 IMSIC ファイルを設定して、無関係な vCPU のウェイクアップを有効にし不要な SGEI を発生させる。v2 は HGEIE と HGEIP の読み書き前に smp_processor_id() と vsfile_cpu を比較し、VS-file がローカル hart にある場合のみ HGEIE を設定する。また直接譲渡経路（kvm_vcpu_on_spin が kvm_arch_dy_runnable 経由で別 vCPU の実行可否を確認）では、相手の VS-file が遠隔ならローカル hart の HGEIP を読まずに実行可能と判定する。パッチは Fixes: 873f10cf8e4d（RISC-V: KVM: Read HGEIP CSR on the correct cpu）を参照し、arch/riscv/kvm/aia_imsic.c のみ 4 行（+2/-2）を変更、Signed-off-by 付きで Reviewed-by やマージ記録はまだない。RISC-V サーバーにとって AIA/IMSIC はサーバープラットフォームの仮想化割り込み制御の核心経路であり、この種の局所性バグはマルチテナントホストで vCPU 間の誤ったウェイクアップを引き起こす。"
+    source: "Linux RISC-V メーリングリスト"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107828.html"
+    vendors: ["KVM", "Linux", "XuanTie"]
+    tags: ["ソフトウェアスタック"]
+    importance: "low"
+  - date: "2026-12-30"
+    title: "ByteDance エンジニアが RISC-V PMU 修正 6 パッチを投稿：オーバーフロー後と CPU PM 復帰時のカウンタ再開判定が誤り、スナップショット再開で誤ったカウンタ基底を渡す修正も含む"
+    summary: "Linux RISC-V メーリングリストは 12 月 30 日（米太平洋時間）、ByteDance のエンジニア Zhanpeng Zhang 氏による [PATCH 0/6] drivers/perf: riscv: Fix PMU counter restarts after overflow and CPU PM を掲載した。RISC-V PMU ドライバがオーバーフロー後および CPU PM 遷移後にどのカウンタを再開するかの判定を修正する。perf がイベントをスロットルすると割り当て済みのまま停止するカウンタがあること、SBI START 要求が失敗したらイベントを停止状態のまま保つ必要があること、オーバーフローコールバックが実行中カウンタ集合を変え得ること（perf がグループ全体をスロットル、KVM がカウンタを再開）、CPU PM は進入時に停止したイベントだけを再開すべきこと、を扱う。シリーズは Atish Patra 氏の riscv/for-next（5789f030ad97）上の v2 カウンタ委譲修正の上に乗る。第 1 パッチは @iscas の liutong 氏による rvpmu_sbi_start_ovf_ctrs_snapshot() の修正で、使い切った反復子 idx のため SBI_EXT_PMU_COUNTER_START に範囲外の counter_idx_base（4096）を渡していた（Anup Patel 氏の Reviewed-by 付き）。ほかのパッチは SBI START 失敗時の停止状態復元、グループ全体スロットル後の停止維持、KVM が再開済みのカウンタのスキップ、空のオーバーフロー割り込み時の現在値からの再開、CPU PM が停止したイベントに限定した再開を扱う。著者によれば、こうした組み合わせは通常の perf stat/record では見落としやすく、SSE（Supervisor Software Events）経由の PMU オーバーフロー配信の作業中に見つかったもので、通常の IRQ 配信にも影響する。変更はすべて drivers/perf/riscv_pmu_sbi.c（+100/-56）に集中し、マージ記録はまだない。RISC-V サーバーにとって PMU カウンタ再開の正しさは perf 監視とライブマイグレーション、低電力状態遷移後の性能データの信頼性に関わる。"
+    source: "Linux RISC-V メーリングリスト"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107813.html"
+    vendors: ["ByteDance 字节跳动", "Linux"]
+    tags: ["ソフトウェアスタック"]
+    importance: "low"
   - date: "2026-12-29"
     title: "RISC-V KVM 修正：ダーティログ終了後も G ステージ分割ページキャッシュが VM 破棄まで残る問題を、最後の memslot がログを止めた時点で解放するよう変更"
     summary: "Linux RISC-V メーリングリストは 12 月 29 日（米太平洋時間）、Bingyu.Xian 氏の [PATCH] RISC-V: KVM: Free G-stage split page cache when dirty logging ends を掲載した。kvm->arch.pgd_split_page_cache はダーティログ下有効な巨大ページ分割時に必要に応じて補充され、VM ごとに最大 KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE = 32 個の事前確保済み 4K ページとオブジェクトポインタ配列をキャッシュするが、従来は kvm_arch_destroy_vm() でしか解放されず、スナップショットやライブマイグレーションのキャンセル・完了後もこれらのページが VM の寿命までピン留めされていた。パッチは kvm_arch_commit_memory_region() で kvm->nr_memslots_dirty_logging が 0 になった時点で kvm_mmu_free_memory_cache() を呼んで解放する（他の memslot がまだログ中ならキャッシュを温存）。pgd_split_page_cache の利用者はすべて kvm->slots_lock で直列化され、kvm_mmu_free_memory_cache() は __GFP_ZERO を保持し objects/capacity をリセットするため再補充でき、破棄経路でも冪等だと説明している。変更は arch/riscv/kvm/mmu.c の 1 ファイル +8 行、base-commit 113be58dcf98。作者は RV64 QEMU virt（h=true、sstc=true）で 2M THP のダーティログ有効化・分割・無効化・再有効化の反復と KVM_CAP_MANUAL_DIRTY_LOG_PROTECT2 の複数 memslot 切替をテストし、RV64 と RV32 の W=1 ビルドも通したと述べる。単発パッチで Reviewed-by やマージ記録はない。RISC-V サーバーではダーティログは KVM ライブマイグレーションとメモリスナップショットの中核であり、VM あたり数十ページの常駐はマルチテナントのホストで無視できないメモリリークとなる。"

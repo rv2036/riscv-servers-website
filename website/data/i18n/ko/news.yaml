@@ -1,5 +1,37 @@
 # RISC-V 서버 뉴스(한국어판, 중국어 원본 대응, 날짜 내림차순)
 items:
+  - date: "2026-12-30"
+    title: "EE Times, CHIPNATION 2026 유럽 RISC-V 서버 노선 논쟁 보도: BSC는 주권 RISC-V 슈퍼컴퓨터 CPU를 주장, SiPearl CTO는 순수 서버 CPU는 아직 준비되지 않았고 기회는 가속기에 있다고 반박"
+    summary: "EE Times는 12월 30일 파블로 발레리오의 「Barcelona Researchers Press for Sovereign RISC-V Supercomputers」를 게재했다. 이달 CHIPNATION 2026에서 바르셀로나 슈퍼컴퓨팅 센터(BSC) 고성능 컴퓨터 아키텍처 연구 책임자 미켈 모레토와 SiPearl CTO 빈센트 카시야스가 정면으로 맞선 내용이다. 모레토는 Intel Foundry와 진행하는 다년 실리콘 파이프라인과 Sargantana 4.0(64비트 단일 발행 순차 실행 RISC-V 코어로, RVA23 완전 준수까지 LMUL 1 초과 벡터 기능 하나만 남았고 Eclipse 재단 OpenHW 워킹그룹에 채택됐으며, 4개 코어를 오픈소스 mesh와 캐시로 연결해 FPGA에서 Linux를 부팅)을 소개하며 유럽 차세대 슈퍼컴퓨터는 RISC-V CPU 기반이어야 한다고 주장했다. 반면 카시야스는 순수 서버 CPU 부문에서 RISC-V는 「아직 거기까지 오지 않았다」며 고객이 x86/Arm을 떠나려 하지 않고 기업용 소프트웨어 이식이 어려우며 서버급 RAS 규격이 아직 완성되지 않았다는 점을 들었고, 상용 기회는 사용자 정의 명령을 추가할 수 있는 가속기에 더 크다고 말했다. 기사는 또한 BSC가 8년간 100명 규모의 칩 설계 조직과 8개의 시제품 테스트 칩을 만들었으며, 스페인 PERTE Chip 프로그램 아래 Intel Foundry와 Barcelona Zettascale Laboratory를 운영한다고 소개한다(2025년 Intel 3nm 시제품, 2026년 2월 Intel 18A 기반 듀얼코어 테스트 칩 제출, 다음은 2028년 8웨이 비순차 실행 코어를 갖춘 8코어 테스트 칩, 2030년 네 번째). RISC-V 서버 입장에서 이는 유럽 주권 컴퓨팅 노선이 범용 서버 CPU와 가속기 사이에서 벌이는 공개 논쟁이며, 서버급 RAS 규격과 소프트웨어 생태계가 여전히 RISC-V의 데이터센터 진입 장벽임을 보여준다."
+    source: "EE Times"
+    url: "https://www.eetimes.com/barcelona-researchers-press-for-sovereign-risc-v-supercomputers/"
+    vendors: ["BSC-CNS", "SiPearl"]
+    tags: ["HPC"]
+    importance: "medium"
+  - date: "2026-12-30"
+    title: "헝이지위안, 수억 위안 규모 엔젤++ 라운드 완료 — 반년 만에 세 번째, 데이터센터용 RISC-V CPU 「창펑 1호」에 집중, 단일 코어 SPECint2006 77점@3GHz 주장"
+    summary: "투자계(投资界, Pedaily)는 12월 30일 선전 헝이지위안(恒一纪元)이 수억 위안 규모의 엔젤++ 라운드를 완료했다고 보도했다. 반년 만에 세 번째로, 이번 투자에는 치푸캐피털, 차오시캐피털, 궈중캐피털, 수이카이펀드, AI 산업 배경 펀드 등 시장화 기관·전략투자자·국유자본이 참여했고 리허펀드, 하이쑹캐피털, 줘위안아시아 등 기존 주주도 초과 증자했다. 헝이지위안은 AI 추론과 에이전트 워크로드를 위한 고성능 RISC-V 데이터센터 CPU를 개발한다. CEO 가오젠린은 12월 2026 RISC-V 산업발전대회에서 12월 1일 기준 「창펑 1호」 마이크로아키텍처를 1000회 이상 반복 개선해 단일 코어 SPECint2006이 77점@3GHz(25점/GHz 초과, 비피크 기준)에 달했으며 RVA23.1, 4×256비트 RVV 1.0, CoVE 기밀 컴퓨팅 확장을 충족한다고 밝혔다. 또한 윈판(云帆) 생태계 이전 플랫폼은 기초 툴체인, 데이터베이스, 클라우드 네이티브, AI 소프트웨어 스택에 걸쳐 누적 302건의 소프트웨어 이전 사례를 완료했다. RISC-V 서버 입장에서 이는 데이터센터 CPU를 겨냥한 중국 RISC-V 스타트업이 반년 만에 유치한 세 번째 투자이며, 칩 양산과 고객·수주는 공개되지 않았다."
+    source: "투자계(Pedaily)"
+    url: "https://news.pedaily.cn/202612/573866.shtml"
+    vendors: ["恒一纪元"]
+    tags: ["인수합병·투자"]
+    importance: "medium"
+  - date: "2026-12-30"
+    title: "RISC-V KVM 수정 v2: 블록된 vCPU가 다른 hart로 이전되면 IMSIC put 경로가 잘못된 hart의 HGEI 번호로 HGEIE를 설정 — smp_processor_id()로 VS-file 지역성을 확인한 뒤 HGEIE/HGEIP에 접근하도록 변경"
+    summary: "Linux RISC-V 메일링리스트는 12월 30일(미 태평양시간) XuanTie 엔지니어 GUO Ren의 [PATCH v2] RISC-V: KVM: Check VS-file locality before accessing HGEIE and HGEIP를 게재했다. 12월 24일 v1을 대체하는 패치로, HGEI 번호는 hart마다 로컬이지만 IMSIC put 경로는 블록된 vCPU에 저장된 HGEI 번호를 그 VS-file이 어느 hart에 속하는지 확인하지 않고 그대로 사용했다. vCPU가 kvm_vcpu_block() 중 다른 hart로 이전되면 VS-file은 다음 게스트 진입까지 이전 hart에 남아 있고, 두 번째 put이 새 hart에서 다른 vCPU의 동일 번호 IMSIC 파일을 설정해 무관한 vCPU의 웨이크업을 활성화하고 불필요한 SGEI를 일으킨다. v2는 HGEIE와 HGEIP 접근 전에 smp_processor_id()와 vsfile_cpu를 비교해 VS-file이 로컬 hart에 있을 때만 HGEIE를 설정하고, 직접 양보 경로(kvm_vcpu_on_spin이 kvm_arch_dy_runnable로 다른 vCPU 실행 가능 여부를 확인)에서는 상대 VS-file이 원격이면 로컬 hart의 HGEIP를 읽지 않고 실행 가능으로 판단한다. 패치는 Fixes: 873f10cf8e4d(RISC-V: KVM: Read HGEIP CSR on the correct cpu)를 참조하며 arch/riscv/kvm/aia_imsic.c 한 파일 4줄(+2/-2)만 변경하고 Signed-off-by가 있으며 Reviewed-by나 병합 기록은 아직 없다. RISC-V 서버에서 AIA/IMSIC는 서버 플랫폼 가상화 인터럽트 제어의 핵심 경로이며, 이런 지역성 버그는 멀티테넌트 호스트에서 vCPU 간 거짓 웨이크업을 만든다."
+    source: "Linux RISC-V 메일링리스트"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107828.html"
+    vendors: ["KVM", "Linux", "XuanTie"]
+    tags: ["소프트웨어 스택"]
+    importance: "low"
+  - date: "2026-12-30"
+    title: "바이트댄스 엔지니어, RISC-V PMU 수정 6개 패치 게재: 오버플로 후와 CPU PM 복귀 시 카운터 재시작 판정이 잘못됐고, 스냅샷 재시작에서 잘못된 카운터 기저를 넘기던 문제 포함"
+    summary: "Linux RISC-V 메일링리스트는 12월 30일(미 태평양시간) 바이트댄스 엔지니어 Zhanpeng Zhang의 [PATCH 0/6] drivers/perf: riscv: Fix PMU counter restarts after overflow and CPU PM을 게재했다. RISC-V PMU 드라이버가 오버플로와 CPU PM 전환 후 어떤 카운터를 재시작할지 결정하는 문제를 고친다: perf가 이벤트를 스로틀하면 카운터가 할당된 채 멈춰 있을 수 있고, SBI START 요청이 실패하면 이벤트를 멈춘 상태로 유지해야 하며, 오버플로 콜백이 실행 중 카운터 집합을 바꿀 수 있고(perf가 그룹 전체를 스로틀, KVM이 카운터 재시작), CPU PM은 진입 시 자신이 멈춘 이벤트만 재시작해야 한다. 시리즈는 Atish Patra의 riscv/for-next(5789f030ad97) v2 카운터 위임 수정 위에 얹힌다. 패치 1은 @iscas liutong의 수정으로 rvpmu_sbi_start_ovf_ctrs_snapshot()에서 소진된 반복자 idx 때문에 SBI_EXT_PMU_COUNTER_START에 범위를 벗어난 counter_idx_base(4096)를 넘기던 문제를 고친다(Anup Patel의 Reviewed-by 포함). 나머지 패치는 SBI START 실패 시 멈춘 상태 복원, 그룹 전체 스로틀 후 멈춤 유지, KVM이 이미 재시작한 카운터 건너뛰기, 빈 오버플로 인터럽트에서 현재 값으로 카운터 재개, CPU PM이 멈춘 이벤트로만 재시작 제한을 다룬다. 저자는 이런 조합이 일반 perf stat/record에서는 드물게 나타나며 SSE(Supervisor Software Events)를 통한 PMU 오버플로 전달 작업 중 발견했다고 말했고, 일반 IRQ 전달에도 영향을 미친다. 모든 변경은 drivers/perf/riscv_pmu_sbi.c(+100/-56)에 집중되며 병합 기록은 아직 없다. RISC-V 서버에서 PMU 카운터 재시작의 정확성은 perf 모니터링과 라이브 마이그레이션·저전력 상태 전환 후 성능 데이터의 신뢰성에 중요하다."
+    source: "Linux RISC-V 메일링리스트"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107813.html"
+    vendors: ["ByteDance 字节跳动", "Linux"]
+    tags: ["소프트웨어 스택"]
+    importance: "low"
   - date: "2026-12-29"
     title: "RISC-V KVM 수정: 더티 로깅 종료 후에도 G-stage 분할 페이지 캐시가 VM 소멸까지 남는 문제 — 마지막 memslot이 로깅을 멈추면 해제"
     summary: "Linux RISC-V 메일링리스트는 12월 29일(미 태평양시간) Bingyu.Xian의 [PATCH] RISC-V: KVM: Free G-stage split page cache when dirty logging ends를 게재했다. kvm->arch.pgd_split_page_cache는 더티 로깅 중 대형 페이지 분할 시 필요에 따라 채워지며 VM당 최대 KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE = 32개의 사전 할당 4K 페이지와 객체 포인터 배열을 캐시하지만, 이전에는 kvm_arch_destroy_vm()에서만 해제되어 스냅샷이나 라이브 마이그레이션이 취소·완료된 뒤에도 이 페이지들이 VM 수명 동안 고정됐다. 패치는 kvm_arch_commit_memory_region()에서 kvm->nr_memslots_dirty_logging이 0이 되면 kvm_mmu_free_memory_cache()를 호출해 해제한다(다른 memslot이 아직 로깅 중이면 캐시 유지). pgd_split_page_cache 사용자는 모두 kvm->slots_lock으로 직렬화되고 kvm_mmu_free_memory_cache()는 __GFP_ZERO를 유지하고 objects/capacity를 초기화하므로 다시 채울 수 있으며 소멸 경로에서도 멱등이라고 설명한다. 변경은 arch/riscv/kvm/mmu.c 한 파일 +8줄, base-commit 113be58dcf98이며 작성자는 RV64 QEMU virt(h=true, sstc=true)에서 2M THP 더티 로깅 활성/분할/비활성/재활성 반복과 KVM_CAP_MANUAL_DIRTY_LOG_PROTECT2 다중 memslot 전환을 테스트했고 RV64·RV32 W=1 빌드를 통과했다고 밝혔다. 단일 패치이며 Reviewed-by나 병합 기록은 없다. RISC-V 서버에서 더티 로깅은 KVM 라이브 마이그레이션과 메모리 스냅샷의 핵심이며, VM당 수십 페이지의 상주는 멀티테넌트 호스트에서 눈에 띄는 메모리 누수다."

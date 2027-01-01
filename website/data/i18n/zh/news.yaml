@@ -1,5 +1,37 @@
 # RISC-V 服务器新闻（中文母版，按日期倒序）
 items:
+  - date: "2026-12-30"
+    title: "EE Times 记述 CHIPNATION 2026 欧洲 RISC-V 服务器路线之争：BSC 力推主权 RISC-V 超算 CPU，SiPearl CTO 认为纯服务器 CPU 尚未就绪、机会在加速器"
+    summary: "EE Times 12 月 30 日刊出 Pablo Valerio 的《Barcelona Researchers Press for Sovereign RISC-V Supercomputers》，报道本月 CHIPNATION 2026 上巴塞罗那超算中心（BSC）高性能计算机架构研究主管 Miquel Moretó 与 SiPearl CTO Vincent Casillas 的正面分歧：Moretó 展示与 Intel Foundry 合作的多年硅片路线及 Sargantana 4.0（64 位单发射顺序 RISC-V 核，距 RVA23 完整兼容只差 LMUL 大于 1 这一项向量能力，已入选 Eclipse 基金会 OpenHW 工作组，四核经开源 mesh 与缓存在 FPGA 上启动 Linux），认为欧洲下一代超算应基于 RISC-V CPU；Casillas 则称纯服务器 CPU 上 RISC-V「还没到」，理由是客户不愿离开 x86/Arm、企业软件移植困难、服务器级 RAS 规范尚未完备，商业机会更在可自定义指令的加速器。文章还介绍 BSC 的百人芯片团队八年做出八颗原型测试芯片，在西班牙 PERTE Chip 计划下与 Intel Foundry 共建 Barcelona Zettascale Laboratory：2025 年用 Intel 3nm 流片，2026 年 2 月提交基于 Intel 18A 的双核测试芯片，下一步是 2028 年含八路乱序核的八核测试芯片与 2030 年第四颗。对 RISC-V 服务器而言，这是欧洲主权算力路线在通用服务器 CPU 与加速器之间的公开路线之争，也显示服务器级 RAS 规范与软件生态仍是 RISC-V 进入数据中心的门槛。"
+    source: "EE Times"
+    url: "https://www.eetimes.com/barcelona-researchers-press-for-sovereign-risc-v-supercomputers/"
+    vendors: ["BSC-CNS", "SiPearl"]
+    tags: ["HPC"]
+    importance: "medium"
+  - date: "2026-12-30"
+    title: "恒一纪元完成数亿元天使++轮融资：半年三轮，聚焦数据中心 RISC-V CPU「长风一号」，称单核 SPECint2006 77 分@3GHz"
+    summary: "投资界 12 月 30 日报道，深圳恒一纪元完成数亿元天使++轮融资，半年内连续完成三轮；本轮投资方包括启赋资本、朝希资本、国中资本、穗开基金、某 AI 产业背景基金等市场化机构、战略方和国资，力合基金、海松资本、卓源亚洲等老股东超额追加投资。恒一纪元面向 AI 推理与智能体场景做高性能 RISC-V 数据中心 CPU；公司 CEO 高剑林 12 月在 2026 RISC-V 产业发展大会上称，截至 12 月 1 日「长风一号」微架构累计迭代超 1000 次，单核 SPECint2006 达 77 分@3GHz（超 25 分/GHz，非峰值口径），满足 RVA23.1、4×256 位 RVV 1.0 与 CoVE 机密计算扩展，云帆生态迁移平台累计迁移 302 个软件案例，覆盖基础工具链、数据库、云原生与 AI 软件栈。对 RISC-V 服务器而言，这是国内面向数据中心 CPU 的 RISC-V 初创在半年内获得的第三轮融资；芯片量产、客户与订单情况尚未披露。"
+    source: "投资界"
+    url: "https://news.pedaily.cn/202612/573866.shtml"
+    vendors: ["恒一纪元"]
+    tags: ["并购与投资"]
+    importance: "medium"
+  - date: "2026-12-30"
+    title: "RISC-V KVM 修复 v2：vCPU 阻塞迁移后 IMSIC put 路径会按错误 hart 的 HGEI 号置位 HGEIE，改为用 smp_processor_id() 校验 VS-file 本地性后再读写 HGEIE/HGEIP"
+    summary: "Linux RISC-V 邮件列表 12 月 30 日（太平洋时间）刊出 XuanTie 工程师 GUO Ren 的 [PATCH v2] RISC-V: KVM: Check VS-file locality before accessing HGEIE and HGEIP，替代 12 月 24 日的 v1：HGEI 号按 hart 本地编号，而 IMSIC put 路径此前直接使用阻塞 vCPU 保存的 HGEI 号，不检查其 VS-file 属于哪个 hart；若 vCPU 在 kvm_vcpu_block() 中迁移到另一 hart，其 VS-file 会留在旧 hart 直到下一次进入客户机，第二次 put 会把新 hart 上属于另一 vCPU 的同号 IMSIC 文件置位，给无关 vCPU 使能唤醒并触发多余的 SGEI。v2 在读写 HGEIE 与 HGEIP 前都用 smp_processor_id() 比较 vsfile_cpu：仅当 VS-file 在本地 hart 时才置 HGEIE；在定向让出路径（kvm_vcpu_on_spin 经 kvm_arch_dy_runnable 检查另一 vCPU 是否可运行）中，若对方 VS-file 在远端则直接判定可运行而不读本 hart 的 HGEIP。补丁针对 Fixes: 873f10cf8e4d（RISC-V: KVM: Read HGEIP CSR on the correct cpu），仅改 arch/riscv/kvm/aia_imsic.c 一个文件 4 行（+2/-2），带 Signed-off-by，尚无 Reviewed-by 或合入记录。对 RISC-V 服务器而言，AIA/IMSIC 是服务器平台虚拟化中断控制的核心路径，这类本地性问题会在多租户宿主机上造成跨 vCPU 的虚假唤醒。"
+    source: "Linux RISC-V 邮件列表"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107828.html"
+    vendors: ["KVM", "Linux", "XuanTie"]
+    tags: ["软件栈"]
+    importance: "low"
+  - date: "2026-12-30"
+    title: "字节跳动工程师发出 RISC-V PMU 修复 6 补丁：溢出后与 CPU PM 恢复时重启计数器的判定有误，含快照重启传错计数器基址的修复"
+    summary: "Linux RISC-V 邮件列表 12 月 30 日（太平洋时间）刊出字节跳动工程师 Zhanpeng Zhang 的 [PATCH 0/6] drivers/perf: riscv: Fix PMU counter restarts after overflow and CPU PM：修正 RISC-V PMU 驱动在溢出与 CPU PM 切换后决定重启哪些计数器的问题，包括被 perf 限流的事件仍占用计数器却已停止、SBI START 请求失败后事件未保持停止、溢出回调会改变运行中的计数器集合（perf 限流整组、KVM 重启计数器），以及 CPU PM 只应重启进入时由它停止的事件。系列基于 Atish Patra 在 riscv/for-next（5789f030ad97）的 v2 计数器委派修复：第 1 个补丁是 @iscas 的 liutong 修正 rvpmu_sbi_start_ovf_ctrs_snapshot() 用尽迭代器 idx 导致传给 SBI_EXT_PMU_COUNTER_START 的 counter_idx_base 越界（4096，带 Anup Patel 的 Reviewed-by）；其余补丁分别处理 SBI START 失败时恢复停止态、整组限流后保持停止、跳过 KVM 已重启的计数器、空溢出中断时按当前值恢复计数器，以及 CPU PM 恢复时只重启它停止过的事件。作者称这些组合在常规 perf stat/record 中不易出现，是他们在做经 SSE（Supervisor Software Events）投递 PMU 溢出时遇到的，也影响普通 IRQ 投递；全部改动集中在 drivers/perf/riscv_pmu_sbi.c（+100/-56），尚无合入记录。对 RISC-V 服务器而言，PMU 计数器重启的正确性关系 perf 监控及热迁移、低功耗状态转换后的性能数据可信度。"
+    source: "Linux RISC-V 邮件列表"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107813.html"
+    vendors: ["ByteDance 字节跳动", "Linux"]
+    tags: ["软件栈"]
+    importance: "low"
   - date: "2026-12-29"
     title: "RISC-V KVM 发出修复：脏页日志结束后 G-stage 拆分页缓存仍被钉住到虚拟机销毁，改为在最后一个 memslot 关闭日志时释放"
     summary: "Linux RISC-V 邮件列表 12 月 29 日（太平洋时间）刊出 Bingyu.Xian 的 [PATCH] RISC-V: KVM: Free G-stage split page cache when dirty logging ends：kvm->arch.pgd_split_page_cache 在脏页日志（dirty logging）开启大页拆分时按需补足，每个虚拟机最多缓存 KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE = 32 个预分配 4K 页及其对象指针数组，但此前只在 kvm_arch_destroy_vm() 中释放；快照或热迁移取消、完成后这些页仍被钉在内存里直到虚拟机销毁。补丁在 kvm_arch_commit_memory_region() 中，当 kvm->nr_memslots_dirty_logging 归零时调用 kvm_mmu_free_memory_cache() 释放缓存（其他 memslot 仍开日志时保持预热），并说明 pgd_split_page_cache 的所有使用者都由 kvm->slots_lock 串行化，kvm_mmu_free_memory_cache() 保留 __GFP_ZERO 并重置 objects/capacity，可再次补齐并在销毁路径保持幂等。改动仅 arch/riscv/kvm/mmu.c 一个文件、+8 行，base-commit 113be58dcf98，作者称在 RV64 QEMU virt（h=true、sstc=true）上做了 2M THP 脏页日志反复开启/拆分/关闭/再开启与 KVM_CAP_MANUAL_DIRTY_LOG_PROTECT2 多 memslot 切换测试，并通过 RV64 与 RV32 W=1 构建；单发补丁，尚无 Reviewed-by 或合入记录。对 RISC-V 服务器而言，脏页日志是 KVM 热迁移与内存快照的核心机制，每虚拟机几十个页面的常驻占用在多租户宿主机上属于内存泄漏。"

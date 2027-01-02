@@ -1,5 +1,37 @@
 # RISC-V 服务器新闻（中文母版，按日期倒序）
 items:
+  - date: "2026-12-31"
+    title: "字节跳动工程师发出 RISC-V KVM 修复：PMU 快照只在本次溢出时置位对应计数器，修复上一次溢出位残留导致多报、以及 RESET 清掉刚溢出位的问题"
+    summary: "Linux RISC-V 邮件列表 12 月 31 日（太平洋时间）刊出字节跳动工程师 Zhanpeng Zhang 的 [PATCH] RISC-V: KVM: Fix overflow reporting in PMU snapshots：KVM 的 COUNTER_STOP 路径只给本次溢出的计数器在快照的 ctr_overflow_mask 里置位，但此前保存快照时不对未溢出的计数器清位——若计数器 3 在上一周期溢出、下一周期只有计数器 4 溢出，第二次快照会把两个都报成溢出；带 RESET 的停止路径则会把刚溢出计数器在快照里的位清掉，导致溢出丢失。补丁在保存每个计数器的值时复制它的实时溢出位（用 BIT_ULL() 避免 RV32 上清位把 64 位掩码的高 32 位一并清掉），带 RESET 时只清实时位、保留快照位。改动仅在 arch/riscv/kvm/vcpu_pmu.c（+3/-9 行），针对 Fixes: 16b0bde9a37c（RISC-V: KVM: Add perf sampling support for guests），带 Signed-off-by，尚无 Reviewed-by 或合入记录。对 RISC-V 服务器而言，这是 KVM 客户机 perf 采样（PMU 计数器快照）在多租户宿主机上的溢出上报正确性问题。"
+    source: "Linux RISC-V 邮件列表"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107849.html"
+    vendors: ["ByteDance 字节跳动", "KVM", "Linux"]
+    tags: ["软件栈"]
+    importance: "low"
+  - date: "2026-12-31"
+    title: "中科院软件所工程师修复 RISC-V Ssqosid：固件列出该扩展但 S 态访问 srmcfg 会陷入时，首次上下文切换即非法指令崩溃，改为启动时探测并按需禁用"
+    summary: "Linux RISC-V 邮件列表 12 月 31 日（太平洋时间）刊出中科院软件所（iscas.ac.cn）Han Gao 的 [PATCH] riscv: cpufeature: Disable Ssqosid when srmcfg is not accessible：如果固件在 ISA 字符串里列出 Ssqosid 扩展却没打开 mstateen0.SRMCFG、让 S 态访问 srmcfg CSR，内核的 Ssqosid 支持会在第一次上下文切换写 srmcfg 时触发非法指令崩溃（作者给出的 oops 停在 __schedule+0x680，badaddr 0x18169073，cause 2）。补丁把 ssqosid 条目改为带校验函数的 RISCV_ISA_EXT_DATA_VALIDATE，新增 riscv_ext_ssqosid_validate() 在启动 hart 上用异常表试着读再回写 srmcfg，若陷入则打印一次警告并返回 -EINVAL 让内核禁用该扩展；仅改 arch/riscv/kernel/cpufeature.c（+18/-1 行），针对 Fixes: 326ba66db949（riscv: Add support for srmcfg CSR from Ssqosid extension），带 Signed-off-by，尚无 Reviewed-by 或合入记录。作者注明在蓝芯 LX500 与 QEMU（riscv,isa-extensions 加入 ssqosid）上测试。对 RISC-V 服务器而言，Ssqosid 的 srmcfg 携带 RCID 与 MCID 两个标识，是 CBQRI 容量与带宽控制（缓存容量、内存带宽的分配与监控）的入口，固件与内核能力不一致会让服务器在启动阶段直接 panic。"
+    source: "Linux RISC-V 邮件列表"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107861.html"
+    vendors: ["中科院软件所", "蓝芯算力", "Linux"]
+    tags: ["软件栈"]
+    importance: "low"
+  - date: "2026-12-31"
+    title: "中科院软件所工程师发出 SpacemiT K3 勘误补丁：A100 核有时无法从 __cmpwait() 的 WRS.NTO 唤醒，改用带超时的 WRS.STO 并为 K3 新增 ERRATA_SPACEMIT"
+    summary: "Linux RISC-V 邮件列表 12 月 31 日（太平洋时间）刊出中科院软件所（iscas.ac.cn）Han Gao 的 [PATCH] riscv: errata: spacemit: Use WRS.STO instead of WRS.NTO on K3：SpacemiT K3 SoC 的 A100 核有时无法从 __cmpwait() 里的 WRS.NTO 唤醒，补丁改用带超时的 WRS.STO；由于 K3 可以跑在 X100 或 A100 核上而两者共用同一份内核正文，按 archid/impid 同时匹配两种核，用 alternatives 把 ZAWRS_WRS_NTO 替换成 ZAWRS_WRS_STO。系列新增 ERRATA_SPACEMIT 与默认开启的 ERRATA_SPACEMIT_WRS_NTO（依赖 RISCV_ISA_ZAWRS）、arch/riscv/errata/spacemit/errata.c 及对应的 Kconfig、vendorid 与 alternative 框架，共 11 个文件 +126/-4 行，Link 指向 SpacemiT 的 linux-6.18 厂商树提交（9ecd8c29b445），带 Signed-off-by，尚无 Reviewed-by 或合入记录。作者同时说明树内 k3.dtsi 还没描述 A100 核，但传入相应设备树即可在 A100 上启动 Linux（纯 A100 或 8×X100+8×A100 两种配置）。对 RISC-V 服务器而言，K3 已被 Firefly 做成 4U 48 节点服务器的节点，A100 核唤醒失败这类硬件勘误直接关系 K3 整机能否稳定运行，此前邮件列表讨论的 K3 随机损坏也被怀疑与 k3skip 记录的勘误有关。"
+    source: "Linux RISC-V 邮件列表"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107846.html"
+    vendors: ["中科院软件所", "SpacemiT 进迭时空", "Linux"]
+    tags: ["软件栈"]
+    importance: "low"
+  - date: "2026-12-30"
+    title: "SiFive 发出 RISC-V IOMMU 硬件性能监控驱动 v21：v19 起在 .shutdown 回调停掉全部事件并拒绝分支栈事件，v20 改为只挑一个在线 CPU 设一次中断亲和性"
+    summary: "Linux RISC-V 邮件列表 12 月 30 日（太平洋时间）刊出 SiFive 工程师 Zong Li 的 [PATCH v21 0/2] RISC-V IOMMU HPM support：为 RISC-V IOMMU 增加硬件性能监控（HPM/PMU）支持，实现为父 IOMMU 驱动创建的辅助设备子驱动，经 perf 暴露 IOMMU 硬件计数器。相较 12 月 21 日的 v18，v19 增加 .shutdown 回调停掉全部事件并保持停止（没有 CONFIG_HOTPLUG_CPU 与 CONFIG_KEXEC_CORE 时 perf 核心会留着事件继续访问寄存器）、拒绝请求分支栈（branch stack）的事件，v20 把中断亲和性设置从遍历每个在线 CPU 改为只挑一个在线 CPU 设置一次（原来的写法是二次复杂度），以上均由 sashiko-bot 报告；系列仍为 2 个补丁（iommu/riscv 建辅助设备 + drivers/perf 的 PMU 驱动）。对 RISC-V 服务器而言，IOMMU 是虚拟化与外设直通的核心部件，HPM 驱动让性能分析能读到 IOMMU 硬件计数器；但系列已迭代到 v21，邮件列表未见 Reviewed-by 或合入时间表，也未给出实测数据。"
+    source: "Linux RISC-V 邮件列表"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107841.html"
+    vendors: ["SiFive"]
+    tags: ["软件栈"]
+    importance: "low"
   - date: "2026-12-30"
     title: "EE Times 记述 CHIPNATION 2026 欧洲 RISC-V 服务器路线之争：BSC 力推主权 RISC-V 超算 CPU，SiPearl CTO 认为纯服务器 CPU 尚未就绪、机会在加速器"
     summary: "EE Times 12 月 30 日刊出 Pablo Valerio 的《Barcelona Researchers Press for Sovereign RISC-V Supercomputers》，报道本月 CHIPNATION 2026 上巴塞罗那超算中心（BSC）高性能计算机架构研究主管 Miquel Moretó 与 SiPearl CTO Vincent Casillas 的正面分歧：Moretó 展示与 Intel Foundry 合作的多年硅片路线及 Sargantana 4.0（64 位单发射顺序 RISC-V 核，距 RVA23 完整兼容只差 LMUL 大于 1 这一项向量能力，已入选 Eclipse 基金会 OpenHW 工作组，四核经开源 mesh 与缓存在 FPGA 上启动 Linux），认为欧洲下一代超算应基于 RISC-V CPU；Casillas 则称纯服务器 CPU 上 RISC-V「还没到」，理由是客户不愿离开 x86/Arm、企业软件移植困难、服务器级 RAS 规范尚未完备，商业机会更在可自定义指令的加速器。文章还介绍 BSC 的百人芯片团队八年做出八颗原型测试芯片，在西班牙 PERTE Chip 计划下与 Intel Foundry 共建 Barcelona Zettascale Laboratory：2025 年用 Intel 3nm 流片，2026 年 2 月提交基于 Intel 18A 的双核测试芯片，下一步是 2028 年含八路乱序核的八核测试芯片与 2030 年第四颗。对 RISC-V 服务器而言，这是欧洲主权算力路线在通用服务器 CPU 与加速器之间的公开路线之争，也显示服务器级 RAS 规范与软件生态仍是 RISC-V 进入数据中心的门槛。"

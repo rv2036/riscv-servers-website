@@ -1,5 +1,37 @@
 # RISC-V 서버 뉴스(한국어판, 중국어 원본 대응, 날짜 내림차순)
 items:
+  - date: "2026-12-31"
+    title: "바이트댄스 엔지니어, RISC-V KVM 수정 게재 — PMU 스냅샷이 이번 오버플로 카운터에만 비트를 설정, 이전 오버플로 비트 잔류로 인한 과다 보고와 RESET이 방금 오버플로한 비트를 지우는 문제 수정"
+    summary: "Linux RISC-V 메일링리스트는 12월 31일(미 태평양시간) 바이트댄스 엔지니어 Zhanpeng Zhang의 [PATCH] RISC-V: KVM: Fix overflow reporting in PMU snapshots를 게재했다. KVM의 COUNTER_STOP 경로는 이번에 오버플로한 카운터의 스냅샷 비트만 ctr_overflow_mask에 설정하지만, 이전에는 오버플로하지 않은 카운터의 비트를 지우지 않았다 — 카운터 3이 이전 구간에서 오버플로하고 다음 구간에서는 카운터 4만 오버플로하면 두 번째 스냅샷이 둘 다 보고한다. 또 RESET을 동반한 중지 경로는 방금 오버플로한 카운터의 스냅샷 비트를 지워 오버플로를 잃을 수 있었다. 패치는 각 카운터 값을 저장할 때 실시간 오버플로 비트를 복사하고(BIT_ULL()을 사용해 RV32에서 64비트 마스크의 상위 32비트가 지워지지 않게 함), RESET 시에는 실시간 비트만 지우고 스냅샷 비트는 남긴다. 변경은 arch/riscv/kvm/vcpu_pmu.c 한 파일(+3/-9줄)이며 Fixes: 16b0bde9a37c(RISC-V: KVM: Add perf sampling support for guests)와 Signed-off-by가 붙었고 Reviewed-by나 머지 기록은 아직 없다. RISC-V 서버 입장에서 이는 멀티테넌트 호스트에서 KVM 게스트 perf 샘플링(PMU 카운터 스냅샷)의 오버플로 보고 정확성 문제다."
+    source: "Linux RISC-V 메일링리스트"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107849.html"
+    vendors: ["ByteDance 字节跳动", "KVM", "Linux"]
+    tags: ["소프트웨어 스택"]
+    importance: "low"
+  - date: "2026-12-31"
+    title: "ISCAS 엔지니어, RISC-V Ssqosid 수정 — 펌웨어가 확장을 나열해도 S 모드가 srmcfg에 접근 못 하면 첫 컨텍스트 스위치에서 불법 명령으로 크래시, 부팅 시 srmcfg를 프로브해 필요 시 비활성화"
+    summary: "Linux RISC-V 메일링리스트는 12월 31일(미 태평양시간) 중국과학원 소프트웨어연구소(ISCAS, iscas.ac.cn) Han Gao의 [PATCH] riscv: cpufeature: Disable Ssqosid when srmcfg is not accessible를 게재했다. 펌웨어가 ISA 문자열에 Ssqosid 확장을 나열하면서 mstateen0.SRMCFG를 켜지 않아 S 모드가 srmcfg CSR에 접근할 수 없으면, 커널의 Ssqosid 지원은 첫 컨텍스트 스위치에서 srmcfg를 쓰다 불법 명령으로 크래시한다(보고된 oops는 __schedule+0x680, badaddr 0x18169073, cause 2). 패치는 ssqosid 항목을 RISCV_ISA_EXT_DATA_VALIDATE로 바꾸고 새 riscv_ext_ssqosid_validate()에서 부팅 hart 위에서 예외 테이블과 함께 srmcfg를 읽고 다시 쓰며, 트랩이 나면 한 번만 경고를 출력하고 -EINVAL을 반환해 확장을 비활성화한다. 변경은 arch/riscv/kernel/cpufeature.c 한 파일(+18/-1줄)이며 Fixes: 326ba66db949(riscv: Add support for srmcfg CSR from Ssqosid extension)와 Signed-off-by가 있고 Reviewed-by나 머지 기록은 아직 없다. 작성자는 란신 LX500과 QEMU(riscv,isa-extensions에 ssqosid 추가)에서 테스트했다고 밝혔다. RISC-V 서버 입장에서 Ssqosid의 srmcfg가 나르는 RCID와 MCID는 CBQRI 용량·대역폭 컨트롤러(캐시 용량과 메모리 대역폭 할당·모니터링)의 입구이며, 이런 펌웨어-커널 불일치는 서버를 부팅 단계에서 바로 panic시킨다."
+    source: "Linux RISC-V 메일링리스트"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107861.html"
+    vendors: ["中科院软件所", "蓝芯算力", "Linux"]
+    tags: ["소프트웨어 스택"]
+    importance: "low"
+  - date: "2026-12-31"
+    title: "ISCAS 엔지니어, SpacemiT K3 정오표 패치 게재 — A100 코어가 __cmpwait()의 WRS.NTO에서 깨어나지 못하는 경우가 있어 타임아웃 있는 WRS.STO로 전환하고 K3용 ERRATA_SPACEMIT 신설"
+    summary: "Linux RISC-V 메일링리스트는 12월 31일(미 태평양시간) 중국과학원 소프트웨어연구소(ISCAS, iscas.ac.cn) Han Gao의 [PATCH] riscv: errata: spacemit: Use WRS.STO instead of WRS.NTO on K3를 게재했다. SpacemiT K3 SoC의 A100 코어는 __cmpwait()의 WRS.NTO에서 깨어나지 못하는 경우가 있어, 커널은 타임아웃이 있는 WRS.STO를 사용한다. K3는 X100에서도 A100에서도 부팅할 수 있고 동일한 커널 텍스트를 공유하므로 archid/impid로 두 코어 모두를 매칭하고, alternatives로 ZAWRS_WRS_NTO를 ZAWRS_WRS_STO로 치환한다. 시리즈는 ERRATA_SPACEMIT와 기본 활성화인 ERRATA_SPACEMIT_WRS_NTO(RISCV_ISA_ZAWRS 의존), arch/riscv/errata/spacemit/errata.c 및 Kconfig·vendorid·alternative 배선을 추가하며 11개 파일 +126/-4줄, SpacemiT의 linux-6.18 벤더 트리 커밋(9ecd8c29b445) 링크와 Signed-off-by가 있고 Reviewed-by나 머지 기록은 아직 없다. 작성자는 트리 내 k3.dtsi가 아직 A100 코어를 기술하지 않지만 적절한 device tree를 넘기면 A100에서도 Linux를 부팅할 수 있다고 적었다(A100만 또는 8×X100+8×A100). RISC-V 서버 입장에서 Firefly는 K3를 4U 48노드 서버 노드에 채택했으며, A100 코어 복귀 실패 같은 하드웨어 정오표는 K3 시스템의 안정 운영에 직결된다. 앞서 메일링리스트에서 논의된 K3 랜덤 손상도 k3skip 프로젝트에 기록된 정오표에서 비롯됐을 가능성이 제기되었다."
+    source: "Linux RISC-V 메일링리스트"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107846.html"
+    vendors: ["中科院软件所", "SpacemiT 进迭时空", "Linux"]
+    tags: ["소프트웨어 스택"]
+    importance: "low"
+  - date: "2026-12-30"
+    title: "SiFive, RISC-V IOMMU 하드웨어 성능 모니터 드라이버 v21 게재 — v19부터 .shutdown에서 모든 이벤트를 중지하고 분기 스택 이벤트를 거부, v20은 온라인 CPU 하나만 골라 한 번만 인터럽트 친화성 설정"
+    summary: "Linux RISC-V 메일링리스트는 12월 30일(미 태평양시간) SiFive 엔지니어 Zong Li의 [PATCH v21 0/2] RISC-V IOMMU HPM support를 게재했다. RISC-V IOMMU용 하드웨어 성능 모니터링(HPM/PMU)으로, 부모 IOMMU 드라이버가 만드는 보조 디바이스의 자식 드라이버로 구현되어 perf를 통해 IOMMU 하드웨어 카운터를 노출한다. 12월 21일 v18 대비 v19는 .shutdown 콜백을 추가해 모든 이벤트를 중지하고 중지 상태를 유지하며(CONFIG_HOTPLUG_CPU와 CONFIG_KEXEC_CORE가 없으면 perf 코어가 이벤트를 활성 상태로 남겨 레지스터를 계속 건드림), 분기 스택(branch stack)을 요청하는 이벤트를 거부하고, v20은 인터럽트 친화성 설정을 모든 온라인 CPU를 시도하는 방식에서 온라인 CPU 하나를 골라 한 번만 설정하는 방식으로 바꿨다(기존 루프는 이차 복잡도). 모두 sashiko-bot이 보고했다. 시리즈는 여전히 2개 패치(iommu/riscv의 보조 디바이스 생성과 drivers/perf의 PMU 드라이버)다. RISC-V 서버 입장에서 IOMMU는 가상화와 디바이스 패스스루의 핵심 부품이며 HPM 드라이버는 프로파일링이 IOMMU 하드웨어 카운터를 읽게 해 주지만, 시리즈는 v21까지 반복됐고 메일링리스트에 Reviewed-by나 머지 일정, 실측 데이터는 아직 없다."
+    source: "Linux RISC-V 메일링리스트"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107841.html"
+    vendors: ["SiFive"]
+    tags: ["소프트웨어 스택"]
+    importance: "low"
   - date: "2026-12-30"
     title: "EE Times, CHIPNATION 2026 유럽 RISC-V 서버 노선 논쟁 보도: BSC는 주권 RISC-V 슈퍼컴퓨터 CPU를 주장, SiPearl CTO는 순수 서버 CPU는 아직 준비되지 않았고 기회는 가속기에 있다고 반박"
     summary: "EE Times는 12월 30일 파블로 발레리오의 「Barcelona Researchers Press for Sovereign RISC-V Supercomputers」를 게재했다. 이달 CHIPNATION 2026에서 바르셀로나 슈퍼컴퓨팅 센터(BSC) 고성능 컴퓨터 아키텍처 연구 책임자 미켈 모레토와 SiPearl CTO 빈센트 카시야스가 정면으로 맞선 내용이다. 모레토는 Intel Foundry와 진행하는 다년 실리콘 파이프라인과 Sargantana 4.0(64비트 단일 발행 순차 실행 RISC-V 코어로, RVA23 완전 준수까지 LMUL 1 초과 벡터 기능 하나만 남았고 Eclipse 재단 OpenHW 워킹그룹에 채택됐으며, 4개 코어를 오픈소스 mesh와 캐시로 연결해 FPGA에서 Linux를 부팅)을 소개하며 유럽 차세대 슈퍼컴퓨터는 RISC-V CPU 기반이어야 한다고 주장했다. 반면 카시야스는 순수 서버 CPU 부문에서 RISC-V는 「아직 거기까지 오지 않았다」며 고객이 x86/Arm을 떠나려 하지 않고 기업용 소프트웨어 이식이 어려우며 서버급 RAS 규격이 아직 완성되지 않았다는 점을 들었고, 상용 기회는 사용자 정의 명령을 추가할 수 있는 가속기에 더 크다고 말했다. 기사는 또한 BSC가 8년간 100명 규모의 칩 설계 조직과 8개의 시제품 테스트 칩을 만들었으며, 스페인 PERTE Chip 프로그램 아래 Intel Foundry와 Barcelona Zettascale Laboratory를 운영한다고 소개한다(2025년 Intel 3nm 시제품, 2026년 2월 Intel 18A 기반 듀얼코어 테스트 칩 제출, 다음은 2028년 8웨이 비순차 실행 코어를 갖춘 8코어 테스트 칩, 2030년 네 번째). RISC-V 서버 입장에서 이는 유럽 주권 컴퓨팅 노선이 범용 서버 CPU와 가속기 사이에서 벌이는 공개 논쟁이며, 서버급 RAS 규격과 소프트웨어 생태계가 여전히 RISC-V의 데이터센터 진입 장벽임을 보여준다."

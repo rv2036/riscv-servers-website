@@ -1,5 +1,37 @@
 # RISC-V サーバーニュース（日本語版、日付の新しい順）
 items:
+  - date: "2026-12-31"
+    title: "ByteDance のエンジニアが RISC-V KVM 修正を投稿—PMU スナップショットは今回オーバーフローしたカウンターだけにビットを立てるようになり、前回のオーバーフロービット残留による過剰報告と、RESET が直近のオーバーフロービットを消す問題を修正"
+    summary: "Linux RISC-V メーリングリストは 12 月 31 日（米太平洋時間）、ByteDance のエンジニア Zhanpeng Zhang 氏による [PATCH] RISC-V: KVM: Fix overflow reporting in PMU snapshots を掲載した。KVM の COUNTER_STOP 経路は今回オーバーフローしたカウンターのスナップショットビットだけを ctr_overflow_mask に立てるが、これまでオーバーフローしなかったカウンターのビットを消していなかった——カウンター 3 が前の区間でオーバーフローし、次の区間ではカウンター 4 だけがオーバーフローすると、2 回目のスナップショットは両方を報告してしまう。また RESET 付きの停止経路は、たった今オーバーフローしたカウンターのスナップショットビットを消してしまい、オーバーフローが失われる。パッチは各カウンターの値を保存する際にそのライブのオーバーフロービットを複製し（BIT_ULL() を使い、RV32 で 64 ビットマスクの上位 32 ビットが消えないようにする）、RESET 時はライブビットだけを消してスナップショットビットは残す。変更は arch/riscv/kvm/vcpu_pmu.c のみ（+3/-9 行）、Fixes: 16b0bde9a37c（RISC-V: KVM: Add perf sampling support for guests）付きで Signed-off-by あり、Reviewed-by やマージ記録はまだない。RISC-V サーバーにとって、これはマルチテナントなホスト上での KVM ゲスト perf サンプリング（PMU カウンタースナップショット）のオーバーフロー報告の正確性に関わる問題である。"
+    source: "Linux RISC-V メーリングリスト"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107849.html"
+    vendors: ["ByteDance 字节跳动", "KVM", "Linux"]
+    tags: ["ソフトウェアスタック"]
+    importance: "low"
+  - date: "2026-12-31"
+    title: "ISCAS のエンジニアが RISC-V Ssqosid を修正—ファームウェアが拡張を列挙しても S モードが srmcfg にアクセスできない場合、最初のコンテキストスイッチで不正命令によりクラッシュするため、起動時に srmcfg をプローブして必要なら無効化"
+    summary: "Linux RISC-V メーリングリストは 12 月 31 日（米太平洋時間）、中国科学院ソフトウェア研究所（iscas.ac.cn）の Han Gao 氏による [PATCH] riscv: cpufeature: Disable Ssqosid when srmcfg is not accessible を掲載した。ファームウェアが ISA 文字列に Ssqosid 拡張を列挙しながら mstateen0.SRMCFG を開かず S モードから srmcfg CSR にアクセスできないと、カーネルの Ssqosid 対応は最初のコンテキストスイッチで srmcfg に書き込む際に不正命令でクラッシュする（報告された oops は __schedule+0x680、badaddr 0x18169073、cause 2）。パッチは ssqosid のエントリを RISCV_ISA_EXT_DATA_VALIDATE に変え、新しい riscv_ext_ssqosid_validate() で起動 hart 上で例外表付きで srmcfg を読み書きし、トラップすれば一度だけ警告を出して -EINVAL を返し拡張を無効化する。変更は arch/riscv/kernel/cpufeature.c のみ（+18/-1 行）、Fixes: 326ba66db949（riscv: Add support for srmcfg CSR from Ssqosid extension）付きで Signed-off-by あり、Reviewed-by やマージ記録はまだない。著者は藍芯 LX500 と QEMU（riscv,isa-extensions に ssqosid を追加）でテストしたと記す。RISC-V サーバーにとって、Ssqosid の srmcfg が運ぶ RCID と MCID は CBQRI の容量・帯域コントローラー（キャッシュ容量とメモリ帯域の割り当て・監視）の入口であり、ファームウェアとカーネルの不一致はサーバーを起動段階で直接 panic させる。"
+    source: "Linux RISC-V メーリングリスト"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107861.html"
+    vendors: ["中科院软件所", "蓝芯算力", "Linux"]
+    tags: ["ソフトウェアスタック"]
+    importance: "low"
+  - date: "2026-12-31"
+    title: "ISCAS のエンジニアが SpacemiT K3 のエラータパッチを投稿—A100 コアが __cmpwait() の WRS.NTO から起きられないことがあるため、タイムアウト付きの WRS.STO に切り替え、K3 向けに ERRATA_SPACEMIT を新設"
+    summary: "Linux RISC-V メーリングリストは 12 月 31 日（米太平洋時間）、中国科学院ソフトウェア研究所（iscas.ac.cn）の Han Gao 氏による [PATCH] riscv: errata: spacemit: Use WRS.STO instead of WRS.NTO on K3 を掲載した。SpacemiT K3 SoC の A100 コアは __cmpwait() の WRS.NTO から復帰できないことがあり、カーネルはタイムアウト付きの WRS.STO を使うようにする。K3 は X100 でも A100 でも起動でき、同一のカーネルテキストを共有するため、archid/impid で両方のコアに一致させ、alternatives で ZAWRS_WRS_NTO を ZAWRS_WRS_STO に置き換える。シリーズは ERRATA_SPACEMIT と既定で有効な ERRATA_SPACEMIT_WRS_NTO（RISCV_ISA_ZAWRS に依存）、arch/riscv/errata/spacemit/errata.c と Kconfig・vendorid・alternative の配線を追加し、11 ファイル +126/-4 行、SpacemiT の linux-6.18 ベンダーツリーのコミット（9ecd8c29b445）への Link、Signed-off-by 付きで、Reviewed-by やマージ記録はまだない。著者はツリー内の k3.dtsi がまだ A100 コアを記述していないが、対応するデバイスツリーを渡せば A100 上でも Linux を起動できる（A100 のみ、または 8×X100+8×A100）と記す。RISC-V サーバーにとって、K3 は Firefly が 4U 48 ノード構成のサーバーノードに採用しており、A100 コアの復帰失敗のようなハードウェアエラータは K3 システムの安定稼働に直結する。以前メーリングリストで議論された K3 のランダム破損も、k3skip プロジェクトに記録されたエラータに起因する可能性が疑われていた。"
+    source: "Linux RISC-V メーリングリスト"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107846.html"
+    vendors: ["中科院软件所", "SpacemiT 进迭时空", "Linux"]
+    tags: ["ソフトウェアスタック"]
+    importance: "low"
+  - date: "2026-12-30"
+    title: "SiFive が RISC-V IOMMU ハードウェア性能モニタードライバ v21 を投稿—v19 から .shutdown で全イベントを停止し分岐スタックイベントを拒否、v20 はオンライン CPU を 1 つ選んで一度だけ割り込みアフィニティを設定"
+    summary: "Linux RISC-V メーリングリストは 12 月 30 日（米太平洋時間）、SiFive のエンジニア Zong Li 氏による [PATCH v21 0/2] RISC-V IOMMU HPM support を掲載した。RISC-V IOMMU 向けのハードウェア性能モニタリング（HPM/PMU）で、親 IOMMU ドライバが作成する補助デバイスの子ドライバとして実装し、perf 経由で IOMMU のハードウェアカウンターを公開する。12 月 21 日の v18 から、v19 は .shutdown コールバックを追加して全イベントを停止し停止状態を保つ（CONFIG_HOTPLUG_CPU と CONFIG_KEXEC_CORE がないと perf コアがイベントを有効のまま残しレジスターに触れ続ける）ほか、分岐スタック（branch stack）を要求するイベントを拒否し、v20 は割り込みアフィニティの設定を全オンライン CPU を試す方式から 1 つのオンライン CPU を選んで一度だけ設定する方式に変更した（旧方式は二次の計算量）。いずれも sashiko-bot の報告による。シリーズは依然 2 パッチ（iommu/riscv の補助デバイス作成と drivers/perf の PMU ドライバ）である。RISC-V サーバーにとって IOMMU は仮想化とデバイスパススルーの中核部品であり、HPM ドライバは性能分析で IOMMU のハードウェアカウンターを読めるようにするが、シリーズは v21 まで反復され、メーリングリスト上に Reviewed-by やマージの見通し、実測データはまだ出ていない。"
+    source: "Linux RISC-V メーリングリスト"
+    url: "https://lists.infradead.org/pipermail/linux-riscv/2026-December/107841.html"
+    vendors: ["SiFive"]
+    tags: ["ソフトウェアスタック"]
+    importance: "low"
   - date: "2026-12-30"
     title: "EE Times、CHIPNATION 2026 の欧州 RISC-V サーバー路線論争を報道：BSC は主権 RISC-V 超算用 CPU を主張、SiPearl CTO は純粋なサーバー CPU は未熟で機会はアクセラレータにあると主張"
     summary: "EE Times は 12 月 30 日、Pablo Valerio 氏の「Barcelona Researchers Press for Sovereign RISC-V Supercomputers」を掲載した。今月の CHIPNATION 2026 で、バルセロナ・スーパーコンピューティング・センター（BSC）の高性能計算機アーキテクチャ研究責任者 Miquel Moretó 氏と SiPearl の CTO Vincent Casillas 氏が真っ向から対立した内容を伝える。Moretó 氏は Intel Foundry と進める複数年にわたるシリコン開発パイプラインと、Sargantana 4.0（64 ビット単一発行順序実行の RISC-V コア。RVA23 完全準拠まで足りないのは LMUL が 1 を超えるベクトル能力のみで、Eclipse 財団の OpenHW ワーキンググループに採択済み。4 コアをオープンソースの mesh とキャッシュで結び FPGA 上で Linux を起動）を披露し、欧州の次世代スーパーコンピュータは RISC-V CPU を基盤にすべきだと主張した。一方 Casillas 氏は、純粋なサーバー CPU の面では RISC-V は「まだそこまで来ていない」と述べ、顧客が x86/Arm から離れたがらないこと、企業向けソフトウェアの移植が難しいこと、サーバー級 RAS 仕様が未完成であることを理由に挙げ、商業機会はカスタム命令を追加できるアクセラレータにより大きいと述べた。記事はまた、BSC が 8 年かけて 100 人規模のチップ設計組織と 8 個の試作テストチップを作り、スペインの PERTE Chip 計画の下で Intel Foundry と Barcelona Zettascale Laboratory を運営していることを紹介する（2025 年に Intel 3nm で試作、2026 年 2 月に Intel 18A のデュアルコア試作チップを投入、次は 2028 年に 8 ウェイ乱序実行コアを備えた 8 コア試作チップ、2030 年に 4 個目）。RISC-V サーバーにとって、これは欧州の主権計算路線における汎用サーバー CPU とアクセラレータの公開路線論争であり、サーバー級 RAS 仕様とソフトウェア生態系が依然としてデータセンター参入の壁であることを示す。"
